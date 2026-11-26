@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\MailsController as AdminMailsController;
 use App\Http\Controllers\Admin\NotificationsController as AdminNotificationsController;
 use App\Http\Controllers\Admin\ColorsController as AdminColorsController;
 use App\Http\Controllers\Admin\ImagesCleanerController as AdminImagesCleanerController;
+use App\Http\Controllers\Admin\GuidesController as AdminGuidesController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\AboutController;
@@ -57,6 +58,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.'], static function() {
     Route::resource('colors', AdminColorsController::class);
     Route::delete('images-cleaner/clear', [AdminImagesCleanerController::class, 'clear'])->name('images-cleaner.clear');
     Route::resource('images-cleaner', AdminImagesCleanerController::class);
+    Route::get('guides', AdminGuidesController::class)->name('guides.index');
 });
 
 Route::group(['prefix' => ''], static function() {

@@ -41,17 +41,19 @@ body {
 }
 .search-block .search-box .input-search::-moz-placeholder {
   font-size: 14px;
-  font-weight: 200;
+  font-weight: 300;
   line-height: 14px;
   letter-spacing: 0;
-  color: #d2d0cf;
+  color: #453B3A;
+  font-style: italic;
 }
 .search-block .search-box .input-search::placeholder {
   font-size: 14px;
-  font-weight: 200;
+  font-weight: 300;
   line-height: 14px;
   letter-spacing: 0;
-  color: #d2d0cf;
+  color: #453B3A;
+  font-style: italic;
 }
 .search-block .search-box .input-search:focus {
   border: 2px solid #EF9C33;

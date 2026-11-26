@@ -7,7 +7,7 @@
     <section class="forms-head-block admin">
       <div class="title-block">
         <div class="title-box">
-          <p class="title">User edit</p>
+          <p class="title">{{ ___('User edit')}}</p>
         </div>
       </div>
     </section>
@@ -22,7 +22,7 @@
       <div class="input-box admin">
         <div class="input-group">
           <div class="input-box mini" name="status-box" style="margin-left: 0;">
-            <label for="is_admin" class="input-lable">Is Admin</label>            
+            <label for="is_admin" class="input-lable">{{ ___('IsAdmin')}}</label>            
             <select class="input-text" name="is_admin" id="is_admin">
               @foreach ($isAdmins as $isAdmin)
               @php
@@ -41,21 +41,21 @@
         </div>
       </div>
       <div class="input-box admin" name="name-box">
-        <label for="name" class="input-lable">Name</label>            
+        <label for="name" class="input-lable">{{ ___('Name')}}</label>            
         <input type="text" class="input-text" name="name" id="name" value="{{ old('name', $user->name) }}" @error('name') is-invalid @enderror>              
       </div>
       <div class="input-box admin" name="email-box">
-        <label for="email" class="input-lable">E-mail</label>            
+        <label for="email" class="input-lable">{{ ___('E-mail')}}</label>            
         <input type="email" class="input-text" name="email" id="email" value="{{ old('email', $user->email) }}" @error('email') is-invalid @enderror>              
       </div>
       <div class="input-box admin" name="email-box" style="height: fit-content">
         <div class="input-group" >
           <div class="input-box admin">
-            <label for="password" class="input-lable">Password</label>            
+            <label for="password" class="input-lable">{{ ___('Password')}}</label>            
             <input type="text" class="input-text" name="password" id="password" autocomplete="new-password" @error('password') is-invalid @enderror>              
           </div>
           <div class="input-box middle" name="regenerate-password-box" style="margin-right: 0; justify-content: center;">
-            <label for="regenerate_password" class="input-lable" style="text-align: center; font-size: 14px;">Generate random password</label>            
+            <label for="regenerate_password" class="input-lable" style="text-align: center; font-size: 14px;">{{ ___('Generate random password')}}</label>            
             <input type="checkbox" class="input-text" name="regenerate_password" id="regenerate_password" value="1" @error('regenerate_password') is-invalid @enderror>              
           </div>
         </div>
@@ -63,9 +63,9 @@
       </div>
       <div class="input-box admin" name="btns-box">
         <div class="input-group">
-          <button type="submit" class="btn-form">Save & close</button>          
-          <button type="reset" class="btn-form cancel">Clear</button> 
-          <a class="btn-form cancel" href="{{ route('admin.users.index') }}">Cancel</a>       
+          <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>          
+          <button type="reset" class="btn-form cancel">{{ ___('Clear')}}</button> 
+          <a class="btn-form cancel" href="{{ route('admin.users.index') }}">{{ ___('Cancel')}}</a>       
         </div>
       </div> 
       @error('name', 'email', 'password')

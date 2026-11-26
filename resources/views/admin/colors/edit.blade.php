@@ -7,7 +7,7 @@
     <section class="forms-head-block admin">
       <div class="title-block">
         <div class="title-box">
-          <p class="title">Color edit</p>
+          <p class="title">{{ ___('Color edit')}}</p>
         </div>
       </div>
     </section>
@@ -20,11 +20,11 @@
       @csrf
       @method('put')
       <div class="input-box admin" name="title-box">
-        <label for="title" class="input-lable">Title</label>            
+        <label for="title" class="input-lable">{{ ___('Title')}}</label>            
         <input type="text" class="input-text" name="title" id="title" value="{{ $color->title }}" @error('title') is-invalid @enderror>              
       </div>
       <div class="input-box" name="description-box">
-        <label for="description" class="input-lable">Description</label>
+        <label for="description" class="input-lable">{{ ___('Description')}}</label>
         <textarea class="input-text area editor" name="description" id="description">{{ $color->description }}</textarea>            
       </div>     
       <div class="input-box" name="image-box">
@@ -49,9 +49,9 @@
       </div>
       <div class="input-box" name="btns-box">
         <div class="input-group">
-          <button type="submit" class="btn-form">Save & close</button>          
+          <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>          
           {{-- <button type="reset" class="btn-form cancel">Clear</button>  --}}
-          <a class="btn-form cancel" href="{{ route('admin.colors.index') }}">Cancel</a>       
+          <a class="btn-form cancel" href="{{ route('admin.colors.index') }}">{{ ___('Cancel')}}</a>       
         </div>
       </div> 
       @error('title')

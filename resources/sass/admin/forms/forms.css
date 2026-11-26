@@ -119,15 +119,31 @@
   padding-left: 10px;
   width: 100%;
   height: 40px;
-  font-size: 14px;
-  font-weight: 300;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 14px;
   letter-spacing: 0;
-  color: #453B3A;
+  color: black;
   border: 1px solid #d2d0cf;
   border-radius: 5px;
   outline: none;
   box-sizing: border-box;
+}
+.form-input .input-box .input-text::-moz-placeholder {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+  font-style: italic;
+}
+.form-input .input-box .input-text::placeholder {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+  font-style: italic;
 }
 .form-input .input-box .color {
   width: 40px;
@@ -182,6 +198,22 @@
   padding-top: 10px;
   line-height: normal;
   overflow-y: auto;
+}
+.form-input .input-box .area::-moz-placeholder {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+  font-style: italic;
+}
+.form-input .input-box .area::placeholder {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+  font-style: italic;
 }
 .form-input .input-box .link-page {
   margin: 0 auto;

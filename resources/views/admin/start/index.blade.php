@@ -6,7 +6,7 @@
   <section class="head-block">
     <div class="title-block">
       <div class="title-box">
-        <p class="title">Admin Start</p>
+        <p class="title">{{ ___('Admin Start')}}</p>
       </div>
     </div>
     <div class="services-block">

@@ -2,7 +2,7 @@
 
 <form method="GET" action="{{ route($routeFirst) }}" class="search-block">
   <div class="search-box">
-    <input type="text" name="search" class="input-search" id="searchLangs" placeholder="record search ..." value="{{ request('search') }}"/>
+    <input type="text" name="search" class="input-search" id="searchLangs" placeholder="{{ ___('record search')}}..." value="{{ request('search') }}"/>
     <a class="btn-search link" href="{{ route($routeSecond) }}">&#10006;</a>
     <button type="submit" class="btn-search">
       {{-- <img src="{{ Vite::asset('public/assets/icons/icon-search.svg') }}" alt="search"> --}}

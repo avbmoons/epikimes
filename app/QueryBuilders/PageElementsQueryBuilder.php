@@ -44,6 +44,7 @@ final class PageElementsQueryBuilder extends QueryBuilder
           }
               $inner->orWhere('page', 'LIKE', "%{$search}%")
               ->orWhere('title', 'LIKE', "%{$search}%")
+              ->orWhere('title_ru', 'LIKE', "%{$search}%")
               ->orWhere('image_path', 'LIKE', "%{$search}%")
               ->orWhere('color', 'LIKE', "%{$search}%")
               ->orWhere('is_visible', 'LIKE', "%{$search}%")

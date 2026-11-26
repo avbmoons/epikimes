@@ -5,7 +5,7 @@
   <section class="head-block">
     <div class="title-block">
       <div class="title-box">
-        <p class="title">Notification for users</p>
+        <p class="title">{{ ___('Notification for users')}}</p>
       </div>
     </div>
     <div class="services-block">
@@ -20,12 +20,12 @@
       <thead>
         <tr>
           {{-- <th class="th-id">#ID</th> --}}
-          <th class="th-id">User ID</th>
-          <th>User name</th>
-          <th>Subject</th>
-          <th>Message</th>
+          <th class="th-id">{{ ___('User  ID')}}</th>
+          <th>{{ ___('User name')}}</th>
+          <th>{{ ___('Subject')}}</th>
+          <th>{{ ___('Message')}}</th>
           {{-- <th>Status</th> --}}
-          <th class="th-fixed">Date</th>
+          <th class="th-fixed">{{ ___('Date')}}</th>
           {{-- <th class="th-fixed">Read At</th> --}}
           {{-- <th class="th-fixed">Actions</th> --}}
         </tr>
@@ -34,7 +34,7 @@
         @forelse ($notifications as $notification)
         <tr class="{{ $notification->read_at ? '' : 'table-info' }}">
           {{-- <td>{{ $notification->id }}</td> --}}
-          <td>{{ $notification->notifiable_id }}</td>
+          <td style="padding: 8px;">{{ $notification->notifiable_id }}</td>
           <td>{{ $notification->notifiable->name }}</td>
           <td>{{ $notification->data['title'] ?? 'No subject' }}</td>
           <td class="td-title">{!! Str::limit($notification->data['message'] ?? '', 90, '...') !!}</td>
@@ -89,7 +89,7 @@
     <div class="title-block" style="padding-top: 10px;">
       <div class="title-box" >
         {{-- <p class="title">Notification clear</p> --}}
-        <a href="{{ route('admin.notifications.cleaner') }}" class="title link" style="margin-top: 60px;">Notifications cleaner</a>
+        <a href="{{ route('admin.notifications.cleaner') }}" class="title link" style="margin-top: 60px;">{{ ___('Notifications cleaner')}}</a>
       </div>
     </div>
     <div class="services-block" style="padding-top: 10px;">

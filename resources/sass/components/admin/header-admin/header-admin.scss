@@ -102,6 +102,26 @@
             }              
             .sign-out-link:hover {
               color: $color-blue-light;
+            }
+            .service-item-block {
+              @include flex-horizontal();
+              .service-item-link {
+              margin: auto;
+              @include text-font(20px, 400, auto, 0);
+              color: $color-grey-dark;
+              text-decoration: none;
+              }
+              .active {
+                color: orangered;
+                font-weight: 600;
+              }
+              .link-separator {
+                @include text-font(20px, 400, auto, 0);
+                color: $color-grey-dark;
+              }
+              .service-item-link:hover {
+                color: $color-red;
+              }
             }              
           }
         }

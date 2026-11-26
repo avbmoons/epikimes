@@ -7,7 +7,7 @@
   <section class="head-block">
     <div class="title-block">
       <div class="title-box">
-        <p class="title">Images Storage Cleaner</p>
+        <p class="title">{{ ___('Images Storage Cleaner')}}</p>
       </div>
     </div>  
     <div class="services-block">
@@ -25,7 +25,7 @@
                     </button>                    
                 {{-- </div>   --}}
               @endif
-                <p class="lable-add">Delete selected files</p>            
+                <p class="lable-add">{{ ___('Delete selected files')}}</p>            
             </div>
           </div>
 
@@ -36,7 +36,7 @@
     {{--<h1>Cleaning storage space</h1>
      <h1>Очистка хранилища от мусорных изображений</h1> --}}
     
-  <p class="page-comments" style="text-align: center;">Here files in the folder <code>storage/app/public/catalog</code> shown, that are not mentioned in the database.</p>
+  <p class="page-comments" style="text-align: center;">{{ ___('Here files in the storage')}} <code>storage/app/public/catalog</code> {{ ___('shown, that are not mentioned in the database')}}.</p>
     {{-- <p>Здесь показаны файлы в папке <code>storage/app/public/catalog</code>, упоминания о которых отсутствуют в базе данных.</p> --}}
 
     @if(count($garbageFiles) > 0)
@@ -48,17 +48,17 @@
           <table>
             <thead>
               <tr>
-                <th><input type="checkbox" id="select-all" style="font-size: 20px;"></th>
-                <th>Preview</th>
-                <th>File name</th>
-                <th>Size</th>
+                <th><input type="checkbox" id="select-all" style="font-size: 20px;" title="{{ ___('Select all files')}}"></th>
+                <th>{{ ___('Preview')}}</th>
+                <th>{{ ___('File name')}}</th>
+                <th>{{ ___('Size')}}</th>
               </tr>
             </thead>
             <tbody>
                 @foreach($garbageFiles as $file)
                     <tr id="row-{{ Str::slug($file['name']) }}">
                         <td>
-                            <input type="checkbox" class="file-checkbox" value="{{ $file['name'] }}">
+                            <input type="checkbox" class="file-checkbox" value="{{ $file['name'] }}" title="{{ ___('Select file')}}">
                         </td>
                         <td>
                             <!-- Показываем превью мусорной картинки, чтобы админ точно видел, что удаляет -->
@@ -99,7 +99,7 @@
         </table> --}}
     @else
         <div class="alert-success">
-            <p>No unnecessary files were found in the storage.</p>
+            <p>{{ ___('No unnecessary files were found in the storage')}}.</p>
             {{-- <p>🎉 Отлично! Лишних файлов в каталоге не обнаружено.</p> --}}
         </div>
     @endif

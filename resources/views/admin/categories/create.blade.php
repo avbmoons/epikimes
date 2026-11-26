@@ -7,7 +7,7 @@
     <section class="forms-head-block admin">
       <div class="title-block">
         <div class="title-box">
-          <p class="title">Category create</p>
+          <p class="title">{{ ___('Category create')}}</p>
         </div>
       </div>
     </section>
@@ -19,11 +19,11 @@
     <form method="post" action="{{ route('admin.categories.store') }}" class="form-input admin">
       @csrf
       <div class="input-box admin" name="title-box">
-        <label for="title" class="input-lable">Title</label>            
+        <label for="title" class="input-lable">{{ ___('Title')}}</label>            
         <input type="text" class="input-text" name="title" id="title" value="{{ old('title') }}" @error('title') is-invalid @enderror>              
       </div>
       <div class="input-box" name="description-box">
-        <label for="description" class="input-lable">Description</label>
+        <label for="description" class="input-lable">{{ ___('Description')}}</label>
         <textarea class="input-text area editor" name="description" id="description">{{ old('description') }}</textarea>            
       </div>     
       <div class="input-box" name="image-box">
@@ -33,7 +33,7 @@
             <input type="number" class="input-text" name="code" id="code" value="{{ old('code') }}" @error('code') is-invalid @enderror>            
           </div> --}}
           <div class="input-box mini" name="status-box">
-            <label for="status" class="input-lable">Status</label>            
+            <label for="status" class="input-lable">{{ ___('Status')}}</label>            
             <select class="input-text" name="status" id="status">
               @foreach ($statuses as $status)
                  <option @if(old('status') === $status) selected @endif>{{ $status }}</option> 
@@ -44,9 +44,9 @@
       </div>
       <div class="input-box" name="btns-box">
         <div class="input-group">
-          <button type="submit" class="btn-form">Save & close</button>          
-          <button type="reset" class="btn-form cancel">Clear</button> 
-          <a class="btn-form cancel" href="{{ route('admin.categories.index') }}">Cancel</a>       
+          <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>          
+          <button type="reset" class="btn-form cancel">{{ ___('Clear')}}</button> 
+          <a class="btn-form cancel" href="{{ route('admin.categories.index') }}">{{ ___('Cancel')}}</a>       
         </div>
       </div> 
       @error('title')

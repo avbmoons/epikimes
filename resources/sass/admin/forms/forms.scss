@@ -99,12 +99,17 @@
         padding-left: 10px;
         width: 100%; 
         height: $input-height;
-        @include text-font(14px, 300, 14px, 0);
-        color: $color-grey-dark;
+        @include text-font(16px, 400, 14px, 0);
+        color: $color-black;  // $color-grey-dark;
         border: 1px solid $color-back-2;
         border-radius: 5px;
         outline: none;
         box-sizing: border-box;
+      }
+      .input-text::placeholder {
+        @include text-font(14px, 300, auto, 0);
+        color: $color-grey-dark;
+        font-style: italic;
       }
       .color {
         width: $input-height;
@@ -159,6 +164,11 @@
         padding-top: 10px;
         line-height: normal;
         overflow-y: auto;
+      }
+      .area::placeholder {
+        @include text-font(14px, 300, auto, 0);
+        color: $color-grey-dark;
+        font-style: italic;
       }
       .link-page {
         margin: 0 auto;

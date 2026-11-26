@@ -139,8 +139,8 @@
         }
       }
       tbody {
-        @include text-font(14px, 300, 14px, 0);
-        color: $color-grey-dark;
+        @include text-font(16px, 400, 14px, 0);
+        color: $color-black;  // $color-grey-dark;
         tr {
           width: 100%;
           height: fit-content;
@@ -149,8 +149,8 @@
             text-align: left;
             word-wrap: break-word;
             border: 1px solid $color-back-4;
-            @include text-font(16px, 300, auto, 0);
-            color: $color-grey-dark;
+            @include text-font(16px, 400, auto, 0);
+            color: $color-black;  // $color-grey-dark;
             .thumbnail {
               margin: 0 auto;
               padding-left: 0;
@@ -168,7 +168,7 @@
               }
               p {
                 //margin-left: 10px;
-                @include text-font(14px, 300, 18px, 0);
+                @include text-font(14px, 400, 18px, 0);
                 text-transform: uppercase;
                 //border: 1px solid blue;
               }
@@ -236,7 +236,7 @@
             white-space: pre-line;
           }
           .time-field {
-            @include text-font(12px, 300, auto, 0);
+            @include text-font(12px, 400, auto, 0);
           }
           .descriptions {
             max-width: 20vw;

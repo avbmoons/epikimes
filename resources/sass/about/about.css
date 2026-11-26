@@ -104,6 +104,38 @@ header .header-block .header-right .service-block .service-item {
   margin-right: 30px;
   width: 36px;
   height: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+header .header-block .header-right .service-block .service-item .service-item-block {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+header .header-block .header-right .service-block .service-item .service-item-block .service-item-link {
+  margin: auto;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+  text-decoration: none;
+}
+header .header-block .header-right .service-block .service-item .service-item-block .active {
+  color: orangered;
+  font-weight: 600;
+}
+header .header-block .header-right .service-block .service-item .service-item-block .link-separator {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+}
+header .header-block .header-right .service-block .service-item .service-item-block .service-item-link:hover {
+  color: #c0271e;
 }
 header .header-block .header-right .service-block .last {
   margin-right: 0;
@@ -120,7 +152,7 @@ header .header-block .header-right .service-block .service-item:hover svg path {
 footer {
   margin: 0;
   width: 100%;
-  height: 15vh;
+  height: 10vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -140,7 +172,7 @@ footer .btn-up-block:hover svg path {
 footer .footer-block {
   margin: 0 auto;
   width: 89%;
-  height: 15vh;
+  height: 10vh;
   display: flex;
   justify-content: center;
   box-sizing: border-box;
@@ -161,7 +193,7 @@ footer .footer-block .footer-left .footer-left-block {
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
-  justify-content: space-between;
+  justify-content: center;
 }
 footer .footer-block .footer-left .footer-left-block .title-block {
   margin: 0 auto;
@@ -272,12 +304,15 @@ footer .footer-block .footer-right .footer-right-block {
 footer .footer-block .footer-right .footer-right-block .socials-block {
   margin: 0 auto;
   width: 70%;
+  height: 100%;
   display: flex;
   justify-content: center;
   box-sizing: border-box;
   justify-content: flex-end;
 }
 footer .footer-block .footer-right .footer-right-block .socials-block .social-icon {
+  margin: auto;
+  margin-right: 0;
   width: 36px;
   height: 36px;
 }
@@ -310,7 +345,7 @@ footer .footer-block .footer-right .footer-right-block .signature-block .signatu
 }
 
 .top-block {
-  margin: 0 auto;
+  margin: 20px auto;
   width: 89%;
   min-height: 45vh;
   display: flex;
@@ -319,13 +354,14 @@ footer .footer-block .footer-right .footer-right-block .signature-block .signatu
   justify-content: space-between;
 }
 .top-block .top-left-box {
-  margin: 0 auto;
+  margin: auto;
   height: 45vh;
   width: 50%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
+  align-content: center;
 }
 .top-block .top-left-box .about-img {
   height: 90%;
@@ -345,7 +381,6 @@ footer .footer-block .footer-right .footer-right-block .signature-block .signatu
 }
 .top-block .top-right-box .about-title {
   margin-top: 0;
-  margin-bottom: 0;
   padding: 10px;
   font-size: 24px;
   font-weight: 400;
@@ -366,12 +401,9 @@ footer .footer-block .footer-right .footer-right-block .signature-block .signatu
   text-align: left;
   white-space: pre-line;
 }
-.top-block .top-right-box .about-text::first-line {
-  line-height: 0;
-}
 
 .bottom-block {
-  margin: 0 auto;
+  margin: 20px auto;
   width: 89%;
   min-height: 45vh;
   display: flex;
@@ -412,13 +444,14 @@ footer .footer-block .footer-right .footer-right-block .signature-block .signatu
   white-space: pre-line;
 }
 .bottom-block .bottom-right-box {
-  margin: 0 auto;
+  margin: auto;
   height: 45vh;
   width: 50%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
+  align-content: center;
 }
 .bottom-block .bottom-right-box .about-img {
   height: 90%;

@@ -45,17 +45,20 @@ footer-admin .footer-block-admin .footer-left .footer-left-block .title-block-ad
   width: 100%;
   height: auto;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
 }
-footer-admin .footer-block-admin .footer-left .footer-left-block .title-block-admin .copyrights {
+footer-admin .footer-block-admin .footer-left .footer-left-block .title-block-admin .copyrights-admin {
   font-size: 14px;
   font-weight: 400;
   line-height: auto;
   letter-spacing: 0;
+  font-size: 14px !important;
   color: #453B3A;
   text-align: center;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
 }
 footer-admin .footer-block-admin .footer-center {
   margin: 0 auto;

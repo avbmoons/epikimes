@@ -122,4 +122,32 @@ header-admin .header-block-admin .header-right .service-block .service-item-admi
 }
 header-admin .header-block-admin .header-right .service-block .service-item-admin .sign-out-link:hover {
   color: #3D70AF;
+}
+header-admin .header-block-admin .header-right .service-block .service-item-admin .service-item-block {
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+header-admin .header-block-admin .header-right .service-block .service-item-admin .service-item-block .service-item-link {
+  margin: auto;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+  text-decoration: none;
+}
+header-admin .header-block-admin .header-right .service-block .service-item-admin .service-item-block .active {
+  color: orangered;
+  font-weight: 600;
+}
+header-admin .header-block-admin .header-right .service-block .service-item-admin .service-item-block .link-separator {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #453B3A;
+}
+header-admin .header-block-admin .header-right .service-block .service-item-admin .service-item-block .service-item-link:hover {
+  color: #c0271e;
 }/*# sourceMappingURL=header-admin.css.map */

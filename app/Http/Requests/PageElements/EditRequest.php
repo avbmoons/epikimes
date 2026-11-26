@@ -23,6 +23,7 @@ class EditRequest extends FormRequest
     {
         return [
             'title' => ['nullable', 'string'],
+            'title_ru' => ['nullable', 'string'],
             'color' => ['required', 'string'],
             'image' => ['nullable'],    // 'image', 'mimes:jpeg,png,jpg,gif,svg,webp'],
         ];

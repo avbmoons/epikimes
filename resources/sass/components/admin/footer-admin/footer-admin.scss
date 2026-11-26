@@ -37,11 +37,13 @@
             margin: auto; // 0 auto;
             width: 100%;
             height: auto;
-            @include flex-vertical();
-            .copyrights {
+            @include flex-horizontal(); // flex-vertical();
+            .copyrights-admin {
               @include text-font(14px, 400, auto, 0);
+              font-size: 14px !important;
               color: $color-grey-dark;
               text-align: center; // left;
+              @include flex-horizontal();
             }
           }          
         }

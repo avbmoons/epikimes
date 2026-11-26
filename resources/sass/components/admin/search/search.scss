@@ -37,8 +37,9 @@ body {
         border-radius: 5px;
       }
       .input-search::placeholder {
-        @include text-font(14px, 200, 14px, 0);
-        color: $color-back-2;
+        @include text-font(14px, 300, 14px, 0);
+        color: $color-grey-dark; // $color-back-2;
+        font-style: italic;
       }
       .input-search:focus {
         border: 2px solid $color-orange;

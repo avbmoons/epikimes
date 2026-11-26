@@ -7,7 +7,7 @@
     <section class="forms-head-block admin">
       <div class="title-block">
         <div class="title-box">
-          <p class="title">Notification cleaner</p>
+          <p class="title">{{ ___('Notification cleaner')}}</p>
         </div>
       </div>
     </section>
@@ -24,9 +24,9 @@
 
       <div class="input-group admin">
         <div class="input-box middle" name="users-box" style="width: 40%;">
-          <label class="input-lable" for="filter_user_id">User ID</label>
+          <label class="input-lable" for="filter_user_id">{{ ___('User ID')}}</label>
           <select class="input-text" name="filter_user_id" id="filter_user_id" >
-            <option value="">--Select user--</option>
+            <option value="">--{{ ___('Select user')}}--</option>
             @foreach ($users as $user)
             <option value="{{ $user->id }}" {{ request('filter_user_id') == $user->id ? 'selected' : '' }}>[{{ $user->id }}] {{ $user->name }} {{ $user->email }}</option>
               {{-- <option value="{{ $user->id }}">[{{ $user->id }}] {{ $user->name }} {{ $user->email }}</option> --}}
@@ -35,9 +35,9 @@
           
         </div>
         <div class="input-box middle" name="subject-box" style="width: 40%;">
-          <label class="input-lable" for="filter_subject">Subject</label>
+          <label class="input-lable" for="filter_subject">{{ ___('Subject')}}</label>
           <select class="input-text" name="filter_subject" id="filter_subject" >
-            <option value="">--Select subject--</option>
+            <option value="">--{{ ___('Select subject')}}--</option>
             @foreach ($uniqueSubjects as $subject)
               <option value="{{ $subject }}" {{ request('filter_subject') == $subject ? 'selected' : '' }}>{{ $subject }}</option>
               {{-- <option value="{{ $subject }}">{{ $subject }}</option> --}}
@@ -48,26 +48,26 @@
 
       <div class="input-group admin">
         <div class="input-box mini" name="one-date-box" style="width: 25%;">
-          <label class="input-lable" for="filter_exact_date">Only for Date</label>
+          <label class="input-lable" for="filter_exact_date">{{ ___('Only for Date')}}</label>
           <input type="date" class="input-text" name="filter_exact_date" id="filter_exact_date" value="{{ request('filter_exact_date') }}" >          
         </div>
         <div class="input-box mini" name="order-date-box" style="width: 25%;">
-          <label class="input-lable" for="filter_order_date">Date and older</label>
+          <label class="input-lable" for="filter_order_date">{{ ___('Date and older')}}</label>
           <input type="date" class="input-text" name="filter_order_date" id="filter_order_date" value="{{ request('filter_order_date') }}">          
         </div>        
       </div>
 
       <div class="input-box admin" name="btns-box">
         <div class="input-group">
-          <button type="submit" class="btn-form">Preview</button>          
+          <button type="submit" class="btn-form">{{ ___('Preview...')}}</button>          
           {{-- <button type="reset" class="btn-form cancel">Reset</button>  --}}
-          <a class="btn-form cancel" href="{{ route('admin.notifications.cleaner') }}">Reset</a>
-          <a class="btn-form cancel" href="{{ route('admin.notifications.index') }}">Cancel</a>       
+          <a class="btn-form cancel" href="{{ route('admin.notifications.cleaner') }}">{{ ___('Reset')}}</a>
+          <a class="btn-form cancel" href="{{ route('admin.notifications.index') }}">{{ ___('Cancel')}}</a>       
         </div>
       </div>
 
       @if ($emptyError)
-        <p class="page-comments" style="color: red; margin-bottom: 20px;">Select at least one filter to clean</p>  
+        <p class="page-comments" style="color: red; margin-bottom: 20px;">{{ ___('Select at least one filter to clean')}}</p>  
       @endif
       
     </form>
@@ -85,9 +85,9 @@
 
                 <div class="input-box" name="btns-box" style="justify-content: center; align-content: center; margin-bottom: 0;">
                   <div class="input-group">                    
-                    <button type="submit" class="btn-form">Delete selection</button>
+                    <button type="submit" class="btn-form">{{ ___('Delete selection')}}</button>
                     <div style="height: 100%; display: flex; flex-direction: column; justify-content: center;">
-                      <p class="page-comments" >{{ $previewNotifications->total() }} records found preview</p>
+                      <p class="page-comments" >{{ $previewNotifications->total() }} {{ ___('records found preview')}}</p>
                     </div>                    
                   </div>
                 </div>
@@ -96,21 +96,21 @@
           @endif
 
           @if ($previewNotifications->isEmpty())
-              <p class="page-comments">No records found that match the selected filters.</p>
+              <p class="page-comments">{{ ___('No records found that match the selected filters')}}.</p>
           @else
       <section class="table-block" style="margin-top: 0; width: 70vw;">
             <table style="width: 100%; margin-left: 0;">
               <thead>
                 <tr>
-                  <th>Date</th>
-                  <th>User</th>
-                  <th>Subject</th>
+                  <th style="padding: 8px;">{{ ___('Date')}}</th>
+                  <th>{{ ___('User')}}</th>
+                  <th>{{ ___('Subject')}}</th>
                 </tr>
               </thead>
               <tbody>
                 @foreach ($previewNotifications as $notification)
                   <tr>
-                    <td>{{ $notification->created_at->format('d.m.Y H:i') }}</td>
+                    <td style="padding: 8px;">{{ $notification->created_at->format('d.m.Y H:i') }}</td>
                     <td>{{ $notification->notifiable->name }}</td>
                     <td>{{ $notification->data['title'] ?? '' }}</td>
                   </tr> 

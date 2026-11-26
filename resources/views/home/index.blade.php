@@ -12,12 +12,12 @@
         <div class="greeting-block" id="greetingBlock">
           <div class="title-link-block">
             @if (isset($elements['title_link_catalog']) && $elements['title_link_catalog']->is_visible)
-              <a href="{{ route('catalog') }}" class="title-link" id="titleLinkCatalog" style="color: {{ $elements['title_link_catalog']->color }}">{!! $elements['title_link_catalog']->title !!}</a>
+              <a href="{{ route('catalog') }}" class="title-link" id="titleLinkCatalog" style="color: {{ $elements['title_link_catalog']->color }}" onmouseover="this.style.color='#c0271e';" onmouseout="this.style.color='#5A0402';">{!! $elements['title_link_catalog']->trans('title') !!}</a>
             @endif
           </div>
           <div class="greeting-text-block">            
             @if (isset($elements['welcome_text']) && $elements['welcome_text']->is_visible)
-              <div class="greeting-text" id="welcomeText" style="color: {{ $elements['welcome_text']->color }}">{!! $elements['welcome_text']->title !!}</div>
+              <div class="greeting-text" id="welcomeText" style="color: {{ $elements['welcome_text']->color }}">{!! $elements['welcome_text']->trans('title') !!}</div>
               {{-- <p class="greeting-text" id="welcomeText" style="color: {{ $elements['welcome_text']->color }}">{!! $elements['welcome_text']->title !!}</p>                --}}
             @endif            
           </div>
@@ -31,14 +31,14 @@
           @if (isset($elements['collage_img']) && $elements['collage_img']->is_visible)
             <img src="{{ asset('storage/elements/'.$elements['collage_img']->image_path) }}" alt="image" class="collage-img" id="collageImg">        
           @endif          
-          <a href="{{ route('catalog') }}" class="collage-link">&#9472;&#9472;&#9472;&nbsp;Go to Catalog&nbsp;&#9472;&#9472;&#9472;</a>
+          <a href="{{ route('catalog') }}" class="collage-link">&#9472;&#9472;&#9472;&nbsp;{{ ___('Go to Catalog') }}&nbsp;&#9472;&#9472;&#9472;</a>
         </div>
         <div class="news-block">
           <div class="title-link-block" style="margin-bottom: 50px;">
-            <a href="#newImagesBlock" class="title-link" id="titleNews" style="color: {{ $elements['title_news']->color }}">
+            <a href="#newImagesBlock" class="title-link" id="titleNews" style="color: {{ $elements['title_news']->color }}" onmouseover="this.style.color='#c0271e';" onmouseout="this.style.color='#5A0402';">
               {{-- New arts --}}
               @if (isset($elements['title_news']) && $elements['title_news']->is_visible)
-              {!! $elements['title_news']->title !!}
+              {!! $elements['title_news']->trans('title') !!}
               @endif
             </a>
           </div>          

@@ -3,15 +3,24 @@
     <div class="footer-left">
       <div class="footer-left-block">
         <div class="title-block-admin">
-          <p class="copyrights" id="copyrights">&copy; 
+          <div class="copyrights-admin" style="color: {{ $footerElements['copyrights_owner']->color }}; font-size: 14px;">&copy;&nbsp;
             @if (isset($footerElements['copyrights_owner']) &&  $footerElements['copyrights_owner']->is_visible)
-            {{ $footerElements['copyrights_owner']->title }}
+            {!! $footerElements['copyrights_owner']->trans('title') !!}.&nbsp;
             @endif
-            All rights reserved. 
+            {{ ___('All rights reserved')}}.
             @if (isset($footerElements['copyrights_years']) &&  $footerElements['copyrights_years']->is_visible)
             {{ $footerElements['copyrights_years']->title }}
             @endif
-          </p>
+          </div>
+          {{-- <p class="copyrights-admin" style="color: {{ $footerElements['copyrights_owner']->color }}; font-size: 14px;">&copy;&nbsp;
+            @if (isset($footerElements['copyrights_owner']) &&  $footerElements['copyrights_owner']->is_visible)
+            {!! $footerElements['copyrights_owner']->trans('title') !!}.&nbsp;
+            @endif
+            {{ ___('All rights reserved')}}.
+            @if (isset($footerElements['copyrights_years']) &&  $footerElements['copyrights_years']->is_visible)
+            {{ $footerElements['copyrights_years']->title }}
+            @endif
+          </p> --}}
         </div>            
       </div>
     </div>

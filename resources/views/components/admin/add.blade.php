@@ -9,6 +9,9 @@
       </svg>
       </a>
     </button>            
-    <p class="lable-add">Add {{ $titleAdd }}</p>
+    <p class="lable-add">{{ ___('Add ' . ($titleAdd ?? '')) }}</p>
+
+    {{-- <p class="lable-add">{{ ___('Add') }} {{ ___($titleAdd ?? '') }}</p> --}}
+    {{-- <p class="lable-add">Add {{ $titleAdd }}</p> --}}
   </div>
 </div>

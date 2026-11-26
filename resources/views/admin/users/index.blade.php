@@ -5,7 +5,7 @@
   <section class="head-block">
     <div class="title-block">
       <div class="title-box">
-        <p class="title">Users</p>
+        <p class="title">{{ ___('Users')}}</p>
       </div>
     </div>
     <div class="services-block">
@@ -20,13 +20,13 @@
       <thead>
         <tr>
           <th class="th-id">#ID</th>
-          <th>IsAdmin</th>
-          <th>Name</th>
-          <th>E-mail</th>
+          <th>{{ ___('IsAdmin')}}</th>
+          <th>{{ ___('Name')}}</th>
+          <th>{{ ___('E-mail')}}</th>
           {{-- <th class="th-status">Status</th> --}}
-          <th class="th-fixed">Last login</th>
-          <th class="th-fixed">Updated</th>
-          <th class="th-fixed">Actions</th>
+          <th class="th-fixed">{{ ___('Last login')}}</th>
+          <th class="th-fixed">{{ ___('Updated')}}</th>
+          <th class="th-fixed">{{ ___('Actions')}}</th>
         </tr>
       </thead>
       <tbody>

@@ -6,7 +6,7 @@
   <section class="head-block">
     <div class="title-block">
       <div class="title-box">
-        <p class="title">Colors</p>
+        <p class="title">{{ ___('Colors')}}</p>
       </div>
     </div>
     <div class="services-block">
@@ -21,11 +21,11 @@
       <thead>
         <tr>
           <th class="th-id">#ID</th>
-          <th>Title</th>
-          <th>Description</th>
+          <th>{{ ___('Title')}}</th>
+          <th>{{ ___('Description')}}</th>
           {{-- <th class="th-status">Status</th> --}}
-          <th class="th-fixed">Updated</th>
-          <th class="th-fixed">Actions</th>
+          <th class="th-fixed">{{ ___('Updated')}}</th>
+          <th class="th-fixed">{{ ___('Actions')}}</th>
         </tr>
       </thead>
       <tbody>
