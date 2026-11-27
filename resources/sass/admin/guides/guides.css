@@ -373,6 +373,15 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
   letter-spacing: 0;
   color: #453B3A;
 }
+.guide .guide-block .guide-title-block .remark {
+  margin-left: 20px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: auto;
+  letter-spacing: 0;
+  color: #c0271e;
+  font-style: italic;
+}
 .guide .guide-block .guide-content-block {
   margin: 0 auto;
   width: 100%;
@@ -473,7 +482,7 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
 }
 .guide .guide-block .guide-content-block details .content-about .brown {
   color: #5A0402;
-  font-size: 14px;
+  font-size: 16px;
 }
 .guide .guide-block .guide-content-block details details {
   margin-left: 20px;

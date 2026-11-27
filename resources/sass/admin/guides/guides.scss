@@ -34,6 +34,12 @@
         @include text-font(24px, 400, 24px, 0);
         color: $color-grey-dark;
       }
+      .remark {
+        margin-left: 20px;
+        @include text-font(14px, 300, auto, 0);
+        color: $color-red;
+        font-style: italic;
+      }
     }
     .guide-content-block {
       margin: 0 auto; 
@@ -117,7 +123,7 @@
           }
           .brown {
             color: $color-brown;
-            font-size: 14px;
+            font-size: 16px;  // 14px;
           }
         } 
 
