@@ -133,5 +133,6 @@
   "records found preview": "записей найдено",
   "No records found that match the selected filters": "Не найдено записей по выбранным фильтрам",
   "Filters": "Фильтры",
-  "Send & close": "Отправить и закрыть"
+  "Send & close": "Отправить и закрыть",
+  "Copy password": "Копировать пароль"
 }

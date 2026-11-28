@@ -95,6 +95,13 @@
             width: fit-content; // 36px;
             height: fit-content;  // 36px;
             //border: 1px solid blue;
+            .auth-user-name {
+              margin: 0 auto;
+              margin-left: 0;
+              text-align: center;
+              color: $color-red;
+              @include text-font(12px, 400, auto, 0);
+            }
             .sign-out-link {
               //text-decoration: none;
               @include text-font(20px, 400, auto, 0);

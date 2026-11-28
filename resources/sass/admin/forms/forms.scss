@@ -86,6 +86,11 @@
       justify-content: space-between;
       object-fit: contain;
       //border: 1px solid green;
+      .password-add {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
       .input-lable {
         margin: 0 auto;
         margin-bottom: 20px;

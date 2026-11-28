@@ -344,9 +344,11 @@
             <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Name". Enter the name/nickname of the new user. This field is required.</p>
             <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"E-mail". Enter the e-mail address of the new user. This field is required. The address is verified during registration.</p>
             <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Password". Enter the user’s password. This field is required. When saving the user, the password will be encrypted. Remember the password you entered so that you can pass it on to the user to log in to the website.</p>
-            <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the new user and close the addition form. You will return to the list of users in the Admin panel, and you will see the newly added user in the list.</p>
-            <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;"Clear". If you want to clear the form fields, click this button.</p>
-            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button. You will return to the list of users in the Admin panel, and the new user will not be included in the list.</p>
+            <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;“Generate a random password.” Check this box if you want to generate a password randomly. When saving the user’s data, the password will be encrypted. Remember the entered or generated password so you can pass it to the user to log in to the site.</p>
+            <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;“Copy password.” Click if you want to copy the entered or generated password to remember it.</p>
+            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the new user and close the addition form. You will return to the list of users in the Admin panel, and you will see the newly added user in the list.</p>
+            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;"Clear". If you want to clear the form fields, click this button.</p>
+            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button. You will return to the list of users in the Admin panel, and the new user will not be included in the list.</p>
           </div>
         </details>
         {{-- Users. User edit  ---}}
@@ -365,9 +367,10 @@
             <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"E-mail". Here you can change the user’s e‑mail address.</p>
             <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;"Password". Here you can change the user’s password. You can enter the new password manually or generate a random password by checking box 6. If no action is taken, the password will not be changed.</p>
             <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;"Generate random password". Check this box if you want to change the password and have it generated randomly. When changes are saved in the user’s data, the password will be encrypted. The entered or generated password should be remembered so that it can be shared with the user for logging in to the website.</p>
-            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the changes you’ve made and close the editing form.</p>
-            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;"Clear". If you want to clear the form fields and fill them in again, click this button.</p>
-            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button.</p>
+            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;“Copy password.” Click if you want to copy the entered or generated password to remember it.</p>
+            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the changes you’ve made and close the editing form.</p>
+            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;"Clear". If you want to clear the form fields and fill them in again, click this button.</p>
+            <p class="text-about"><strong class="el-marker">10</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button.</p>
           </div>
         </details>
       </details>

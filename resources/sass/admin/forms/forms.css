@@ -103,6 +103,11 @@
   -o-object-fit: contain;
      object-fit: contain;
 }
+.form-input .input-box .password-add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
 .form-input .input-box .input-lable {
   margin: 0 auto;
   margin-bottom: 20px;

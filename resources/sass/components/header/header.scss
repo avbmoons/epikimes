@@ -85,8 +85,8 @@
           @include flex-horizontal();
           justify-content: flex-end;            
           .service-item {
-            margin: 0;
-            margin-right: 30px;
+            margin: 0 20px; // 0;
+            //margin-right: 30px;
             width: 36px;
             height: 36px;
             @include flex-vertical();
@@ -110,6 +110,13 @@
               .service-item-link:hover {
                 color: $color-red;
               }
+            }
+            .auth-user-name {
+              margin: 0 auto;
+              width: fit-content;
+              text-align: center;
+              color: $color-red;
+              @include text-font(12px, 400, auto, 0);
             }
             // .service-item-link {
             //   margin: auto;

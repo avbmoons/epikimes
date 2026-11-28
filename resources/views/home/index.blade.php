@@ -22,7 +22,7 @@
             @endif            
           </div>
           <div class="resource-link-block">
-            <a href="#">
+            <a href="https://www.instagram.com/shotgun_minis?stkn=MXRrMzNkMDNra2di&utm_source=qr" target="_blank">
               <img src="assets/icons/instagram-logo.png" alt="instagram" class="resource-link">
             </a>
           </div>

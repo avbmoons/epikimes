@@ -26,6 +26,7 @@
           <form action="{{ route('logout') }}" method="POST" id="logout-form">
             @csrf
             <a href="#" class="sign-out-link" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">{{ ___('Sign out')}}</a>
+            <p class="auth-user-name">{{ auth()->user()->name }}</p>
           </form>          
         </div>
       </div>

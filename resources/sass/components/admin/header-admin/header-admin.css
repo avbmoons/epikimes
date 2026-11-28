@@ -113,6 +113,16 @@ header-admin .header-block-admin .header-right .service-block .service-item-admi
   height: -moz-fit-content;
   height: fit-content;
 }
+header-admin .header-block-admin .header-right .service-block .service-item-admin .auth-user-name {
+  margin: 0 auto;
+  margin-left: 0;
+  text-align: center;
+  color: #c0271e;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: auto;
+  letter-spacing: 0;
+}
 header-admin .header-block-admin .header-right .service-block .service-item-admin .sign-out-link {
   font-size: 20px;
   font-weight: 400;

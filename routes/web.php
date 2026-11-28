@@ -18,6 +18,8 @@ use App\Http\Controllers\MailController;
 use App\Notifications\WelcomeNotification;
 use Illuminate\Support\Facades\Route;
 use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
 /*
@@ -96,3 +98,16 @@ Route::get('lang/{locale}', function ($locale) {
     }
     return redirect()->back();
 })->name('lang.switch');
+
+Route::post('/logout', function (Request $request) {
+
+$locale = $request->session()->get('locale', config('app.locale'));
+
+Auth::guard('web')->logout();
+$request->session()->invalidate();
+$request->session()->regenerateToken();
+
+$request->session()->put('locale', $locale);
+
+return redirect('/home');
+})->name('logout');

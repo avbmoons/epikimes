@@ -100,8 +100,7 @@ header .header-block .header-right .service-block {
   justify-content: flex-end;
 }
 header .header-block .header-right .service-block .service-item {
-  margin: 0;
-  margin-right: 30px;
+  margin: 0 20px;
   width: 36px;
   height: 36px;
   display: flex;
@@ -136,6 +135,17 @@ header .header-block .header-right .service-block .service-item .service-item-bl
 }
 header .header-block .header-right .service-block .service-item .service-item-block .service-item-link:hover {
   color: #c0271e;
+}
+header .header-block .header-right .service-block .service-item .auth-user-name {
+  margin: 0 auto;
+  width: -moz-fit-content;
+  width: fit-content;
+  text-align: center;
+  color: #c0271e;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: auto;
+  letter-spacing: 0;
 }
 header .header-block .header-right .service-block .last {
   margin-right: 0;

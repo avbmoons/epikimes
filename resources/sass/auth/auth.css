@@ -112,7 +112,7 @@
 .form-input-auth {
   margin: 0 auto 20px;
   width: 60%;
-  height: 67vh;
+  min-height: 67vh;
   border-radius: 5px;
   box-shadow: -10px 10px 5px 0px rgba(0, 0, 0, 0.2), 10px 10px 5px 0px rgba(0, 0, 0, 0.2);
   border-left: 3px solid #5A0402;
@@ -221,9 +221,7 @@
 }
 .form-input-auth .input-box-auth .check-box {
   margin-left: 0;
-  margin-top: 20px;
-  width: -moz-fit-content;
-  width: fit-content;
+  height: 32px;
 }
 @media only screen and (max-width: 1023px) {
   .form-input-auth .input-box-auth .check-box {
@@ -231,7 +229,7 @@
   }
 }
 .form-input-auth .input-box-auth .link-page-auth {
-  margin: 0 auto;
+  margin: 20px auto;
   width: 100%;
   font-size: 1.39vw;
   font-weight: 400;
@@ -266,10 +264,11 @@
   color: #EF9C33;
 }
 .form-input-auth .input-box-auth .btn-form-auth {
-  margin: 0 auto;
+  margin: 20px auto;
   margin-left: 0;
-  padding: 30px 40px;
+  padding: 20px 40px;
   width: auto;
+  min-width: 30%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -337,6 +336,13 @@
   .form-input-auth .input-box-auth .exit-btn {
     background-color: #EF9C33;
   }
+}
+.form-input-auth .remember-box {
+  margin-top: 20px;
+  width: 40%;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-content: center;
 }
 .form-input-auth .first {
   margin-top: 0;

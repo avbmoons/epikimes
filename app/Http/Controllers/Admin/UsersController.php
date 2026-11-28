@@ -92,17 +92,25 @@ class UsersController extends Controller
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
+        $user->is_admin = $validated['is_admin'];
 
         $passwordMessage = "";
 
-        if (!empty($validated['regenerate_password'])) {
-            $newPassword = Str::password(12);
-            $user->password = Hash::make($newPassword);
-            $passwordMessage = "New password generated: {$newPassword}";
-        } elseif (!empty($validated['password'])) {
+        // if (!empty($validated['regenerate_password'])) {
+        //     $newPassword = Str::password(12);
+        //     $user->password = Hash::make($newPassword);
+        //     $passwordMessage = "New password generated: {$newPassword}";
+        // } elseif (!empty($validated['password'])) {
+        //     $user->password = Hash::make($validated['password']);
+        //     $passwordMessage = "Password changed manually";
+        // }
+
+        if (!empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
-            $passwordMessage = "Password changed manually";
-        }
+            $passwordMessage = !empty($validated['regenerate_password'])
+            ? "New password generated: {$validated['password']}"
+            : "Password changed manually";
+        } 
 
         //$user = $user->fill($request->validated());
 

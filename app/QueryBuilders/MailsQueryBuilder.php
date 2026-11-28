@@ -56,7 +56,7 @@ class MailsQueryBuilder extends QueryBuilder
                     ->orWhere('updated_at', 'LIKE', "%{$search}%");
                 });
             })
-            ->orderBy('id', 'asc') // 'desc'
+            ->orderBy('id', 'desc') // 'asc' 'desc'
             ->paginate(10)
             ->withQueryString();
 
