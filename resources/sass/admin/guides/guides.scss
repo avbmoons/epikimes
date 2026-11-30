@@ -31,7 +31,7 @@
       @include flex-vertical();
       .guide-title {
         padding-left: 20px;
-        @include text-font(24px, 400, 24px, 0);
+        @include text-font((20px, 24px), 500, 24px, 0);
         color: $color-grey-dark;
       }
       .remark {
@@ -63,7 +63,7 @@
           font-weight: bold;
           cursor: pointer;
           list-style: none;          
-          @include text-font(22px, 400, auto, 0);
+          @include text-font((18px, 22px), 400, auto, 0);
           color: $color-blue; // $color-grey-dark;
           
           &::-webkit-details-marker {
@@ -85,7 +85,7 @@
           border-top: 1px solid #ddd;
           .text-about {
             padding: 5px 0;
-            @include text-font(16px, 400, auto, 0);
+            @include text-font((14px, 16px), 400, auto, 0);
             color: $color-grey-dark;
             text-align: left;
           }
@@ -97,8 +97,12 @@
             height: 36px;
             border-radius: 50%;
             color: $color-white;
-            @include text-font(24px, 500, auto, 0);
+            @include text-font((18px, 24px), 500, auto, 0);
             background-color: $color-orange;
+            @include media-smart {
+              width: 24px;
+              height: 24px;
+            }
           }
           .list-guide {
             margin: 10px auto;
@@ -120,6 +124,9 @@
             padding: 20px;
             @include flex-horizontal();
             object-fit: contain;
+            @include media-smart {
+              width: 100%;
+            }
           }
           .brown {
             color: $color-brown;
@@ -131,7 +138,7 @@
           margin-left: 20px;
           width: 90%;
           > summary {
-            @include text-font(20px, 500, auto, 0);
+            @include text-font((16px, 20px), 500, auto, 0);
             color: $color-red;
           }
         }  

@@ -32,6 +32,9 @@
       @include flex-vertical();
       //border: 1px solid green;
       position: relative;
+      @include media-smart {
+        justify-content: flex-start;
+      }
       .btn-up-block {
         margin: 0 auto;
         width: fit-content;
@@ -56,12 +59,23 @@
           margin: 0 auto;
           margin-top: $title-margin-top;  // 40px;
           width: $header-left-width;
-          .title-link {
-            @include text-font(30px, 400, auto, 0);
+          @include media-smart {
+            margin-top: 0;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+          }
+          #titleLinkCatalog.title-link {
+            //@include text-font(30px, 400, auto, 0);
+            @include text-font((20px, 30px), 500, auto, 0);
             color: $color-brown;
             text-decoration: none;
+            p {
+              display: inline;
+              margin: 0;
+            }
           }
-          .title-link:hover {
+          #titleLinkCatalog.title-link:hover {
             color: orangered; // $color-red;
           }
         }
@@ -69,12 +83,17 @@
           margin: 0 auto;
           margin-top: $title-margin-top;  // 40px;
           width: $header-center-width;
-          .greeting-text {
+          @include media-smart {
+            margin-bottom: 20px;
+            width: 100%;
+          }
+          #welcomeText.greeting-text {
             margin-top: 0;
             margin-bottom: 0;
             white-space: pre-line;
             text-align: center;
-            @include text-font(20px, 400, auto, 0);
+            //@include text-font(20px, 400, auto, 0);
+            @include text-font((16px, 20px), 400, auto, 0);
             color: $color-grey-dark;
           }
         }
@@ -100,6 +119,9 @@
         //border: 1px solid blueviolet;
         @include flex-horizontal();
         position: relative;
+        // @include media-smart {
+        //   margin-top: 20px;
+        // }
         .collage-img {
           margin: 0 auto;
           margin-top: 0;
@@ -107,19 +129,31 @@
           //width: 83%;
           height: 100%; // auto; // 100%;
           transition: filter 0.3s ease;
-          @include flex-vertical();          
+          @include flex-vertical(); 
+          @include media-smart {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+          }         
         }
         .collage-link {
           margin: 0 auto;
           width: 83%;
           text-decoration: none;
           text-align: center;
-          @include text-font(26px, 500, auto, 0);
+          //@include text-font(26px, 500, auto, 0);
+          @include text-font((18px, 26px), 500, auto, 0);
           color: $color-yellow;
           position: absolute;
           top: 48%;
           //display: none;
           opacity: 0;
+          @include media-smart {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            //top: 0;
+          }
         }
         .collage-link:hover {
           color: $color-orange;
@@ -134,7 +168,7 @@
         }
       }
       .news-block {
-        margin: 0 auto;
+        margin: 10px auto;
         margin-bottom: 80px;  // 100px;
         width: $block-width;
         height: auto;
@@ -145,23 +179,34 @@
           margin: 0 auto;
           margin-top: 40px;
           width: 100%;  // $header-left-width;
+          @include media-smart {
+            margin-top: 0;
+          }
           .title-link {
             margin-top: 0;
             margin-bottom: 0;
-            @include text-font(30px, 400, auto, 0);
+            //@include text-font(30px, 400, auto, 0);
+            @include text-font((20px, 30px), 500, auto, 0);
             color: $color-brown;
             text-decoration: none;
+            p {
+              display: inline;
+              margin: 0;
+            }
           }
           .title-link:hover {
             color: $color-red;
           }
         }
         .new-images-block {
-          margin: 60px auto;
+          margin: 40px auto;
           width: 83%; //100%;
           height: auto;
           @include flex-horizontal();
           justify-content: space-between;
+          @include media-smart {
+            margin: 0 auto;
+          }
           .new-image-card {
             margin: auto;
             height: 40vh; // 35vh;

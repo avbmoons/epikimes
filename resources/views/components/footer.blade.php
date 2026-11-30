@@ -13,7 +13,7 @@
               <p class="send-title">Send message:</p>
         </div> --}}
         <div class="title-block">
-          <p class="copyrights" id="copyrights" style="color: {{ $footerElements['copyrights_owner']->color }}">&copy;&nbsp; 
+          <div class="copyrights" id="copyrights" style="color: {{ $footerElements['copyrights_owner']->color }}">&copy;&nbsp; 
             @if (isset($footerElements['copyrights_owner']) &&  $footerElements['copyrights_owner']->is_visible)
             {!! $footerElements['copyrights_owner']->trans('title') !!}.&nbsp;
             @endif
@@ -21,7 +21,7 @@
             @if (isset($footerElements['copyrights_years']) &&  $footerElements['copyrights_years']->is_visible)
             {{ $footerElements['copyrights_years']->title }}
             @endif
-          </p>
+          </div>
         </div>            
       </div>
     </div>

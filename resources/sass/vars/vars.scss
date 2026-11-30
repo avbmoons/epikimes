@@ -1,5 +1,6 @@
 @use "sass:math";
 @use "sass:list";
+@use "sass:meta";
 
 $site-width: 100%;
 
@@ -54,6 +55,19 @@ $color-grey-light: #837E7B; //rgb(131, 126, 123)
 $color-white: #ffffff;  //rgb(255, 255, 255)
 $color-black: black;  //rgb(0, 0, 0)
 
+// the function clamp() for pixel->rem calculation
+@function fluid($min-px, $max-px, $min-vw: 360px, $max-vw: 1440px) {
+  $min-rem: math.div($min-px, 16px) * 1rem;
+  $max-rem: math.div($max-px, 16px) * 1rem;
+
+  $slope: math.div($max-px - $min-px, $max-vw - $min-vw);
+  $y-intersection: -$min-vw * $slope + $min-px;
+  $y-rem: math.div($y-intersection, 16px) * 1rem;
+  $slope-vw: $slope * 100vw;
+
+  @return clamp(#{$min-rem}, #{$y-rem} + #{$slope-vw}, #{$max-rem});
+}
+
 
 @mixin flex-vertical {
   display: flex;
@@ -68,10 +82,31 @@ $color-black: black;  //rgb(0, 0, 0)
   box-sizing: border-box;
 }
 
-@mixin text-font($font-size, $font-weight, $line-height, $letter-spacing) {
-  font-size: $font-size;
+// @mixin text-font($font-size, $font-weight, $line-height, $letter-spacing) {
+//   font-size: $font-size;
+//   font-weight: $font-weight;
+//   line-height: $line-height;
+//   letter-spacing: $letter-spacing;
+// }
+
+@mixin text-font($font-size, $font-weight: 400, $line-height: auto, $letter-spacing: 0) {
+  // font-size calculation
+  @if meta.type-of($font-size) == "list" and list.length($font-size) == 2 {
+    font-size: fluid(list.nth($font-size, 1), list.nth($font-size, 2));
+  } @else {
+    font-size: $font-size;
+  }
+
+  // line-height calculation
+  @if meta.type-of($line-height) == "list" and list.length($line-height) == 2 {
+    line-height: fluid(list.nth($line-height, 1), list.nth($line-height, 2));
+  } @else if $line-height == auto {
+    line-height: normal;
+  } @else {
+    line-height: $line-height;
+  }
+
   font-weight: $font-weight;
-  line-height: $line-height;
   letter-spacing: $letter-spacing;
 }
 
@@ -93,8 +128,14 @@ $color-black: black;  //rgb(0, 0, 0)
   }
 }
 
+// @mixin media-smart {
+//   @media only screen and (max-width: 768px) {
+//     @content;
+//   }
+// }
+
 @mixin media-smart {
-  @media only screen and (max-width: 768px) {
+  @media only screen and (max-width: 1024px) {
     @content;
   }
 }

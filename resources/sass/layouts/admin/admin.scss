@@ -31,6 +31,13 @@
       width: $site-width;
       height: 100vh - $header-height - $footer-height-admin;
       @include flex-vertical();
+      @include media-smart {
+        min-height: 100vh - $header-height - $footer-height-admin;
+        min-height: 100vh - $footer-height-admin;
+        height: auto;
+        overflow-y: auto;
+        justify-content: space-between;
+      }
       //border: 1px solid green;
       .main-block {
         margin: 0 auto;
@@ -49,6 +56,13 @@
           justify-content: flex-start;  // space-between;
           overflow-y: auto;
           background-color: $color-white;
+          @include media-smart {
+            //height: 100vh - $header-height - $footer-height-admin;
+            min-height: 100vh - $footer-height-admin;
+            //justify-content: space-between; // space-evenly;
+            width: 96%;
+            margin: 20px auto;
+          }
         }
       }
     }

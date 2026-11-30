@@ -16,6 +16,9 @@
     height: 80px;
     @include flex-horizontal();
     justify-content: space-between;
+    @include media-smart {
+      width: 96%;
+    }
     //border: 1px solid red;
     .title-block {
       margin: 0 auto;
@@ -76,6 +79,9 @@
     border-radius: 5px;
     @include flex-vertical();
     justify-content: space-around;
+    @include media-smart {
+      width: 96% !important;
+    }
     //background-color: grey;
     .input-box {
       margin: 0 auto;
@@ -95,7 +101,7 @@
         margin: 0 auto;
         margin-bottom: 20px;
         width: 100%;
-        @include text-font(2.4vh, 400, 2.4vh, 0);
+        @include text-font((18px, 24px), 400, auto, 0); //2.4vh
         color: $color-back-4;
       }
       .input-text {
@@ -104,7 +110,7 @@
         padding-left: 10px;
         width: 100%; 
         height: $input-height;
-        @include text-font(16px, 400, 14px, 0);
+        @include text-font((14px, 16px), 400, 14px, 0);
         color: $color-black;  // $color-grey-dark;
         border: 1px solid $color-back-2;
         border-radius: 5px;
@@ -112,7 +118,7 @@
         box-sizing: border-box;
       }
       .input-text::placeholder {
-        @include text-font(14px, 300, auto, 0);
+        @include text-font((12px, 14px), 300, auto, 0);
         color: $color-grey-dark;
         font-style: italic;
       }
@@ -140,6 +146,9 @@
         border-radius: 5px;
         text-align: center;
         align-content: center;
+        @include media-smart {
+          width: 60% !important;
+        }
       }
       .file-label:hover {
         color: white;
@@ -150,6 +159,10 @@
         margin-left: 10px;
         color: orange;
         align-content: center;
+        @include media-smart {
+          width: 90%;
+          text-align: center;
+        }
       }
       .combo-box {
         height: 3*$input-height;
@@ -171,14 +184,14 @@
         overflow-y: auto;
       }
       .area::placeholder {
-        @include text-font(14px, 300, auto, 0);
+        @include text-font((12px, 14px), 300, auto, 0);
         color: $color-grey-dark;
         font-style: italic;
       }
       .link-page {
         margin: 0 auto;
         width: 100%;
-        @include text-font(2.4vh, 300, 2.4vh, 0);
+        @include text-font((18px, 24px), 300, auto, 0); // 2.4vh
         text-decoration: none;
         text-align: left;
         color: $color-grey-dark;
@@ -192,8 +205,11 @@
         margin-top: 20px;
         margin-bottom: 20px;
         width: $form-btn-width;
+        @include media-smart {
+          width: 32%;
+        }
         height: $form-btn-height;
-        @include text-font(2.4vh, 300, 2.4vh, 0);
+        @include text-font((18px, 24px), 300, auto, 0); // 2.4vh
         color: $color-grey-dark;
         background-color: $color-back-2;
         border: none;
@@ -320,8 +336,13 @@
       @include flex-horizontal();
       justify-content: space-between;
       flex-direction: row;
+      @include media-smart {
+        @include flex-vertical();
+        justify-content: space-around;
+      }
     }            
   }
+
   .admin {
     margin-top: 0;
   }

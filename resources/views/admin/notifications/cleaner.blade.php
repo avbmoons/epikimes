@@ -98,7 +98,7 @@
           @if ($previewNotifications->isEmpty())
               <p class="page-comments">{{ ___('No records found that match the selected filters')}}.</p>
           @else
-      <section class="table-block" style="margin-top: 0; width: 70vw;">
+      <section class="table-block" style="margin-top: 0; width: 70vw;" id="tableNotiCleaner">
             <table style="width: 100%; margin-left: 0;">
               <thead>
                 <tr>

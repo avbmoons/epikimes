@@ -12,7 +12,7 @@
         <div class="greeting-block" id="greetingBlock">
           <div class="title-link-block">
             @if (isset($elements['title_link_catalog']) && $elements['title_link_catalog']->is_visible)
-              <a href="{{ route('catalog') }}" class="title-link" id="titleLinkCatalog" style="color: {{ $elements['title_link_catalog']->color }}" onmouseover="this.style.color='#c0271e';" onmouseout="this.style.color='#5A0402';">{!! $elements['title_link_catalog']->trans('title') !!}</a>
+              <a href="{{ route('catalog') }}" class="title-link" id="titleLinkCatalog" style="color: {{ $elements['title_link_catalog']->color }}" onmouseover="this.style.color='#c0271e';" onmouseout="this.style.color='#5A0402';">{!! strip_tags($elements['title_link_catalog']->trans('title'), '<strong><b><em><i>') !!}</a>
             @endif
           </div>
           <div class="greeting-text-block">            

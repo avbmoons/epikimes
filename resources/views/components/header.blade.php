@@ -11,13 +11,45 @@
         <a href="{{ route('catalog') }}" class="menu-item">{{ __('catalog')}}</a>
         <a href="{{ route('about') }}" class="menu-item last">{{ __('about')}}</a>
       </div>
+      <div class="menu-mini-block">
+        <button class="menu-mini-btn" type="button" onclick="menuMiniOpen();">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.5 10.5H28.5M7.5 18H28.5M7.5 25.5H28.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#453B3A"/>
+          </svg>
+        </button>
+        <div class="menu-mini" id="menuMini">
+          <div class="menu-mini-close">
+            <button class="close-btn" onclick="menuMiniClose();">&#10006;</button>
+          </div>
+          <a href="{{ route('lang.switch', 'en') }}" class="menu-mini-item {{ app()->getLocale() === 'en' ? 'active font-bold' : '' }}">EN</a>
+          <a href="{{ route('lang.switch', 'ru') }}" class="menu-mini-item {{ app()->getLocale() === 'ru' ? 'active font-bold' : '' }}" >RU</a>
+          <a href="{{ route('home') }}" class="menu-mini-item">{{ __('home')}}</a>
+          <a href="{{ route('catalog') }}" class="menu-mini-item">{{ __('catalog')}}</a>
+          <a href="{{ route('about') }}" class="menu-mini-item">{{ __('about')}}</a>
+          <a @if (Auth::check()) href="{{ route('mail.create') }}" @else onclick="alert('{{('Please, log in or register for mailing!')}}')" @endif class="menu-mini-item">{{ ___('send message')}}</a>
+          @unless (Auth::check())
+            <a href="{{ route('login') }}" class="menu-mini-item">{{ __('enter or register')}}</a>
+          @endunless
+          @if (Auth::check())
+            <form action="{{ route('logout') }}" method="POST" id="logout-form-mini" class="menu-mini-item">
+              @csrf
+              <a href="#" onclick="event.preventDefalt(); document.getElementById('logout-form-mini').submit();" class="menu-mini-item">{{ __('exit') }}</a>
+            </form>
+            <div class="auth-user-mini-name">{{ auth()->user()->name }}</div>
+          @endif
+          @if (Auth::check() && Auth::user()->isAdmin())
+          <a href="{{ route('admin.index') }}" class="menu-mini-item">{{ __('admin panel') }}</a>
+          @endif
+        </div>
+      </div>
     </div>
     <div class="header-right">
       <div class="service-block">
         <div class="service-item" name="locale" style="width: fit-content;">
           <div class="service-item-block">
             <a href="{{ route('lang.switch', 'en') }}" class="service-item-link {{ app()->getLocale() === 'en' ? 'active font-bold' : '' }}" title="English">EN</a> 
-            <span class="link-separator">&nbsp;|&nbsp;</span>                       
+            {{-- <span class="link-separator">&nbsp;|&nbsp;</span>  --}}
+            <span class="link-separator">|</span>                      
             <a href="{{ route('lang.switch', 'ru') }}" class="service-item-link {{ app()->getLocale() === 'ru' ? 'active font-bold' : '' }}" title="Русский">RU</a>
           </div>
         </div>
@@ -27,7 +59,7 @@
           @if (Auth::check())
             href="{{ route('mail.create') }}"  
           @else
-            onclick="alert({{ __('Please, log in or register for mailing!')}})"  
+            onclick="alert('{{ __('Please, log in or register for mailing!')}}')"  
           @endif 
           title="{{ __('Mail to author')}}"
           >
@@ -73,3 +105,19 @@
     </div>
   </div>
 </header>
+
+@push('js')
+  <script>
+    const menuMini = document.getElementById('menuMini');
+
+    function menuMiniOpen() {
+      menuMini.style.display = "flex";
+    }
+
+    function menuMiniClose() {
+      menuMini.style.display = "none";
+    }
+
+  </script>
+    
+@endpush

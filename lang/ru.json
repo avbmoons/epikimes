@@ -134,5 +134,8 @@
   "No records found that match the selected filters": "Не найдено записей по выбранным фильтрам",
   "Filters": "Фильтры",
   "Send & close": "Отправить и закрыть",
-  "Copy password": "Копировать пароль"
+  "Copy password": "Копировать пароль",
+  "send message": "отправить сообщение",
+  "exit": "выход",
+  "admin panel": "админ панель"
 }

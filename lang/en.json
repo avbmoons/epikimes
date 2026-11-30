@@ -134,5 +134,8 @@
   "No records found that match the selected filters": "No records found that match the selected filters",
   "Filters": "Filters",
   "Send & close": "Send & close",
-  "Copy password": "Copy password"
+  "Copy password": "Copy password",
+  "send message": "send message",
+  "exit": "exit",
+  "admin panel": "admin panel"
 }

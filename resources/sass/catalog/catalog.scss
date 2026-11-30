@@ -23,6 +23,9 @@
     @include flex-vertical();
     justify-content: space-between;
     flex-grow: 1;
+    @include media-smart {
+      justify-content: flex-start;
+    }
 
     @include headerfront('Roboto');
 
@@ -33,6 +36,9 @@
       @include flex-vertical();
       //border: 1px solid green;
       position: relative;
+      @include media-smart {
+        justify-content: flex-start;
+      }
       .btn-up-block {
         width: fit-content;
         position: sticky;
@@ -53,36 +59,55 @@
         //border: 1px solid blue;
         @include flex-horizontal();
         justify-content: space-between;
+        @include media-smart {
+          @include flex-vertical();
+        }
         .title-link-block {
           margin: auto;
           margin-top: $title-margin-top;  // 40px;
           width: $header-left-width;
+          @include media-smart {
+            margin-top: 0;
+            margin-bottom: 20px;
+            width: 100%;
+          }
           .title-link {
-            @include text-font(30px, 400, auto, 0);
+            //@include text-font(30px, 400, auto, 0);
+            @include text-font((20px, 30px), 400, auto, 0);
             color: $color-brown;
             text-decoration: none;
+            @include media-smart {
+              text-align: center;
+            }
           }
           .title-link:hover {
             color: $color-red;
           }
         }
-        .greeting-text-block {
-          margin: auto;
-          margin-top: $title-margin-top;  // 40px;
-          width: $header-center-width;
-          .greeting-text {
-            white-space: pre-line;
-            text-align: center;
-            @include text-font(20px, 400, 24px, 0);
-            color: $color-grey-dark;
-          }
-        }
+        // .greeting-text-block {
+        //   margin: auto;
+        //   margin-top: $title-margin-top;  // 40px;
+        //   width: $header-center-width;
+        //   @include media-smart {
+        //     width: 100%;
+        //   }
+        //   .greeting-text {
+        //     white-space: pre-line;
+        //     text-align: center;
+        //     //@include text-font(20px, 400, 24px, 0);
+        //     @include text-font((16px, 20px), 400, auto, 0);
+        //     color: $color-grey-dark;
+        //   }
+        // }
 
-        //
         .search-admin-block {
           margin-top: $title-margin-top;  // 40px;
           width: 100% - $header-left-width - $header-right-width;
           @include searchblock('Roboto');
+          @include media-smart {
+            margin-bottom: 20px;
+            width: 100%;
+          }
         }
 
         .resource-link-block {
@@ -92,6 +117,10 @@
           //border: 1px solid green;
           @include flex-horizontal();
           justify-content: flex-end;
+          @include media-smart {
+            width: 100%;
+            justify-content: center;
+          }
           .resource-link {
             border-bottom: 3px solid $color-grey-dark;
           }
@@ -116,6 +145,9 @@
           margin-left: 0;
           margin-right: 1.8%;
           width: 23%;
+          @include media-smart {
+            width: 100%;
+          }
           height: 48vh; // 40vh;
           border: 1px solid $color-back-2;
           border-radius: 5px;
@@ -154,6 +186,7 @@
                 margin: 0 auto;
                 width: 100%;
                 @include text-font(16px, 400, auto, 0);
+                //@include text-font((14px, 16px), 400, auto, 0);
                 color: $color-grey-dark;
                 text-align: left;
               } 

@@ -36,11 +36,16 @@ header-admin .header-block-admin .header-left-admin {
   justify-content: center;
   box-sizing: border-box;
 }
+@media only screen and (max-width: 768px) {
+  header-admin .header-block-admin .header-left-admin {
+    width: 79%;
+  }
+}
 header-admin .header-block-admin .header-left-admin .site-title-admin {
   margin: 0 auto;
   font-size: 26px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   text-decoration: none;
   color: #295173;
@@ -58,6 +63,11 @@ header-admin .header-block-admin .header-center-admin {
   justify-content: center;
   box-sizing: border-box;
 }
+@media only screen and (max-width: 768px) {
+  header-admin .header-block-admin .header-center-admin {
+    width: 20%;
+  }
+}
 header-admin .header-block-admin .header-center-admin .menu-block {
   margin: 0 auto;
   width: 100%;
@@ -65,12 +75,17 @@ header-admin .header-block-admin .header-center-admin .menu-block {
   justify-content: center;
   box-sizing: border-box;
 }
+@media only screen and (max-width: 768px) {
+  header-admin .header-block-admin .header-center-admin .menu-block {
+    display: none;
+  }
+}
 header-admin .header-block-admin .header-center-admin .menu-block .menu-item-admin {
   margin: 0;
   margin-right: 50px;
   font-size: 24px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   text-decoration: none;
   color: #453B3A;
@@ -78,8 +93,8 @@ header-admin .header-block-admin .header-center-admin .menu-block .menu-item-adm
 }
 header-admin .header-block-admin .header-center-admin .menu-block .admin {
   font-size: 24px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
 }
 header-admin .header-block-admin .header-center-admin .menu-block .last {
@@ -87,6 +102,156 @@ header-admin .header-block-admin .header-center-admin .menu-block .last {
 }
 header-admin .header-block-admin .header-center-admin .menu-block .menu-item-admin:hover {
   color: #3D70AF;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
+  margin: auto;
+  max-width: 90vw;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  display: none;
+}
+@media only screen and (max-width: 768px) {
+  header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
+    width: 100%;
+    display: flex;
+  }
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-btn-admin {
+  padding-right: 20px;
+  width: 100%;
+  height: auto;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  justify-content: flex-end;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin {
+  margin: 0 auto;
+  padding: 10px;
+  width: 90vw;
+  min-height: 15vh;
+  height: 90vh;
+  position: absolute;
+  top: 8vh;
+  right: 5vw;
+  float: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  justify-content: space-evenly;
+  display: none;
+  background-color: #8a8a8b;
+  opacity: 0.9;
+  z-index: 99;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .close-btn-admin {
+  padding-left: 10px;
+  width: -moz-fit-content;
+  width: fit-content;
+  font-size: 30px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #EF9C33;
+  text-align: right;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  top: 20px;
+  left: 20px;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  justify-content: space-between;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-sidebar-admin {
+  margin: 0;
+  width: 60%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  justify-content: space-evenly;
+  border-right: 1px solid #ffffff;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-sidebar-admin .menu-mini-sidebar-item {
+  margin: 0;
+  padding-left: 10px;
+  width: 100%;
+  text-decoration: none;
+  font-size: 20px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #ffffff;
+  text-align: left;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-sidebar-admin .active {
+  color: #F9E352;
+  font-weight: 600;
+  font-size: 24px;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-sidebar-admin .last {
+  margin-right: 0;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-menu-admin {
+  margin: 0;
+  padding-right: 10px;
+  width: 40%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  justify-content: space-evenly;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-menu-admin .menu-mini-item-admin {
+  margin: 0;
+  padding-right: 10px;
+  width: 100%;
+  text-decoration: none;
+  font-size: 20px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #ffffff;
+  text-align: right;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-menu-admin .active {
+  color: #F9E352;
+  font-weight: 600;
+  font-size: 24px;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-menu-admin .last {
+  margin-right: 0;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-menu-admin .link {
+  padding-right: 0;
+}
+header-admin .header-block-admin .header-center-admin .menu-mini-block-admin .menu-mini-admin .menu-mini-box-admin .menu-mini-menu-admin .auth-user-mini-name-admin {
+  margin: 10px auto;
+  width: 100%;
+  text-align: right;
+  color: #c0271e;
+  font-size: 12px;
+  line-height: normal;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 header-admin .header-block-admin .header-right {
   margin: 0 auto;
@@ -96,6 +261,12 @@ header-admin .header-block-admin .header-right {
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
+}
+@media only screen and (max-width: 768px) {
+  header-admin .header-block-admin .header-right {
+    width: 1%;
+    visibility: hidden;
+  }
 }
 header-admin .header-block-admin .header-right .service-block {
   margin: 0 auto;
@@ -119,14 +290,14 @@ header-admin .header-block-admin .header-right .service-block .service-item-admi
   text-align: center;
   color: #c0271e;
   font-size: 12px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
 }
 header-admin .header-block-admin .header-right .service-block .service-item-admin .sign-out-link {
   font-size: 20px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   color: #295173;
 }
@@ -141,8 +312,8 @@ header-admin .header-block-admin .header-right .service-block .service-item-admi
 header-admin .header-block-admin .header-right .service-block .service-item-admin .service-item-block .service-item-link {
   margin: auto;
   font-size: 20px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
   text-decoration: none;
@@ -153,8 +324,8 @@ header-admin .header-block-admin .header-right .service-block .service-item-admi
 }
 header-admin .header-block-admin .header-right .service-block .service-item-admin .service-item-block .link-separator {
   font-size: 20px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
 }

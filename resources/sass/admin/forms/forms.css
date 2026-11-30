@@ -14,6 +14,11 @@
   box-sizing: border-box;
   justify-content: space-between;
 }
+@media only screen and (max-width: 768px) {
+  .forms-head-block {
+    width: 96%;
+  }
+}
 .forms-head-block .title-block {
   margin: 0 auto;
   width: 100%;
@@ -34,8 +39,8 @@
 }
 .forms-head-block .title-block .title-box .title {
   font-size: 24px;
-  font-weight: 400;
   line-height: 24px;
+  font-weight: 400;
   letter-spacing: 0;
   color: #453B3A;
 }
@@ -50,8 +55,8 @@
   box-sizing: border-box;
   justify-content: space-between;
   font-size: 16px;
-  font-weight: 300;
   line-height: 16px;
+  font-weight: 300;
   letter-spacing: 0;
   color: #c0271e;
   border: 1px solid #d2d0cf;
@@ -90,6 +95,11 @@
   box-sizing: border-box;
   justify-content: space-around;
 }
+@media only screen and (max-width: 768px) {
+  .form-input {
+    width: 96% !important;
+  }
+}
 .form-input .input-box {
   margin: 0 auto;
   margin-bottom: 20px;
@@ -112,9 +122,9 @@
   margin: 0 auto;
   margin-bottom: 20px;
   width: 100%;
-  font-size: 2.4vh;
+  font-size: clamp(1.125rem, 1rem + 0.5555555556vw, 1.5rem);
+  line-height: normal;
   font-weight: 400;
-  line-height: 2.4vh;
   letter-spacing: 0;
   color: #8a8a8b;
 }
@@ -124,9 +134,9 @@
   padding-left: 10px;
   width: 100%;
   height: 40px;
-  font-size: 16px;
-  font-weight: 400;
+  font-size: clamp(0.875rem, 0.8333333333rem + 0.1851851852vw, 1rem);
   line-height: 14px;
+  font-weight: 400;
   letter-spacing: 0;
   color: black;
   border: 1px solid #d2d0cf;
@@ -135,17 +145,17 @@
   box-sizing: border-box;
 }
 .form-input .input-box .input-text::-moz-placeholder {
-  font-size: 14px;
+  font-size: clamp(0.75rem, 0.7083333333rem + 0.1851851852vw, 0.875rem);
+  line-height: normal;
   font-weight: 300;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
   font-style: italic;
 }
 .form-input .input-box .input-text::placeholder {
-  font-size: 14px;
+  font-size: clamp(0.75rem, 0.7083333333rem + 0.1851851852vw, 0.875rem);
+  line-height: normal;
   font-weight: 300;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
   font-style: italic;
@@ -175,6 +185,11 @@
   text-align: center;
   align-content: center;
 }
+@media only screen and (max-width: 768px) {
+  .form-input .input-box .file-label {
+    width: 60% !important;
+  }
+}
 .form-input .input-box .file-label:hover {
   color: white;
   background-color: #b5b0a1;
@@ -184,6 +199,12 @@
   margin-left: 10px;
   color: orange;
   align-content: center;
+}
+@media only screen and (max-width: 768px) {
+  .form-input .input-box .file-name {
+    width: 90%;
+    text-align: center;
+  }
 }
 .form-input .input-box .combo-box {
   height: 120px;
@@ -205,17 +226,17 @@
   overflow-y: auto;
 }
 .form-input .input-box .area::-moz-placeholder {
-  font-size: 14px;
+  font-size: clamp(0.75rem, 0.7083333333rem + 0.1851851852vw, 0.875rem);
+  line-height: normal;
   font-weight: 300;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
   font-style: italic;
 }
 .form-input .input-box .area::placeholder {
-  font-size: 14px;
+  font-size: clamp(0.75rem, 0.7083333333rem + 0.1851851852vw, 0.875rem);
+  line-height: normal;
   font-weight: 300;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
   font-style: italic;
@@ -223,9 +244,9 @@
 .form-input .input-box .link-page {
   margin: 0 auto;
   width: 100%;
-  font-size: 2.4vh;
+  font-size: clamp(1.125rem, 1rem + 0.5555555556vw, 1.5rem);
+  line-height: normal;
   font-weight: 300;
-  line-height: 2.4vh;
   letter-spacing: 0;
   text-decoration: none;
   text-align: left;
@@ -240,10 +261,17 @@
   margin-top: 20px;
   margin-bottom: 20px;
   width: 25%;
+}
+@media only screen and (max-width: 768px) {
+  .form-input .input-box .btn-form {
+    width: 32%;
+  }
+}
+.form-input .input-box .btn-form {
   height: 60px;
-  font-size: 2.4vh;
+  font-size: clamp(1.125rem, 1rem + 0.5555555556vw, 1.5rem);
+  line-height: normal;
   font-weight: 300;
-  line-height: 2.4vh;
   letter-spacing: 0;
   color: #453B3A;
   background-color: #d2d0cf;
@@ -373,6 +401,15 @@
   box-sizing: border-box;
   justify-content: space-between;
   flex-direction: row;
+}
+@media only screen and (max-width: 768px) {
+  .form-input .file-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    justify-content: space-around;
+  }
 }
 
 .admin {

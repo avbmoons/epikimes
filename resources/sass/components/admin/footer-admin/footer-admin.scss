@@ -27,6 +27,9 @@
         margin: 0 auto;
         width: $footer-left-width;
         height: 100%;
+        @include media-smart {
+          width: 80%;
+        }
         //border: 1px solid green;
         @include flex-vertical();
         .footer-left-block {
@@ -39,8 +42,8 @@
             height: auto;
             @include flex-horizontal(); // flex-vertical();
             .copyrights-admin {
-              @include text-font(14px, 400, auto, 0);
-              font-size: 14px !important;
+              @include text-font((12px, 14px), 400, auto, 0);
+              //font-size: 14px !important;
               color: $color-grey-dark;
               text-align: center; // left;
               @include flex-horizontal();
@@ -54,6 +57,9 @@
         height: 100%;
         //border: 1px solid green;
         @include flex-vertical();
+        @include media-smart {
+          width: 0;
+        }
         .footer-center-block {
           height: 70%;
           @include flex-horizontal();
@@ -65,17 +71,26 @@
         height: 100%;
         //border: 1px solid green;
         @include flex-vertical();
+        @include media-smart {
+          width: 20%;
+        }
         .footer-right-block {
           margin: 0 auto;
           width: 100%;
           height: 70%;  
           @include flex-horizontal();
-          justify-content: space-around;  
+          justify-content: space-around;         
           .socials-block {
             margin: 0 auto;
             width: 70%; 
+            height: 100%;
             @include flex-horizontal();
             justify-content: flex-end;  
+            object-fit: contain;
+            @include media-smart {
+              @include flex-vertical();
+              justify-content: center;
+            }
             .social-icon {
               width: 36px;
               height: 36px;

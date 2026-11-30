@@ -3,14 +3,14 @@
 @section('title', 'Start')
 @section('content')
 
-  <section class="head-block">
-    <div class="title-block">
-      <div class="title-box">
-        <p class="title">{{ ___('Admin Start')}}</p>
+  <section class="start-head-block">
+    <div class="start-title-block">
+      <div class="start-title-box">
+        <p class="start-title">{{ ___('Admin Start')}}</p>
       </div>
     </div>
-    <div class="services-block">
-      <div class="services-box"></div>
+    <div class="start-services-block">
+      <div class="start-services-box"></div>
     </div>
   </section>
   <section class="chart-rows-block">

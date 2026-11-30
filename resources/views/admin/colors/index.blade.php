@@ -33,7 +33,7 @@
         <tr>
           <td>{{ $color->id }}</td>
           <td>{{ $color->title }}</td>
-          <td>
+          <td class="td-title">
             <span style="
               display: inline-block; 
               width: 16px; 

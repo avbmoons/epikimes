@@ -16,6 +16,9 @@
     @include flex-vertical();
     justify-content: flex-start;
     background-color: $color-back-1;
+    @include media-smart {
+      display: none;
+    }
     //border-right: 1px solid $color-blue;
     .sidebar-menu-block {
       margin: auto;

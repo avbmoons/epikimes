@@ -36,6 +36,9 @@
         //border-right: 1px solid $color-blue;
         background-color: $color-back-1;
         @include flex-vertical();
+        @include media-smart {
+          width: 79%;
+        }
         .site-title-admin {
           margin: 0 auto;
           //margin-left: 0;
@@ -54,11 +57,17 @@
         height: 100%;
         //border: 1px solid green;
         @include flex-vertical();
+        @include media-smart {
+          width: 20%;
+        }
         .menu-block {
           margin: 0 auto;
           width: 100%;  
           @include flex-horizontal();
           //justify-content: space-around;
+          @include media-smart {
+            display: none;
+          }
           .menu-item-admin {
             margin: 0;  
             margin-right: 50px;
@@ -77,6 +86,129 @@
             color: $color-blue-light;
           }
         }
+        .menu-mini-block-admin {
+          margin: auto;
+          max-width: 90vw;
+          height: auto;
+          @include flex-vertical();
+          position: relative;
+          display: none;
+          @include media-smart {
+            width: 100%;
+            display: flex;
+          }
+          .menu-mini-btn-admin {
+            padding-right: 20px;
+            width: 100%;
+            height: auto;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            @include flex-horizontal();
+            justify-content: flex-end;
+          }
+          .menu-mini-admin {
+            margin: 0 auto;
+            padding: 10px;
+            width: 90vw;  // 100%;
+            //height: 100%;
+            min-height: $header-height * 1.5;
+            height: 100vh - $header-height;
+            position: absolute;
+            top: $header-height * 0.8;
+            right: 5vw; // -1vw;  // -1vw;
+            //left: 1vw;
+            float: left;
+            @include flex-vertical();
+            justify-content: space-evenly;
+            display: none;
+            background-color: $color-back-4;
+            opacity: 0.9;
+            z-index: 99;
+            .close-btn-admin {
+              padding-left: 10px;
+              width: fit-content;
+              @include text-font(30px, 500, auto, 0);
+              color: $color-orange;
+              text-align: right;
+              background: none;
+              border: none;
+              outline: none;
+              cursor: pointer;
+              top: 20px;
+              left: 20px;
+            }
+            .menu-mini-box-admin {
+              width: 100%;
+              height: 100%;
+              @include flex-horizontal();
+              justify-content: space-between;
+              .menu-mini-sidebar-admin {
+                margin: 0;  // 0 auto;
+                width: 60%;
+                height: auto;
+                @include flex-vertical();
+                justify-content: space-evenly;
+                border-right: 1px solid $color-white;
+                .menu-mini-sidebar-item {
+                  margin: 0;
+                  padding-left: 10px;
+                  width: 100%;
+                  text-decoration: none;
+                  @include text-font(20px, 500, auto, 0);
+                  color: $color-white;
+                  text-align: left;
+                }
+                .active {
+                  color: $color-yellow;  // orangered;
+                  font-weight: 600;
+                  font-size: 24px;
+                }
+                .last {
+                  margin-right: 0;
+                }
+              }
+              .menu-mini-menu-admin {
+                margin: 0;  // 0 auto;
+                padding-right: 10px;
+                width: 40%;
+                height: auto;
+                @include flex-vertical();
+                justify-content: space-evenly;
+                .menu-mini-item-admin {
+                  margin: 0;
+                  padding-right: 10px;
+                  width: 100%;
+                  text-decoration: none;
+                  @include text-font(20px, 500, auto, 0);
+                  color: $color-white;
+                  text-align: right;
+                } 
+                .active {
+                  color: $color-yellow;  // orangered;
+                  font-weight: 600;
+                  font-size: 24px;
+                }  
+                .last {
+                  margin-right: 0;
+                }
+                .link {
+                  padding-right: 0;
+                }
+                .auth-user-mini-name-admin {
+                  margin: 10px auto;
+                  width: 100%;  // fit-content;
+                  text-align: right;
+                  color: $color-red;
+                  @include text-font(12px, 400, auto, 0);
+                }                
+              }  
+         
+            }
+
+          }
+        }
       }
       .header-right {
         margin: 0 auto;
@@ -84,6 +216,10 @@
         height: 100%;
         //border: 1px solid green;
         @include flex-vertical();
+        @include media-smart {
+          width: 1%;
+          visibility: hidden;
+        }
         .service-block {
           margin: 0 auto;
           width: 100%;              

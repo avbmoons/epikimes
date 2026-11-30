@@ -48,7 +48,7 @@
           <table>
             <thead>
               <tr>
-                <th><input type="checkbox" id="select-all" style="font-size: 20px;" title="{{ ___('Select all files')}}"></th>
+                <th class="file-checkbox"><input type="checkbox" id="select-all" style="font-size: 20px;" title="{{ ___('Select all files')}}"></th>
                 <th>{{ ___('Preview')}}</th>
                 <th>{{ ___('File name')}}</th>
                 <th>{{ ___('Size')}}</th>
@@ -57,7 +57,7 @@
             <tbody>
                 @foreach($garbageFiles as $file)
                     <tr id="row-{{ Str::slug($file['name']) }}">
-                        <td>
+                        <td class="file-checkbox">
                             <input type="checkbox" class="file-checkbox" value="{{ $file['name'] }}" title="{{ ___('Select file')}}">
                         </td>
                         <td>

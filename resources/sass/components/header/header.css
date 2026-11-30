@@ -35,18 +35,23 @@ header .header-block .header-left {
   justify-content: center;
   box-sizing: border-box;
 }
-header .header-block .header-left .site-title {
+@media only screen and (max-width: 768px) {
+  header .header-block .header-left {
+    width: 79%;
+  }
+}
+header .header-block .header-left #titleSite.site-title {
   margin: 0 auto;
   margin-left: 0;
-  font-size: 36px;
+  font-size: clamp(1.375rem, 1.0833333333rem + 1.2962962963vw, 2.25rem);
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   text-decoration: none;
   color: #5A0402;
   text-align: left;
 }
-header .header-block .header-left .site-title:hover {
+header .header-block .header-left #titleSite.site-title:hover {
   color: #c0271e;
 }
 header .header-block .header-center {
@@ -58,6 +63,11 @@ header .header-block .header-center {
   justify-content: center;
   box-sizing: border-box;
 }
+@media only screen and (max-width: 768px) {
+  header .header-block .header-center {
+    width: 20%;
+  }
+}
 header .header-block .header-center .menu-block {
   margin: 0 auto;
   width: 100%;
@@ -65,12 +75,17 @@ header .header-block .header-center .menu-block {
   justify-content: center;
   box-sizing: border-box;
 }
+@media only screen and (max-width: 768px) {
+  header .header-block .header-center .menu-block {
+    display: none;
+  }
+}
 header .header-block .header-center .menu-block .menu-item {
   margin: 0;
   margin-right: 50px;
-  font-size: 28px;
+  font-size: clamp(1.125rem, 0.9166666667rem + 0.9259259259vw, 1.75rem);
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   text-decoration: none;
   color: #453B3A;
@@ -82,6 +97,105 @@ header .header-block .header-center .menu-block .last {
 header .header-block .header-center .menu-block .menu-item:hover {
   color: #c0271e;
 }
+header .header-block .header-center .menu-mini-block {
+  margin: auto;
+  max-width: 50vw;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  position: relative;
+  display: none;
+}
+@media only screen and (max-width: 768px) {
+  header .header-block .header-center .menu-mini-block {
+    width: 100%;
+    display: flex;
+  }
+}
+header .header-block .header-center .menu-mini-block .menu-mini-btn {
+  width: 100%;
+  height: auto;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  justify-content: flex-end;
+}
+header .header-block .header-center .menu-mini-block .menu-mini {
+  margin: 0 auto;
+  padding: 10px;
+  width: 90vw;
+  min-height: 15vh;
+  height: 88vh;
+  position: absolute;
+  top: 8vh;
+  right: -1vw;
+  float: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  display: none;
+  justify-content: space-evenly;
+  background-color: #8a8a8b;
+  opacity: 0.9;
+  z-index: 99;
+}
+header .header-block .header-center .menu-mini-block .menu-mini .close-btn {
+  padding-left: 10px;
+  width: -moz-fit-content;
+  width: fit-content;
+  font-size: 30px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #EF9C33;
+  text-align: right;
+  background: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  top: 20px;
+  left: 20px;
+}
+header .header-block .header-center .menu-mini-block .menu-mini .menu-mini-item {
+  margin: 0;
+  width: 100%;
+  text-decoration: none;
+  font-size: 20px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #ffffff;
+  text-align: center;
+}
+header .header-block .header-center .menu-mini-block .menu-mini .active {
+  color: #F9E352;
+  font-weight: 600;
+  font-size: 24px;
+}
+header .header-block .header-center .menu-mini-block .menu-mini .menu-mini-item:hover {
+  color: #ee4959;
+}
+header .header-block .header-center .menu-mini-block .menu-mini .auth-user-mini-name {
+  margin: 0 auto;
+  width: -moz-fit-content;
+  width: fit-content;
+  text-align: center;
+  color: #c0271e;
+  font-size: 12px;
+  line-height: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+header .header-block .header-center .menu-mini-block:hover .menu-mini {
+  display: flex;
+}
 header .header-block .header-right {
   margin: 0 auto;
   width: 25%;
@@ -90,6 +204,12 @@ header .header-block .header-right {
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
+}
+@media only screen and (max-width: 768px) {
+  header .header-block .header-right {
+    width: 1%;
+    visibility: hidden;
+  }
 }
 header .header-block .header-right .service-block {
   margin: 0 auto;
@@ -101,12 +221,13 @@ header .header-block .header-right .service-block {
 }
 header .header-block .header-right .service-block .service-item {
   margin: 0 20px;
-  width: 36px;
+  width: auto;
   height: 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   box-sizing: border-box;
+  cursor: pointer;
 }
 header .header-block .header-right .service-block .service-item .service-item-block {
   display: flex;
@@ -115,9 +236,9 @@ header .header-block .header-right .service-block .service-item .service-item-bl
 }
 header .header-block .header-right .service-block .service-item .service-item-block .service-item-link {
   margin: auto;
-  font-size: 20px;
+  font-size: clamp(1rem, 0.9166666667rem + 0.3703703704vw, 1.25rem);
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
   text-decoration: none;
@@ -127,9 +248,11 @@ header .header-block .header-right .service-block .service-item .service-item-bl
   font-weight: 600;
 }
 header .header-block .header-right .service-block .service-item .service-item-block .link-separator {
-  font-size: 20px;
+  margin-left: 5px;
+  margin-right: 5px;
+  font-size: clamp(1rem, 0.9166666667rem + 0.3703703704vw, 1.25rem);
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
 }
@@ -143,8 +266,8 @@ header .header-block .header-right .service-block .service-item .auth-user-name 
   text-align: center;
   color: #c0271e;
   font-size: 12px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
 }
 header .header-block .header-right .service-block .last {

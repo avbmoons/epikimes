@@ -15,11 +15,18 @@
   min-height: 0.5*($min-main-height + $footer-height);
   @include flex-horizontal();
   justify-content: space-between;
+  @include media-smart {
+    margin: 10px auto;
+    @include flex-vertical();
+  }
   //border: 1px solid green;
   .top-left-box {
     margin: auto; // 0 auto;
     height: 0.5*($min-main-height + $footer-height);  // 100%;
     width: 50%;
+    @include media-smart {
+      width: 100%;
+    }
     @include flex-vertical();
     align-content: center;
     //border: 1px solid violet;
@@ -34,6 +41,9 @@
     margin: 0 auto;
     height: 100%;
     width: 50%;
+    @include media-smart {
+      width: 100%;
+    }
     @include flex-vertical();
     justify-content: flex-start;
     //border: 1px solid orangered;
@@ -41,7 +51,8 @@
       margin-top: 0;
       //margin-bottom: 0;
       padding: 10px;  // 0 10px 0 10px;
-      @include text-font(24px, 400, auto, 0);
+      //@include text-font(24px, 400, auto, 0);
+      @include text-font((18px, 24px), 400, auto, 0);
       color: $color-brown;
       text-align: left;
       //white-space: pre-line;
@@ -50,7 +61,8 @@
       margin-top: 0;
       margin-bottom: 0;
       padding: 10px;
-      @include text-font(16px, 300, auto, 0);
+      //@include text-font(16px, 300, auto, 0);
+      @include text-font((14px, 16px), 300, auto, 0);
       color: $color-grey-dark;
       text-align: left;
       white-space: pre-line;
@@ -67,10 +79,18 @@
   //border: 1px solid green;
   @include flex-horizontal();
   justify-content: space-between;
+  @include media-smart {
+    margin: 10px auto;
+    @include flex-vertical();
+    flex-direction: column-reverse;
+  }
   .bottom-left-box {
     margin: 0 auto;
     height: 100%;
     width: 50%;
+    @include media-smart {
+      width: 100%;
+    }
     @include flex-vertical();
     justify-content: flex-start;
     //border: 1px solid orangered;
@@ -78,6 +98,7 @@
       margin-top: 0;
       padding: 10px;
       @include text-font(24px, 400, auto, 0);
+      @include text-font((18px, 24px), 400, auto, 0);
       color: $color-brown;
       text-align: left;
       //white-space: pre-line;
@@ -86,7 +107,8 @@
       margin-top: 0;
       margin-bottom: 0;
       padding: 10px;
-      @include text-font(16px, 300, auto, 0);
+      //@include text-font(16px, 300, auto, 0);
+      @include text-font((14px, 16px), 300, auto, 0);
       color: $color-grey-dark;
       text-align: left;
       white-space: pre-line;
@@ -96,6 +118,9 @@
     margin: auto; // 0 auto;
     height: 0.5*($min-main-height + $footer-height);  // 100%;
     width: 50%;
+    @include media-smart {
+      width: 100%;
+    }
     @include flex-vertical();
     align-content: center;
     //border: 1px solid violet;
@@ -107,3 +132,6 @@
     }
   }
 }
+
+
+
