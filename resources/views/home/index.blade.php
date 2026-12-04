@@ -51,15 +51,17 @@
               <div class="slider-viewport" id="newImagesBlock">
                 <div class="slider-track">
                   @foreach ($newItems as $item)
-                    @if ($item->file_path)
+                    {{-- @if ($item->images->isNotEmpty())     --}}
+                     {{-- ($item->file_path) --}}
                       <div class="slider-slide">
                         <div class="product-card">
-                          <img src="{{ asset('storage/catalog/'.$item->file_path) }}" alt="{{ $item->title }}">
+                          <img src="{{ $item->cover_url }}" alt="{{ $item->title }}">
+                          {{-- <img src="{{ asset('storage/catalog/'.$item->file_path) }}" alt="{{ $item->title }}"> --}}
                           <span class="badge-new">New image</span>
                           <p class="item-title-new">{{ $item->title }}</p>
                         </div>
                       </div>
-                    @endif  
+                    {{-- @endif   --}}
                   @endforeach
                 </div>
               </div>

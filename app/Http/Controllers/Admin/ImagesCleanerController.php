@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Item;
+use App\Models\ItemImage;
 use App\QueryBuilders\ItemsQueryBuilder;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -22,8 +23,20 @@ class ImagesCleanerController extends Controller
         $filesToDelete = $request->input('files');
         $deletedCount = 0;
 
+        // get the list of db files used
+        $usedImages = ItemImage::whereNotNull('file_path')
+            ->distinct()
+            ->pluck('file_path')
+            ->toArray();
+
         foreach ($filesToDelete as $fileName) {
             $fileName = basename($fileName);
+
+            // missing the file if it touched to one or more objects
+            if (in_array($fileName, $usedImages)) {
+                continue;
+            }
+
             $fullPath = 'catalog/' . $fileName;
 
             if (Storage::disk('public')->exists($fullPath)) {
@@ -43,7 +56,13 @@ class ImagesCleanerController extends Controller
      */
     public function index(): View
     {
-        $dbImages = Item::whereNotNull('file_path')->pluck('file_path')->toArray();
+        // get all unique file names from new table item_images
+        $dbImages = ItemImage::whereNotNull('file_path')
+            ->distinct()
+            ->pluck('file_path')
+            ->toArray();
+
+        //$dbImages = Item::whereNotNull('file_path')->pluck('file_path')->toArray();
         $diskFiles = Storage::disk('public')->files('catalog');
         $garbageFiles = [];
 

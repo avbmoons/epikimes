@@ -33,7 +33,8 @@ class EditRequest extends FormRequest
             'palette' => ['required', new Enum(Palette::class)],
             'size' => ['nullable', 'string'],
             'currency' => ['required', new Enum(Currency::class)],
-            'cost' => ['required','numeric', 'min:0'],
+            //'cost' => ['required','numeric', 'min:0'],
+            'cost' => ['nullable','numeric', 'min:0'],
             'year' => ['required', 'integer', 'min:1900', 'max:' . date('Y')],
             'file_path' => ['nullable', 'string'],
             'category_id'=> ['required', 'integer'],
@@ -41,6 +42,13 @@ class EditRequest extends FormRequest
             'status' => ['required', new Enum(Status::class)],
 
             'image' => ['nullable'],    // 'image', 'mimes:jpeg,png,ipg,gif', 'max:4096'],
+            'new_images' => ['nullable', 'array'],
+            'new_images.*' => ['image', 'mimes:jpeg,png,jpg,gif,webp,pdf', 'max:5120'], //'max:5120'
+            'existing_images' => ['nullable', 'array'],
+            'existing_images.*' => ['string'],
+            'delete_images' => ['nullable', 'array'],
+            'delete_images.*' => ['integer'],
+            'main_image' => ['nullable', 'string'],
         ];
     }
 

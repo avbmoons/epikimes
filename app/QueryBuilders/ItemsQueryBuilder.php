@@ -21,16 +21,24 @@ final class ItemsQueryBuilder extends QueryBuilder
 
   public function getAll(): Collection
   {
-    return $this->model->get();
+    //return $this->model->get();
+    return $this->model->with(['mainImag', 'images'])->get();
   }
 
   public function getAllWithSearch(): Collection
   {
     $search = request()->query('search');
+    $sort = request()->query('sort', 'default');    // + for sorting on front catalog
     $isYearOnly = preg_match('/^\d{4}$/', trim($search));
 
-    return Item::query()
-    ->with(['categories', 'colors'])  
+    //return Item::query()
+    $query = Item::query()
+
+    ->with(['categories', 'colors', 'mainImage', 'images'])   // +  'mainImage', 'images'
+    ->where('status', 'active') // + active item on front
+    ->whereHas('categories', function ($q) {
+      $q->where('status', 'active');
+    })  //+ active categories on front
     ->when($search, function($q) use ($search, $isYearOnly) {
       $q->where(function($inner) use ($search, $isYearOnly) {
         if (is_numeric($search) && !$isYearOnly) {
@@ -63,10 +71,26 @@ final class ItemsQueryBuilder extends QueryBuilder
             });
           }  
       });
-    })
-    ->orderBy('id', 'asc')
+    });
+
+    // Sorting by selected paremeter
+    match ($sort) {
+      'price_asc' => $query->orderBy('cost', 'asc'),
+      'price_desc' => $query->orderBy('cost', 'desc'),
+      'year_desc' => $query->orderBy('year', 'desc'),
+      'year_asc' => $query->orderBy('year', 'asc'),
+      'created_desc' => $query->orderBy('created_at', 'desc'),
+      'created_asc' => $query->orderBy('created_at', 'asc'),
+      'updated_desc' => $query->orderBy('updated_at', 'desc'),
+      'updated_asc' => $query->orderBy('updated_at', 'asc'),
+      default => $query->orderBy('id', 'asc'),
+    };
+
+
+    //->orderBy('id', 'asc')
     //->orderBy('id', 'desc')
-    ->get();
+    //->get();
+    return $query->get();
     //->paginate($quantity)
     //->withQueryString();
     //return $this->model->paginate($quantity);
@@ -74,17 +98,20 @@ final class ItemsQueryBuilder extends QueryBuilder
 
   public function getItemsByStatus(string $status): Collection
   {
-    return Item::query()->where('status', $status)->get();
+    //return Item::query()->where('status', $status)->get();
+    return Item::query()->with(['mainImage', 'images'])->where('status', $status)->get();
   }
 
   public function getItemsActive(): Collection
   {
-    return Item::query()->where('status', 'active')->get();
+    //return Item::query()->where('status', 'active')->get();
+    return Item::query()->with(['mainImage', 'images'])->where('status', 'active')->get();
   }
 
   public function getItemsByColors(): Collection
   {
     return $this->model
+        ->with(['mainImage', 'images']) // added
         ->join('item_has_colors', 'items.id', '=', 'item_has_colors.item_id')
         ->join('colors', 'item_has_colors.color_id', '=', 'colors.id')
         ->select('items.id', 'items.title', 'items.description', 'items.palette', 'items.size', 'items.currency', 'items.cost', 'items.year', 'items.file_path', 'items.category_id', 'items.is_new', 'items.status',)
@@ -94,20 +121,30 @@ final class ItemsQueryBuilder extends QueryBuilder
 
   public function getItemsWithImages(): Collection
   {
-    return $this->model->whereNotNull('file_path')->get();
+    //return $this->model->whereNotNull('file_path')->get();
+    return $this->model->with(['mainImage', 'images'])->whereHas('images')->get();
   }
 
   public function getItemById(int $id): Collection
   {
-    return Item::query()->where('id', $id)->get();
+    //return Item::query()->where('id', $id)->get();
+    return Item::query()->with(['mainImage', 'images'])->where('id', $id)->get();
   }
 
   public function getNewItems(): Collection
   {
     return Item::query()
+      ->with(['mainImage', 'images'])   // added
       ->where('is_new', true)
-      ->whereNotNull('file_path')
-      ->where('file_path', '!=', '')
+      ->where('status', 'active') // + active item on front
+      ->whereHas('categories', function ($q) {
+        $q->where('status', 'active');
+      })  //+ active categories on front
+      ->whereHas('images', function ($q) {
+        $q->whereNotNull('file_path')->where('file_path', '!=', '');
+      })
+      // ->whereNotNull('file_path')
+      // ->where('file_path', '!=', '')
       ->get();
   }
 
@@ -117,7 +154,7 @@ final class ItemsQueryBuilder extends QueryBuilder
     $isYearOnly = preg_match('/^\d{4}$/', trim($search));
 
     return Item::query()
-    ->with(['categories', 'colors'])  
+    ->with(['categories', 'colors', 'mainImage', 'images'])   // + 'mainImage', 'images'
     ->when($search, function($q) use ($search, $isYearOnly) {
       $q->where(function($inner) use ($search, $isYearOnly) {
         if (is_numeric($search) && !$isYearOnly) {
@@ -151,9 +188,18 @@ final class ItemsQueryBuilder extends QueryBuilder
           }  
       });
     })
-    ->orderBy('id', 'desc')
+    ->orderBy('updated_at', 'desc')
     ->paginate($quantity)
     ->withQueryString();
     //return $this->model->paginate($quantity);
   }
+
+  // public function getCoverUrlAttribute(): string
+  // {
+  //   $image = $this->mainImage ?? $this->images->first();
+
+  //   return $image
+  //     ? asset('storage/catalog/'.'$image->file_path')
+  //     : asset('images/no-image.png');
+  // }
 }

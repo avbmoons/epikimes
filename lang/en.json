@@ -137,5 +137,14 @@
   "Copy password": "Copy password",
   "send message": "send message",
   "exit": "exit",
-  "admin panel": "admin panel"
+  "admin panel": "admin panel",
+  "Images": "Images",
+  "Selected files": "Selected files",
+  "Files not selected": "Files not selected",
+  "Select from server storage": "Select from server storage",
+  "Search by filename...": "Search by filename...",
+  "Add": "Add",
+  "Main": "Main",
+  "Attached images": "Attached images",
+  "Unlink": "Unlink"
 }

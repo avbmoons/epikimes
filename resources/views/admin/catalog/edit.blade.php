@@ -19,7 +19,10 @@
     <form method="post" action="{{ route('admin.catalog.update', ['catalog' => $item->id]) }}" class="form-input admin" enctype="multipart/form-data">
       @csrf
       @method('put')
-      <div class="input-box admin" name="btns-box" >
+
+      <x-admin.gallery :item="$item" :existing-files="$existingFiles" />
+
+      {{-- <div class="input-box admin" name="btns-box" >
         <label for="picture" class="input-lable">{{ ___('Change Image')}}</label>
         <div class="input-group admin" >
           <div class="input-box file-button" name="file-box" style="margin-bottom: 0; height: calc(3*$input-height); justify-content: center;">
@@ -35,7 +38,7 @@
             @endif            
           </div>
         </div>
-      </div>      
+      </div>       --}}
       <div class="input-box admin" name="title-box">
         <label for="title" class="input-lable">{{ ___('Title')}}</label>            
         <input type="text" class="input-text" name="title" id="title" value="{{ old('title', $item->title) }}" @error('title') is-invalid @enderror>              

@@ -137,5 +137,14 @@
   "Copy password": "Копировать пароль",
   "send message": "отправить сообщение",
   "exit": "выход",
-  "admin panel": "админ панель"
+  "admin panel": "админ панель",
+  "Images": "Изображения",
+  "Selected files": "Выбрать файлы",
+  "Files not selected": "Файлы не выбраны",
+  "Select from server storage": "Выбрать из сохраненных на сервере",
+  "Search by filename...": "Найти по названию файла...",
+  "Add": "Добавить",
+  "Main": "Главное",
+  "Attached images": "Добавленные изображения",
+  "Unlink": "Отсоединить"
 }

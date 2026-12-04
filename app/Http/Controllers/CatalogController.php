@@ -27,14 +27,19 @@ class CatalogController extends Controller
         ]));
     }
 
-    public function show(int $id, Item $item, CategoriesQueryBuilder $categoriesQueryBuilder, ColorsQueryBuilder $colorsQueryBuilder): View
+    public function show(int $id, Item $item, CategoriesQueryBuilder $categoriesQueryBuilder, ColorsQueryBuilder $colorsQueryBuilder, ItemsQueryBuilder $itemsQueryBuilder): View
     {
-        $item = Item::findOrFail($id);
+        //$item = Item::findOrFail($id);
+        $item = Item::with(['images', 'mainImage'])->findOrFail($id);
+
+        $builder = new PageElementsQueryBuilder();
+        $elements = $builder->getElementsForPage('catalog');
 
         return \view('catalog.show', [
             'item' => $item,
             'categories' => $categoriesQueryBuilder->getAll(),
             'colors' => $colorsQueryBuilder->getAll(),
+            'elements' => $elements,
         ]);
     }
 }

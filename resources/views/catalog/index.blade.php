@@ -27,11 +27,12 @@
         </div>
         <div class="catalog-block">
           @forelse ($itemsList as $item)
-            @if ($item->status === 'active')           
+            @if ($item->status === 'active' && $item->categories?->status === 'active')           
               <a href="{{ route('itemId', ['id' => $item->id]) }}" id="item1Link" class="item-link">
                 <div class="catalog-item" id="item-1">
                   <div class="item-img-block">
-                    <img src="{{ asset('storage/catalog/'.$item->file_path)}}" alt="image" class="item-img">
+                    <img src="{{ $item->cover_url }}" alt="{{ $item->title }}" class="item-img">
+                    {{-- <img src="{{ asset('storage/catalog/'.$item->file_path)}}" alt="image" class="item-img"> --}}
                   </div>
                   <div class="item-txt-block">
                     <div class="txt-left-block">

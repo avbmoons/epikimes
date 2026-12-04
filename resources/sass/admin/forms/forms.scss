@@ -142,6 +142,7 @@
         background-color: $color-grey-light;
         border: 1px solid $color-back-2;
         color: $color-white;  // black;
+        @include text-font((16px, 20px), 400, auto, 0);
         cursor: pointer;
         border-radius: 5px;
         text-align: center;
@@ -159,6 +160,7 @@
         margin-left: 10px;
         color: orange;
         align-content: center;
+        @include text-font((14px, 16px), 400, auto, 0);
         @include media-smart {
           width: 90%;
           text-align: center;
@@ -209,7 +211,7 @@
           width: 32%;
         }
         height: $form-btn-height;
-        @include text-font((18px, 24px), 300, auto, 0); // 2.4vh
+        @include text-font((18px, 22px), 400, auto, 0); // 2.4vh
         color: $color-grey-dark;
         background-color: $color-back-2;
         border: none;
@@ -223,7 +225,7 @@
       .btn-form:hover {
         background-color: $color-back-3;
         color: $color-white;
-      } 
+      }
       .cancel {
         margin-right: 0;
         margin-left: 20px;

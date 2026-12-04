@@ -41,7 +41,8 @@
           <td>{{ $item->id }}</td>
           <td>{{ $item->title }}</td>
           {{-- <td>{{ $item->description }}</td> --}}
-          <td style="text-align: center; padding-left: 0;"><img class="thumbnail" src="{{ asset('storage/catalog/'.$item->file_path)}}" alt="image"></td>
+          <td style="text-align: center; padding-left: 0;"><img class="thumbnail" src="{{ $item->cover_url }}" alt="{{ $item->title }}"></td>
+          {{-- <td style="text-align: center; padding-left: 0;"><img class="thumbnail" src="{{ asset('storage/catalog/'.$item->file_path)}}" alt="image"></td> --}}
           <td>{{ $item->categories->title }}</td>
           <td>{{ $item->palette }}</td>
           <td>{{ $item->size }}</td>

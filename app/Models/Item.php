@@ -43,4 +43,23 @@ class Item extends Model
     {
         return $this->belongsToMany(Color::class, 'item_has_colors', 'item_id', 'color_id', 'id', 'id');
     }
+
+    public function images()
+    {
+        return $this->hasMany(ItemImage::class)->orderByDesc('is_main');
+    }
+
+    public function mainImage()
+    {
+        return $this->hasOne(ItemImage::class)->where('is_main', true);
+    }
+
+    public function getCoverUrlAttribute(): string
+    {
+        $image = $this->mainImage ?? $this->images->first();
+
+        return $image
+        ? asset('storage/catalog/'.$image->file_path)
+        : asset('images/no-image.png');
+    }
 }

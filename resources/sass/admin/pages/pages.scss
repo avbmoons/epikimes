@@ -181,7 +181,8 @@
               margin: 0 auto;
               padding-left: 0;
               height: 60px;
-              width: auto;
+              width: 90%; // auto;
+              object-fit: contain;
               // @include flex-horizontal();
               // align-self: center;
             }

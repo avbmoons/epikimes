@@ -38,6 +38,10 @@
           <p class="text-about brown">&#9679;&emsp;The "Catalog" on the site will display only those objects for which you set the status to "ACTIVE".</p>
           <p class="text-about brown">&#9679;&emsp;Therefore, if you don’t want to show the object to everyone, but still want it in the catalog — for example, for further development — set its status to “DRAFT”.</p>
           <p class="text-about brown">&#9679;&emsp;Similarly, for "Category" statuses, in the "ACTIVE" status, the category and its objects are shown in the catalog, and if the status is "DRAFT", they are hidden for everyone to see and only you, the admin, work with them.</p>
+          <p class="text-about brown"><strong>3 - about file uploads</strong>&nbsp;&#8594;&nbsp; </p>
+          <p class="text-about brown ">&#9679;&emsp;When creating or editing catalog items, you will upload files containing their images.</p>
+          <p class="text-about brown ">&#9679;&emsp;You can upload files in the following formats: jpeg, png, jpg, gif, webp, pdf.</p>
+          <p class="text-about brown ">&#9679;&emsp;The file size must not exceed 5 megabytes.</p>
         </div>
       </details>
       {{-- Start - Content statistics  ---}}
@@ -189,21 +193,22 @@
               src="{{ Vite::asset('resources/images/guides/en/en_04-1_Catalog_Create.png')}}"
               alt="admin-colors"
             />
-            <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;"Image. Select file". Here you can attach an image to the new object. If you click the “Select file” button, a file selection dialog will open, allowing you to choose a file from your computer. Select the file with the image of your item. You can attach files in png, jpg, jpeg, gif formats. This action is not mandatory, meaning you don’t have to add an image to the object.</p>
-            <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Title". Enter the name of the new item. This field is required.</p>
-            <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Description". Enter a description of the new item. This field is not mandatory, so you can leave it empty.</p>
-            <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Category". Select the item category from the drop‑down list. This field is required.</p>
-            <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;"Colors". Choose at least one color that you used when creating your work. You can choose several colors characteristic of the item.</p>
-            <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;"Size". Specify the dimensions of the item if you consider it necessary. This field is not mandatory, so you can leave it empty.</p>
-            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;"Year". Specify the year the item was created. This field is required.</p>
-            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;"Cost". Here you can indicate the cost of the item for sale. This is not mandatory, and besides, you can hide this field, and it won’t be displayed for items in the catalog on the site.</p>
-            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;"Currency". If you have specified the cost of the item, then indicate here in which currency. Four currencies are available: Armenian dram, US dollar, Euro, and Russian ruble.</p>
-            <p class="text-about"><strong class="el-marker">10</strong>&nbsp;&#8594;&nbsp;"Status". Set the status of the new item. If the category of the new item is active (its status is “Active”) and you want the new item to be immediately displayed in the catalog on the site, set the status to “Active”.</p>
-            <p class="text-about"><strong class="el-marker">11</strong>&nbsp;&#8594;&nbsp;"Palette". Choose the palette type for the new item – “monochrome” or “multicolor”.</p>
-            <p class="text-about"><strong class="el-marker">12</strong>&nbsp;&#8594;&nbsp;"Is New". If you want the item to be displayed on the website’s main page in the “New Arts” section, check this box.</p>
-            <p class="text-about"><strong class="el-marker">13</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the new item and close the addition form. You will return to the list of items in the “Catalog” section of the Admin Panel, and you will see the newly added item in the list.</p>
-            <p class="text-about"><strong class="el-marker">14</strong>&nbsp;&#8594;&nbsp;"Clear". If you want to clear the form fields, click this button.</p>
-            <p class="text-about"><strong class="el-marker">15</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button. You will return to the list of items in the “Catalog” section of the Admin Panel, and the new item will not be listed.</p>
+            <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;“Attached images.” This panel displays the images you have already attached to the object. Using the “Unlink” checkbox, which is available for each image, you can remove the image from the object. The unlinked file will remain in the image storage on the app server and will be available for new selection. You can also reassign the main image for the object, which will be displayed in the object’s card in the Catalog on the website</p>
+            <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;“Selected files.” Here you can select and attach a new image file. If you click the “Select files” button, a file selection dialog will open from your computer. Select a file or several files with an image of the object. You can attach files in the following formats: png, jpg, jpeg, gif, webp.</p>
+            <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;“Select from server storage (number)". Here you can select image files that are saved on the application server. The (number) in parentheses indicates the number of image files on the server that are available for your selection.</p>
+            <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Title". Enter the name of the new item. This field is required.</p>
+            <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;"Description". Enter a description of the new item. This field is not mandatory, so you can leave it empty.</p>
+            <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;"Category". Select the item category from the drop‑down list. This field is required.</p>
+            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;"Colors". Choose at least one color that you used when creating your work. You can choose several colors characteristic of the item.</p>
+            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;"Size". Specify the dimensions of the item if you consider it necessary. This field is not mandatory, so you can leave it empty.</p>
+            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;"Year". Specify the year the item was created. This field is required.</p>
+            <p class="text-about"><strong class="el-marker">10</strong>&nbsp;&#8594;&nbsp;"Cost". Here you can indicate the cost of the item for sale. This is not mandatory, and besides, you can hide this field, and it won’t be displayed for items in the catalog on the site.</p>
+            <p class="text-about"><strong class="el-marker">11</strong>&nbsp;&#8594;&nbsp;"Currency". If you have specified the cost of the item, then indicate here in which currency. Four currencies are available: Armenian dram, US dollar, Euro, and Russian ruble.</p>
+            <p class="text-about"><strong class="el-marker">12</strong>&nbsp;&#8594;&nbsp;"Status". Set the status of the new item. If the category of the new item is active (its status is “Active”) and you want the new item to be immediately displayed in the catalog on the site, set the status to “Active”.</p>
+            <p class="text-about"><strong class="el-marker">13</strong>&nbsp;&#8594;&nbsp;"Palette". Choose the palette type for the new item – “monochrome” or “multicolor”.</p>
+            <p class="text-about"><strong class="el-marker">14</strong>&nbsp;&#8594;&nbsp;"Is New". If you want the item to be displayed on the website’s main page in the “New Arts” section, check this box.</p>
+            <p class="text-about"><strong class="el-marker">15</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the new item and close the addition form. You will return to the list of items in the “Catalog” section of the Admin Panel, and you will see the newly added item in the list.</p>
+            <p class="text-about"><strong class="el-marker">16</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button. You will return to the list of items in the “Catalog” section of the Admin Panel, and the new item will not be listed.</p>
           </div>
         </details>
         {{-- Catalog. Item edit  ---}}
@@ -216,20 +221,66 @@
               src="{{ Vite::asset('resources/images/guides/en/en_04-2_Catalog_Edit.png')}}"
               alt="admin-colors"
             />
-            <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;"Change image. Select file". Here you can replace an already attached file or attach a new one if there was no image file before. If you click the “Select file” button, a file selection dialog will open, allowing you to choose a file from your computer. Select a file with an image of the object. You can attach files in png, jpg, jpeg, gif formats. The old file will remain in the image storage.</p>
-            <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Title". Here you can change the item’s name.</p>
-            <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Description". Here you can change the item’s description.</p>
-            <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Category". Here you can change the item category from the drop‑down list. This field is required.</p>
-            <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;"Colors". Here you can change the color or colors of the item.</p>
-            <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;"Size". Here you can change the dimensions of the item.</p>
-            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;"Year". Here you can change the year the item was created.</p>
-            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;"Cost". Here you can change the item’s cost.</p>
-            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;"Currency". Here you can change the currency of the item’s cost. There are four available currencies: Armenian dram, US dollar, Euro, and Russian ruble.</p>
-            <p class="text-about"><strong class="el-marker">10</strong>&nbsp;&#8594;&nbsp;"Status". Here you can change the item’s status. If the category of the item is active (it has the status “Active”) and you want the item to be displayed in the catalog on the website, set the status to “Active”.</p>
-            <p class="text-about"><strong class="el-marker">11</strong>&nbsp;&#8594;&nbsp;"Palette". Here you can change the type of the item’s palette – “monochrome” or “multicolor”.</p>
-            <p class="text-about"><strong class="el-marker">12</strong>&nbsp;&#8594;&nbsp;"Is New". Here you can change the condition for displaying the item on the website’s main page in the “New Arts section.</p>
-            <p class="text-about"><strong class="el-marker">13</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the changes and close the data modification form. You will return to the list of items in the “Catalog” section in the Admin panel.</p>
-            <p class="text-about"><strong class="el-marker">14</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button. You will return to the list of items in the “Catalog” section of the Admin Panel.</p>
+            <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;"“Attached images.” This panel displays the images you have already attached to the object. Using the “Unlink” checkbox, which is available for each image, you can remove the image from the object. The unlinked file will remain in the image storage on the app server and will be available for new selection. You can also reassign the main image for the object, which will be displayed in the object’s card in the Catalog on the website.</p>
+            <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;“Selected files.” Here you can select and attach a new image file. If you click the “Select files” button, a file selection dialog will open from your computer. Select a file or several files with an image of the object. You can attach files in the following formats: png, jpg, jpeg, gif, webp.</p>
+            <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;“Select from server storage (number)”. Here you can select image files that are saved on the application server. The (number) in parentheses indicates the number of image files on the server that are available for your selection.</p>
+            <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Title". Here you can change the item’s name.</p>
+            <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;"Description". Here you can change the item’s description.</p>
+            <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;"Category". Here you can change the item category from the drop‑down list. This field is required.</p>
+            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;"Colors". Here you can change the color or colors of the item.</p>
+            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;"Size". Here you can change the dimensions of the item.</p>
+            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;"Year". Here you can change the year the item was created.</p>
+            <p class="text-about"><strong class="el-marker">10</strong>&nbsp;&#8594;&nbsp;"Cost". Here you can change the item’s cost.</p>
+            <p class="text-about"><strong class="el-marker">11</strong>&nbsp;&#8594;&nbsp;"Currency". Here you can change the currency of the item’s cost. There are four available currencies: Armenian dram, US dollar, Euro, and Russian ruble.</p>
+            <p class="text-about"><strong class="el-marker">12</strong>&nbsp;&#8594;&nbsp;"Status". Here you can change the item’s status. If the category of the item is active (it has the status “Active”) and you want the item to be displayed in the catalog on the website, set the status to “Active”.</p>
+            <p class="text-about"><strong class="el-marker">13</strong>&nbsp;&#8594;&nbsp;"Palette". Here you can change the type of the item’s palette – “monochrome” or “multicolor”.</p>
+            <p class="text-about"><strong class="el-marker">14</strong>&nbsp;&#8594;&nbsp;"Is New". Here you can change the condition for displaying the item on the website’s main page in the “New Arts section.</p>
+            <p class="text-about"><strong class="el-marker">15</strong>&nbsp;&#8594;&nbsp;"Save & close". Save the changes and close the data modification form. You will return to the list of items in the “Catalog” section in the Admin panel.</p>
+            <p class="text-about"><strong class="el-marker">16</strong>&nbsp;&#8594;&nbsp;"Cancel". If you’ve changed your mind about making the changes, click this button. You will return to the list of items in the “Catalog” section of the Admin Panel.</p>
+          </div>
+        </details>
+        {{-- Catalog. Select files  ---}}
+        <details name="faq-sub">
+          <summary>Select files</summary>
+          <div class="content-about">
+            <p class="text-about">For each item in the catalog, you can select several image files.</p>
+            <p class="text-about">You can select files both from your computer’s local disk and from the application’s storage on the server.</p>
+            <img
+              class="guide-img"
+              src="{{ Vite::asset('resources/images/guides/en/en_04-3_Catalog_Create_Files_comp.png')}}"
+              alt="admin-colors"
+            />
+            <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;“Select from the computer local disk.” After clicking the “Select Files” button when creating a catalog item, a file selection dialog box opens. Several files are selected in the standard way for your OS (for Windows, with the Ctrl key held down).</p>
+            <img
+              class="guide-img"
+              src="{{ Vite::asset('resources/images/guides/en/en_04-4_Catalog_Create_Files_serv.png')}}"
+              alt="admin-colors"
+            />
+            <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;“Selected images from the local disk.” Select files in dialog “1,” and the images will appear in this panel.</p>
+            <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;“Select from server storage”. If you want to attach an image to an item that you’ve already used in the app before, click this button. A panel with images available in the app’s storage will open. If you click this button again, the panel with pictures will close.</p>
+            <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;“Panel with images in the application’s storage.” Here you can select images that you have already used in the application and attach them to an item. The panel opens when you click the “Select from server storage” button, and closes when you press the same button again.</p>
+            <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;“Search by file name.” This is a search by file name in the repository. The search is contextual; enter the file name, and the list will be filtered immediately.</p>
+            <p class="text-about"><strong class="el-marker">6</strong>&nbsp;&#8594;&nbsp;Adding and assigning the Main Image. On the file cards with images, there is a “Add” checkbox and a “Main” button. You need to check the “Add” checkbox if you want to add an image to the item. Select the “Main” button for the image that will be displayed in the item card in the Catalog on the website. There can be only one main image for an item.</p>
+            <img
+              class="guide-img"
+              src="{{ Vite::asset('resources/images/guides/en/en_04-6_Catalog_Edit_Files_comp.png')}}"
+              alt="admin-colors"
+            />
+            <p class="text-about"><strong class="el-marker">7</strong>&nbsp;&#8594;&nbsp;List of linked images for the item. If you are editing an item and images are already linked to it, they will be displayed in this panel. If you check the “Unlink” checkbox, the image will be unlinked from the item and will not be displayed in it after saving the changes.</p>
+            <p class="text-about"><strong class="el-marker">8</strong>&nbsp;&#8594;&nbsp;Selecting a file from the local disk. Use this to add an image from the local disk, as when creating an item.</p>
+            <img
+              class="guide-img"
+              src="{{ Vite::asset('resources/images/guides/en/en_04-7_Catalog_Edit_Files_serv.png')}}"
+              alt="admin-colors"
+            />
+            <p class="text-about"><strong class="el-marker">9</strong>&nbsp;&#8594;&nbsp;Adding images from the application’s storage. Use the same method as when creating an item.</p>
+            <p class="text-about">After selecting and saving several images in the item, all of them will be displayed in the detailed item card in the Catalog on the website. This card opens when you click on the item in the Catalog on the website.</p>
+            <img
+              class="guide-img"
+              src="{{ Vite::asset('resources/images/guides/en/en_04-8_Catalog_Front_show.png')}}"
+              alt="admin-colors"
+            />
+
           </div>
         </details>
       </details>

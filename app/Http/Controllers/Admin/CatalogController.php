@@ -15,6 +15,7 @@ use App\QueryBuilders\ItemsQueryBuilder;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class CatalogController extends Controller
@@ -42,6 +43,7 @@ class CatalogController extends Controller
             'statuses' => Status::all(),
             'palettes' => Palette::all(),
             'currency' => Currency::all(),
+            'existingFiles' => $this->getStorageFiles(),    // the list of files from storage/app/public/catalog
         ]);
     }
 
@@ -50,7 +52,7 @@ class CatalogController extends Controller
      */
     public function store(CreateRequest $request): RedirectResponse
     {
-        $data = $request->safe()->except(['image']);
+        $data = $request->safe()->except(['image', 'new_images', 'existing_images', 'delete_images', 'main_image']);
 
         $data['is_new'] = $request->has('is_new') ? 1 : 0;
         
@@ -58,22 +60,33 @@ class CatalogController extends Controller
             $data['year'] = date('Y');
         }
 
-        if ($request->hasFile('image')) {
-            $file = $request->file('image');
-            $fileName = $file->getClientOriginalName();
+        // if ($request->hasFile('image')) {
+        //     $file = $request->file('image');
+        //     $fileName = $file->getClientOriginalName();
 
-            $file->storeAs('catalog', $fileName, 'public');
+        //     $file->storeAs('catalog', $fileName, 'public');
 
-            $data['file_path'] = $fileName;
-        }
+        //     $data['file_path'] = $fileName;
+        // }
         
-        $item = Item::create($data); //($request->validated());
+        // $item = Item::create($data); //($request->validated());
 
-        if ($item->save()) {
-            $item->colors()->attach($request->getColorIds());
+        // if ($item->save()) {
+        //     $item->colors()->attach($request->getColorIds());
+        //     return redirect()->route('admin.catalog.index')->with('success', 'Item created success');
+        // }
+        // return back()->with('error', 'Item did not saved');
+        try {
+            DB::transaction(function () use ($data, $request) {
+                $item = Item::create($data);
+                $item->colors()->attach($request->getColorIds());
+                $this->syncImages($item, $request);
+            });
+
             return redirect()->route('admin.catalog.index')->with('success', 'Item created success');
+        } catch (\Exception $e) {
+            return back()->withInput()->with('error', 'Item did not saved: ' . $e->getMessage());
         }
-        return back()->with('error', 'Item did not saved');
     }
 
     /**
@@ -93,6 +106,8 @@ class CatalogController extends Controller
         $palettes = Palette::all();
         $currency = Currency::all();
 
+        $catalog->load('images');   //loading images
+
         return view('admin.catalog.edit', [
             'item' => $catalog,
             'categories' => $categoriesQueryBuilder->getAll(),
@@ -100,6 +115,7 @@ class CatalogController extends Controller
             'statuses' => $statuses,
             'palettes' => $palettes,
             'currency' => $currency,
+            'existingFiles' => $this->getStorageFiles(),    //files list from storage
         ]);
     }
 
@@ -112,34 +128,45 @@ class CatalogController extends Controller
 
     
         $item = $catalog;
-        $data = $request->safe()->except(['image']);
+        $data = $request->safe()->except(['image', 'new_images', 'existing_images', 'delete_images', 'main_image']);
 
         $data['is_new'] = $request->has('is_new') ? 1 : 0;
 
-        if ($request->hasFile('image')) {
-            // if ($item->file_path && Storage::disk('public')->exists('catalog/' . $item->file_path)) {
-            //     Storage::disk('public')->delete('catalog/' . $item->file_path);
-            // }
-            $file = $request->file('image');
-            $fileName = $file->getClientOriginalName();
+        // if ($request->hasFile('image')) {
+        //     // if ($item->file_path && Storage::disk('public')->exists('catalog/' . $item->file_path)) {
+        //     //     Storage::disk('public')->delete('catalog/' . $item->file_path);
+        //     // }
+        //     $file = $request->file('image');
+        //     $fileName = $file->getClientOriginalName();
 
-            $file->storeAs('catalog', $fileName, 'public');
+        //     $file->storeAs('catalog', $fileName, 'public');
 
-            $data['file_path'] = $fileName;            
-        } else {
-            $data['file_path'] = $item->file_path;
-        }
+        //     $data['file_path'] = $fileName;            
+        // } else {
+        //     $data['file_path'] = $item->file_path;
+        // }
 
-        //$item = $item->fill($request->validated());
+        // //$item = $item->fill($request->validated());
 
-        //if ($item->save()) {
-        if ($item->update($data)) {
-            $item->colors()->sync($request->getColorIds());
+        // //if ($item->save()) {
+        // if ($item->update($data)) {
+        //     $item->colors()->sync($request->getColorIds());
 
+        //     return redirect()->route('admin.catalog.index')->with('success', 'Changes are successful');
+        // }
+
+        // return \back()->with('error', 'No changes made');
+
+        try {
+            DB::transaction(function () use ($item, $data, $request) {
+                $item->update($data);
+                $item->colors()->sync($request->getColorIds());
+                $this->syncImages($item, $request);
+            });
             return redirect()->route('admin.catalog.index')->with('success', 'Changes are successful');
+        } catch (\Exception $e) {
+           return \back()->withInput()->with('error', 'No changes made: ' . $e->getMessage()); 
         }
-
-        return \back()->with('error', 'No changes made');
     }
 
     /**
@@ -150,9 +177,13 @@ class CatalogController extends Controller
         try {
             $item = $catalog;   //->delete();
 
-            if ($item->file_path && Storage::disk('public')->exists('catalog/' . $item->file_path)) {
-                Storage::disk('public')->delete('catalog/' . $item->file_path);
-            }
+            // if ($item->file_path && Storage::disk('public')->exists('catalog/' . $item->file_path)) {
+            //     Storage::disk('public')->delete('catalog/' . $item->file_path);
+            // }
+
+            // deleting only links? but images stay in storage
+            
+            $item->images()->delete();
 
             $item->colors()->detach();
 
@@ -165,4 +196,74 @@ class CatalogController extends Controller
             return \response()->json(['ok' => false, 'error' => $exception->getMessage()], 500);
         }
     }
+
+    /**
+     * Get the list of filenames from storage/app/public/catalog/
+     */
+    private function getStorageFiles(): array
+    {
+        $files = Storage::disk('public')->files('catalog');
+        return array_map(fn($file) => basename($file), $files);
+    }
+
+    /**
+     * Sync for object's gallery and select the main image
+     */
+    private function syncImages(Item $item, Request $request): void
+    {
+        // 1. Detach the deleted images (actualy for editing)
+        if ($request->filled('delete_images')) {
+            $item->images()->whereIn('id', $request->input('delete_images'))->delete();
+        }
+
+        // Reset the main image flag for all current object's images
+        $item->images()->update(['is_main' => false]);
+        $mainSelector = $request->input('main_image');
+
+        // 2. Load new files from local comp
+        if ($request->hasFile('new_images')) {
+            foreach ($request->file('new_images') as $index => $file) {
+                $fileName = $file->getClientOriginalName();
+                $file->storeAs('catalog', $fileName, 'public');
+
+                // use updateOrCreate for already existing filename of this object
+                $item->images()->updateOrCreate(
+                    ['file_path' => $fileName],
+                    ['is_main' => ($mainSelector === 'new_' . $index)]
+                );
+            }
+        }
+
+        // 3. Touch existing files selected from Storage
+        if ($request->filled('existing_images')) {
+            foreach ($request->input('existing_images') as $fileName) {
+                $cleanName = basename($fileName);
+                if (!Storage::disk('public')->exists('catalog/' . $cleanName)) {
+                    continue;
+                }
+
+                $item->images()->updateOrCreate(
+                    ['file_path' => $cleanName],
+                    ['is_main' => ($mainSelector === 'file_' . $cleanName)]
+                );
+            }
+        }
+
+        // 4. If early touching image select
+        if ($mainSelector && str_starts_with($mainSelector, 'id_')) {
+            $imageId = (int) str_replace('id_', '', $mainSelector);
+            $item->images()->where('id', $imageId)->update(['is_main' => true]);
+        }
+
+        // 5. If more than one image not selected as main? then select first of images
+        if ($item->images()->where('is_main', true)->doesntExist()) {
+            $firstImage = $item->images()->first();
+            if ($firstImage) {
+                $firstImage->update(['is_main' => true]);
+            }
+        }
+    }
+
+
+
 }

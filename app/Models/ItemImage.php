@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ItemImage extends Model
+{
+    use HasFactory;
+
+    protected $table = 'item_images';
+
+    protected $fillable = [
+        'item_id',
+        'file_path',
+        'is_main',
+    ];
+
+    protected $casts = [
+        'is_main' => 'boolean',
+    ];
+
+    public function item()
+    {
+        return $this->belongsTo(Item::class, 'item_id', 'id');
+    }
+}

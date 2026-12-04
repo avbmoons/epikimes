@@ -18,7 +18,10 @@
     @endif
     <form method="post" action="{{ route('admin.catalog.store') }}" class="form-input admin" enctype="multipart/form-data">
       @csrf
-      <div class="input-box admin" name="btns-box" >
+
+      <x-admin.gallery :existing-files="$existingFiles" />
+
+      {{-- <div class="input-box admin" name="btns-box" >
         <label for="picture" class="input-lable">{{ ___('Image')}}</label>
         <div class="input-group admin" >
           <div class="input-box file-button" name="file-box" style="margin-bottom: 0; height: calc(3*$input-height); justify-content: center;">
@@ -30,7 +33,7 @@
             <img class="image-preview" id="image-preview" src="#" alt="{{ ___('Preview')}}">
           </div>
         </div>
-      </div>      
+      </div>       --}}
       <div class="input-box admin" name="title-box">
         <label for="title" class="input-lable">{{ ___('Title')}}</label>            
         <input type="text" class="input-text" name="title" id="title" value="{{ old('title') }}" @error('title') is-invalid @enderror>              
