@@ -35,7 +35,7 @@ header .header-block .header-left {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header .header-block .header-left {
     width: 79%;
   }
@@ -63,7 +63,7 @@ header .header-block .header-center {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header .header-block .header-center {
     width: 20%;
   }
@@ -75,7 +75,7 @@ header .header-block .header-center .menu-block {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header .header-block .header-center .menu-block {
     display: none;
   }
@@ -108,7 +108,7 @@ header .header-block .header-center .menu-mini-block {
   position: relative;
   display: none;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header .header-block .header-center .menu-mini-block {
     width: 100%;
     display: flex;
@@ -205,7 +205,7 @@ header .header-block .header-right {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header .header-block .header-right {
     width: 1%;
     visibility: hidden;

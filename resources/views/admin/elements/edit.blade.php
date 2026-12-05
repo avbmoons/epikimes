@@ -16,9 +16,16 @@
         <x-alert type="danger" :message="$error"></x-alert>        
       @endforeach        
     @endif
+    @if (session('error'))
+      <x-alert type="danger" :message="session('error')"></x-alert>
+    @endif
+
     <form method="post" action="{{ route('admin.elements.update', ['element' => $element->id]) }}" class="form-input admin" enctype="multipart/form-data">
       @csrf
       @method('put')
+
+      <input type="hidden" name="return_query" value="{{ old('return_query', request()->getQueryString()) }}">
+
       @if ($element->image_path)
         <div class="input-box admin" name="btns-box" >
           <label for="picture" class="input-lable">{{ ___('Image')}}</label>
@@ -93,8 +100,13 @@
 
       <div class="input-box" name="btns-box">
         <div class="input-group">
-          <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>          
-          <a class="btn-form cancel" href="{{ route('admin.elements.index') }}">{{ ___('Cancel')}}</a>       
+          <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>
+          @php
+              $returnQuery = old('return_query', request()->getQueryString());
+              $cancelUrl = route('admin.elements.index') . ($returnQuery ? '?' . $returnQuery : '');
+          @endphp
+          {{-- <a class="btn-form cancel" href="{{ route('admin.elements.index') }}">{{ ___('Cancel')}}</a>           --}}
+          <a class="btn-form cancel" href="{{ $cancelUrl }}">{{ ___('Cancel')}}</a>       
         </div>
       </div> 
       @error('title')

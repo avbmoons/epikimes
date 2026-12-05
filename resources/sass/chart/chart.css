@@ -37,8 +37,8 @@
 .chart-rows-block .chart-title-block .charts-title {
   padding: 20px 0px;
   font-size: 1.67vw;
-  font-weight: 400;
   line-height: 1.67vw;
+  font-weight: 400;
   letter-spacing: 0;
 }
 @media only screen and (max-width: 376px) {
@@ -47,7 +47,7 @@
     line-height: 14px;
   }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .chart-rows-block .chart-title-block .charts-title {
     font-size: 16px;
     line-height: 16px;

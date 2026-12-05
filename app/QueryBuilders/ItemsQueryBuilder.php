@@ -2,16 +2,21 @@
 
 namespace App\QueryBuilders;
 
+use App\Models\Category;
 use App\Models\Color;
 use App\Models\Item;
+use App\Traits\HasSorting;
 use Brick\Math\BigInteger;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Schema;
 
 final class ItemsQueryBuilder extends QueryBuilder
 {
+  use HasSorting;
+
   public Builder $model;
 
   public function __construct()
@@ -29,6 +34,9 @@ final class ItemsQueryBuilder extends QueryBuilder
   {
     $search = request()->query('search');
     $sort = request()->query('sort', 'default');    // + for sorting on front catalog
+    $categoryColumn = app()->getLocale() === 'ru' && Schema::hasColumn('categories', 'title_RU')
+      ? 'COALESCE(NULLIF(title_RU, ""), title)'
+      : 'title';
     $isYearOnly = preg_match('/^\d{4}$/', trim($search));
 
     //return Item::query()
@@ -79,11 +87,14 @@ final class ItemsQueryBuilder extends QueryBuilder
       'price_desc' => $query->orderBy('cost', 'desc'),
       'year_desc' => $query->orderBy('year', 'desc'),
       'year_asc' => $query->orderBy('year', 'asc'),
-      'created_desc' => $query->orderBy('created_at', 'desc'),
-      'created_asc' => $query->orderBy('created_at', 'asc'),
-      'updated_desc' => $query->orderBy('updated_at', 'desc'),
-      'updated_asc' => $query->orderBy('updated_at', 'asc'),
-      default => $query->orderBy('id', 'asc'),
+      'category_asc' => $query->orderBy(Category::selectRaw($categoryColumn)->whereColumn('categories.id', 'items.category_id'), 'asc'),
+      'category_desc' => $query->orderBy(Category::selectRaw($categoryColumn)->whereColumn('categories.id', 'items.category_id'), 'desc'),
+      // 'created_desc' => $query->orderBy('created_at', 'desc'),
+      // 'created_asc' => $query->orderBy('created_at', 'asc'),
+      // 'updated_desc' => $query->orderBy('updated_at', 'desc'),
+      // 'updated_asc' => $query->orderBy('updated_at', 'asc'),
+      //default => $query->orderBy('id', 'asc'),
+      default => $this->applyBaseSort($query, $sort, 'asc'),  // 'desc' for Admin
     };
 
 
@@ -151,9 +162,14 @@ final class ItemsQueryBuilder extends QueryBuilder
   public function getItemsWithPagination(int $quantity = 10): LengthAwarePaginator
   {
     $search = request()->query('search');
+    $sort = request()->query('sort', 'default');    // + for sorting on front catalog
+    $categoryColumn = app()->getLocale() === 'ru' && Schema::hasColumn('categories', 'title_RU')
+      ? 'COALESCE(NULLIF(title_RU, ""), title)'
+      : 'title';
     $isYearOnly = preg_match('/^\d{4}$/', trim($search));
 
-    return Item::query()
+    //return Item::query()
+    $query = Item::query()
     ->with(['categories', 'colors', 'mainImage', 'images'])   // + 'mainImage', 'images'
     ->when($search, function($q) use ($search, $isYearOnly) {
       $q->where(function($inner) use ($search, $isYearOnly) {
@@ -187,10 +203,46 @@ final class ItemsQueryBuilder extends QueryBuilder
             });
           }  
       });
-    })
-    ->orderBy('updated_at', 'desc')
-    ->paginate($quantity)
+    });
+
+    // Sorting by selected paremeter
+    match ($sort) {
+      'title_asc' => $query->orderBy('title', 'asc'),
+      'title_desc' => $query->orderBy('title', 'desc'),
+      'status_asc' => $query->orderByRaw('CAST(status as CHAR) ASC'),
+      'status_desc' => $query->orderByRaw('CAST(status as CHAR) DESC'),
+      'price_asc' => $query->orderBy('cost', 'asc'),
+      'price_desc' => $query->orderBy('cost', 'desc'),
+      'year_desc' => $query->orderBy('year', 'desc'),
+      'year_asc' => $query->orderBy('year', 'asc'),
+      'category_asc' => $query->orderBy(Category::selectRaw($categoryColumn)->whereColumn('categories.id', 'items.category_id'), 'asc'),
+      'category_desc' => $query->orderBy(Category::selectRaw($categoryColumn)->whereColumn('categories.id', 'items.category_id'), 'desc'),
+      'palette_asc' => $query->orderByRaw('CAST(palette as CHAR) ASC'),
+      'palette_desc' => $query->orderByRaw('CAST(palette as CHAR) DESC'),
+      // 'created_desc' => $query->orderBy('created_at', 'desc'),
+      // 'created_asc' => $query->orderBy('created_at', 'asc'),
+      // 'updated_desc' => $query->orderBy('updated_at', 'desc'),
+      // 'updated_asc' => $query->orderBy('updated_at', 'asc'),
+      //default => $query->orderBy('id', 'asc'),
+      default => $this->applyBaseSort($query, $sort, 'desc'),  // 'desc' for Admin
+    };
+
+    //->orderBy('id', 'asc')
+
+    /** @var LengthAwarePaginator $paginator */
+    $paginator = $query->paginate($quantity);
+
+
+    return $paginator
+    //->paginate($quantity)
     ->withQueryString();
+
+
+
+
+    //->orderBy('updated_at', 'desc')
+    //->paginate($quantity)
+    //->withQueryString();
     //return $this->model->paginate($quantity);
   }
 

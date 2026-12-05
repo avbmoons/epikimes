@@ -49,6 +49,7 @@ class EditRequest extends FormRequest
             'delete_images' => ['nullable', 'array'],
             'delete_images.*' => ['integer'],
             'main_image' => ['nullable', 'string'],
+            'return_query' => ['nullable', 'string'],
         ];
     }
 

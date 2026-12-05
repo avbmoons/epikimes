@@ -36,7 +36,7 @@ header-admin .header-block-admin .header-left-admin {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-left-admin {
     width: 79%;
   }
@@ -63,7 +63,7 @@ header-admin .header-block-admin .header-center-admin {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin {
     width: 20%;
   }
@@ -75,7 +75,7 @@ header-admin .header-block-admin .header-center-admin .menu-block {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin .menu-block {
     display: none;
   }
@@ -114,7 +114,7 @@ header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
   position: relative;
   display: none;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
     width: 100%;
     display: flex;
@@ -262,7 +262,7 @@ header-admin .header-block-admin .header-right {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-right {
     width: 1%;
     visibility: hidden;
@@ -363,7 +363,7 @@ footer-admin .footer-block-admin .footer-left {
   width: 25%;
   height: 100%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer-admin .footer-block-admin .footer-left {
     width: 80%;
   }
@@ -410,7 +410,7 @@ footer-admin .footer-block-admin .footer-center {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer-admin .footer-block-admin .footer-center {
     width: 0;
   }
@@ -430,7 +430,7 @@ footer-admin .footer-block-admin .footer-right {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer-admin .footer-block-admin .footer-right {
     width: 20%;
   }
@@ -447,10 +447,22 @@ footer-admin .footer-block-admin .footer-right .footer-right-block {
 footer-admin .footer-block-admin .footer-right .footer-right-block .socials-block {
   margin: 0 auto;
   width: 70%;
+  height: 100%;
   display: flex;
   justify-content: center;
   box-sizing: border-box;
   justify-content: flex-end;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+@media only screen and (max-width: 1024px) {
+  footer-admin .footer-block-admin .footer-right .footer-right-block .socials-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    justify-content: center;
+  }
 }
 footer-admin .footer-block-admin .footer-right .footer-right-block .socials-block .social-icon {
   width: 36px;
@@ -476,7 +488,7 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
   justify-content: flex-start;
   background-color: #f7f3ef;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .sidebar {
     display: none;
   }
@@ -553,7 +565,7 @@ body {
   border: 1px solid #8a8a8b;
   border-radius: 5px;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .search-block {
     width: 100%;
   }
@@ -647,7 +659,7 @@ body {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .add-block {
     width: 96%;
   }
@@ -661,7 +673,7 @@ body {
   box-sizing: border-box;
   justify-content: flex-end;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .add-block .add-box {
     justify-content: flex-start;
     margin: 20px auto;
@@ -714,7 +726,7 @@ body {
   box-sizing: border-box;
   justify-content: space-between;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .start-head-block {
     margin: 40px auto;
   }
@@ -728,7 +740,7 @@ body {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .start-head-block .start-title-block {
     width: 100%;
   }
@@ -759,7 +771,7 @@ body {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .start-head-block .start-services-block {
     display: none;
   }
@@ -785,7 +797,7 @@ body {
   border: 1px solid #8a8a8b;
   border-radius: 5px;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .start-head-block .start-services-block .start-services-box .search-block {
     width: 100%;
   }
@@ -869,7 +881,7 @@ body {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .start-head-block .start-services-block .start-services-box .add-block {
     width: 96%;
   }
@@ -883,7 +895,7 @@ body {
   box-sizing: border-box;
   justify-content: flex-end;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .start-head-block .start-services-block .start-services-box .add-block .add-box {
     justify-content: flex-start;
     margin: 20px auto;
@@ -927,7 +939,7 @@ body {
   width: 100%;
   height: 90%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .chart-rows-block {
     min-height: 90vh;
     height: auto;
@@ -941,7 +953,7 @@ body {
   justify-content: space-around;
   overflow-y: auto;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .chart-rows-block {
     justify-content: space-between;
   }
@@ -955,7 +967,7 @@ body {
   box-sizing: border-box;
   justify-content: space-between;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .chart-rows-block .chart-mini-row {
     min-height: 20vh;
     flex-wrap: wrap;
@@ -967,7 +979,7 @@ body {
   width: 23%;
   height: 100%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .chart-rows-block .chart-mini-row .chart-mini {
     width: 45%;
     min-height: 20vh;
@@ -990,7 +1002,7 @@ body {
   width: 98%;
   height: 58%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .chart-rows-block .chart-one-row {
     margin: 40px auto;
     min-height: 35vh;

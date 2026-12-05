@@ -16,9 +16,15 @@
         <x-alert type="danger" :message="$error"></x-alert>        
       @endforeach        
     @endif
+    @if (session('error'))
+      <x-alert type="danger" :message="session('error')"></x-alert>
+    @endif
+
     <form method="post" action="{{ route('admin.catalog.update', ['catalog' => $item->id]) }}" class="form-input admin" enctype="multipart/form-data">
       @csrf
       @method('put')
+
+      <input type="hidden" name="return_query" value="{{ old('return_query', request()->getQueryString()) }}">
 
       <x-admin.gallery :item="$item" :existing-files="$existingFiles" />
 
@@ -123,7 +129,12 @@
         <div class="input-group">
           <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>          
           {{-- <button type="reset" class="btn-form cancel">Clear</button>  --}}
-          <a class="btn-form cancel" href="{{ route('admin.catalog.index') }}">{{ ___('Cancel')}}</a>       
+          @php
+              $returnQuery = old('return_query', request()->getQueryString());
+              $cancelUrl = route('admin.catalog.index') . ($returnQuery ? '?' . $returnQuery : '');
+          @endphp
+          {{-- <a class="btn-form cancel" href="{{ route('admin.catalog.index') }}">{{ ___('Cancel')}}</a>   --}}
+          <a class="btn-form cancel" href="{{ $cancelUrl }}">{{ ___('Cancel')}}</a>     
         </div>
       </div> 
       @error('category_id', 'color_ids', 'title', 'year', 'palette', 'status')

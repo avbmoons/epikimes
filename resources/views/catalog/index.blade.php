@@ -15,9 +15,21 @@
               <a href="{{ route('catalog') }}" class="title-link" id="titleCatalog" style="color: {{ $elements['title_catalog']->color }}">{!! $elements['title_catalog']->trans('title') !!}</a>
             @endif
           </div>
-          <div class="search-admin-block">
+          <div class="search-admin-block catalog-controls">
             <x-admin.search route-first="catalog" route-second="catalog"></x-admin.search>
-          </div>          
+            <x-admin.sort route="catalog" :options="[
+              'category_asc' => 'Category: A to Z',
+              'category_desc' => 'Category: Z to A',
+              'price_asc' => 'Cost: Low to High',
+              'price_desc' => 'Cost: High to Low',
+              'year_desc' => 'Year: Newest first',
+              'year_asc' => 'Year: Oldest first',
+            ]"></x-admin.sort>            
+          </div> 
+          
+          {{-- <div class="search-admin-block catalog-controls">
+
+          </div> --}}
 
           <div class="resource-link-block">
             <a href="#">

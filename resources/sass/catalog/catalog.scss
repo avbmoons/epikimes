@@ -103,6 +103,7 @@
         .search-admin-block {
           margin-top: $title-margin-top;  // 40px;
           width: 100% - $header-left-width - $header-right-width;
+          @include flex-horizontal();
           @include searchblock('Roboto');
           @include media-smart {
             margin-bottom: 20px;

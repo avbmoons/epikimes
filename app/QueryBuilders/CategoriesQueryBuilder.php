@@ -4,6 +4,7 @@ namespace App\QueryBuilders;
 
 use App\Models\Category;
 use App\Models\Color;
+use App\Traits\HasSorting;
 use Brick\Math\BigInteger;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -11,6 +12,8 @@ use Illuminate\Pagination\LengthAwarePaginator;
 
 final class CategoriesQueryBuilder extends QueryBuilder
 {
+  use HasSorting;
+
   public Builder $model;
 
   public function __construct()
@@ -41,7 +44,9 @@ final class CategoriesQueryBuilder extends QueryBuilder
   public function getCategoriesWithPagination(int $quantity = 10): LengthAwarePaginator
   {
     $search = request()->query('search');
-    return Category::query()
+    $sort = request()->query('sort', 'default');    // + for sorting on front catalog
+    //return Category::query()
+    $query = Category::query()
     ->when($search, function($q) use ($search) {
       $q->where(function($inner) use ($search) {
         if (is_numeric($search)) {
@@ -54,9 +59,25 @@ final class CategoriesQueryBuilder extends QueryBuilder
             ->orWhere('status', 'LIKE', "%{$search}%")
             ->orWhereRaw("DATE_FORMAT(updated_at, '%d.%m.%Y %H:%i') LIKE CONCAT('%', ?, '%')", [$search]);
       });
-    })
-    ->orderBy('id', 'asc')
-    ->paginate($quantity)
+    });
+
+    match ($sort) {
+      'title_asc' => $query->orderBy('title', 'asc'),
+      'title_desc' => $query->orderBy('title', 'desc'),
+      'status_asc' => $query->orderByRaw('CAST(status as CHAR) ASC'),
+      'status_desc' => $query->orderByRaw('CAST(status as CHAR) DESC'),
+      default => $this->applyBaseSort($query, $sort, 'asc'),
+    };
+
+    //$this->applyBaseSort($query, $sort, 'asc');
+    //->orderBy('id', 'asc')
+
+    /** @var LengthAwarePaginator $paginator */
+    $paginator = $query->paginate($quantity);
+
+
+    return $paginator
+    //->paginate($quantity)
     ->withQueryString();
 
     //return $this->model->paginate($quantity);

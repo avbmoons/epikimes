@@ -36,7 +36,7 @@ header-admin .header-block-admin .header-left-admin {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-left-admin {
     width: 79%;
   }
@@ -63,7 +63,7 @@ header-admin .header-block-admin .header-center-admin {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin {
     width: 20%;
   }
@@ -75,7 +75,7 @@ header-admin .header-block-admin .header-center-admin .menu-block {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin .menu-block {
     display: none;
   }
@@ -114,7 +114,7 @@ header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
   position: relative;
   display: none;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
     width: 100%;
     display: flex;
@@ -262,7 +262,7 @@ header-admin .header-block-admin .header-right {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-right {
     width: 1%;
     visibility: hidden;

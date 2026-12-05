@@ -32,8 +32,8 @@
 .title-block-auth .title-box-auth .title-auth {
   padding: 20px;
   font-size: 1.94vw;
-  font-weight: 400;
   line-height: 1.94vw;
+  font-weight: 400;
   letter-spacing: 0;
 }
 @media only screen and (max-width: 376px) {
@@ -42,7 +42,7 @@
     line-height: 18px;
   }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .title-block-auth .title-box-auth .title-auth {
     font-size: 20px;
     line-height: 20px;
@@ -66,8 +66,8 @@
   padding: 10px;
   width: auto;
   font-size: 1.39vw;
-  font-weight: 300;
   line-height: 1.39vw;
+  font-weight: 300;
   letter-spacing: 0;
 }
 @media only screen and (max-width: 376px) {
@@ -76,7 +76,7 @@
     line-height: 14px;
   }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .title-block-auth .title-box-auth .terve-auth {
     font-size: 16px;
     line-height: 16px;
@@ -146,8 +146,8 @@
   margin: 20px auto;
   width: 100%;
   font-size: 1.39vw;
-  font-weight: 400;
   line-height: 1.39vw;
+  font-weight: 400;
   letter-spacing: 0;
 }
 @media only screen and (max-width: 376px) {
@@ -156,7 +156,7 @@
     line-height: 14px;
   }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .form-input-auth .input-box-auth .input-lable-auth {
     font-size: 16px;
     line-height: 16px;
@@ -179,8 +179,8 @@
   height: -moz-fit-content;
   height: fit-content;
   font-size: 1.11vw;
-  font-weight: 300;
   line-height: 1.11vw;
+  font-weight: 300;
   letter-spacing: 0;
 }
 @media only screen and (max-width: 376px) {
@@ -189,7 +189,7 @@
     line-height: 10px;
   }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .form-input-auth .input-box-auth .input-text-auth {
     font-size: 12px;
     line-height: 12px;
@@ -232,8 +232,8 @@
   margin: 20px auto;
   width: 100%;
   font-size: 1.39vw;
-  font-weight: 400;
   line-height: 1.39vw;
+  font-weight: 400;
   letter-spacing: 0;
 }
 @media only screen and (max-width: 376px) {
@@ -242,7 +242,7 @@
     line-height: 14px;
   }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .form-input-auth .input-box-auth .link-page-auth {
     font-size: 16px;
     line-height: 16px;
@@ -274,8 +274,8 @@
   justify-content: center;
   box-sizing: border-box;
   font-size: 1.53vw;
-  font-weight: 400;
   line-height: 1.53vw;
+  font-weight: 400;
   letter-spacing: 0;
   text-align: center;
 }
@@ -285,7 +285,7 @@
     line-height: 18px;
   }
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .form-input-auth .input-box-auth .btn-form-auth {
     font-size: 20px;
     line-height: 20px;

@@ -17,9 +17,14 @@ class CategoriesController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(CategoriesQueryBuilder $categoriesQueryBuilder): View
+    public function index(CategoriesQueryBuilder $categoriesQueryBuilder): View | RedirectResponse
     {
         $categoriesList = $categoriesQueryBuilder->getCategoriesWithPagination();
+
+        if ($categoriesList->currentPage() > $categoriesList->lastPage() && $categoriesList->lastPage() > 0) {
+            return redirect()->to(request()->fullUrlWithQuery(['page' => $categoriesList->lastPage()]));
+        }
+
         return \view('admin.categories.index', [
             //'categoriesList' => $categoriesQueryBuilder->getAll(),
             'categoriesList'=> $categoriesList
@@ -73,12 +78,20 @@ class CategoriesController extends Controller
      */
     public function update(EditRequest $request, Category $category): RedirectResponse
     {
-        $category = $category->fill($request->validated());
+        $data = $request->safe()->except(['return_query']);
+
+        //$category = $category->fill($request->validated());        
+        $category = $category->fill($data);
 
         if ($category->save()) {
-            return redirect()->route('admin.categories.index');
+            return $this->redirectBackToList(
+                'admin.categories.index',
+                $request->input('return_query'),
+                'Category updayed successfully'
+            );
+            // return redirect()->route('admin.categories.index');
         }
-        return back();
+        return back()->withInput();
     }
 
     /**

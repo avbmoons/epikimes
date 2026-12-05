@@ -5,6 +5,7 @@
 @use "../../components/admin/footer-admin/footer-admin.scss" as *;
 @use "../../components/admin/sidebar/sidebar.scss" as *;
 @use "../../components/admin/search/search.scss" as *;
+@use "../../components/admin/sort/sort.scss" as *;
 @use "../../components/admin/add-item/add-item.scss" as *;
 @use "../forms/forms.scss" as *;
 
@@ -101,9 +102,11 @@
         }
         //border: 1px solid orange;
 
-        @include searchblock(Roboto);
+        @include searchblock('Roboto');
 
-        @include addblock(Roboto);
+        @include catalog-sort('Roboto');
+
+        @include addblock('Roboto');
 
       }
     }

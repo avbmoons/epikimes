@@ -31,6 +31,7 @@ class EditRequest extends FormRequest
             'email' => ['required', 'string'],
             'password' => ['nullable', 'string', Password::defaults()],
             'regenerate_password' => ['nullable', 'boolean'],
+            'return_query' => ['nullable', 'string'],
         ];
     }
 

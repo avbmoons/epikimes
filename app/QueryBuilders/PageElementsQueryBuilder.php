@@ -3,12 +3,15 @@
 namespace App\QueryBuilders;
 
 use App\Models\PageElement;
+use App\Traits\HasSorting;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 final class PageElementsQueryBuilder extends QueryBuilder
 {
+  use HasSorting;
+
   public Builder $model;
 
   public function __construct()
@@ -34,7 +37,10 @@ final class PageElementsQueryBuilder extends QueryBuilder
   public function getElementsWithPagination(int $quantity = 10): LengthAwarePaginator
   {
     $search = request()->query('search');
-    return PageElement::query()
+    $sort = request()->query('sort', 'default');    // + for sorting 
+
+    //return PageElement::query()
+    $query = PageElement::query()
       ->when($search, function($q) use ($search) {
         $q->where(function($inner) use ($search) {
           if (is_numeric($search)) {
@@ -50,10 +56,22 @@ final class PageElementsQueryBuilder extends QueryBuilder
               ->orWhere('is_visible', 'LIKE', "%{$search}%")
               ->orWhereRaw("DATE_FORMAT(updated_at, '%d.%m.%Y %H:%i') LIKE CONCAT('%', ?, '%')", [$search]);
         });
-      })
-      ->orderBy('id', 'asc')
+      });
+
+      match ($sort) {
+      'page_asc' => $query->orderBy('page', 'asc'),
+      'page_desc' => $query->orderBy('page', 'desc'),
+      default => $this->applyBaseSort($query, $sort, 'asc'),
+    };
+
+    /** @var LengthAwarePaginator $paginator */
+    $paginator = $query->paginate($quantity);
+
+
+    return $paginator
+      //->orderBy('id', 'asc')
       //->groupBy('page')
-      ->paginate($quantity)
+      //->paginate($quantity)
       ->withQueryString();
   }
 }

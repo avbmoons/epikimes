@@ -115,10 +115,16 @@ class UsersController extends Controller
         //$user = $user->fill($request->validated());
 
         if ($user->save()) {
-            return redirect()->route('admin.users.index')
-                ->with('success', "Data updated success. {$passwordMessage}");
+            return $this->redirectBackToList(
+                'admin.users.index',
+                $request->input('return_query'),
+                "Data updated success. {$passwordMessage}"
+            );
+
+            //return redirect()->route('admin.users.index')
+               // ->with('success', "Data updated success. {$passwordMessage}");
         }
-        return back();
+        return back()->withInput();
     }
 
     /**

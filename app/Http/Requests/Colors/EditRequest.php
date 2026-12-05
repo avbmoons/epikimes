@@ -24,6 +24,7 @@ class EditRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'min:3', 'max:100'],
             'description' => ['nullable', 'string'],
+            'return_query' => ['nullable', 'string'],
         ];
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\QueryBuilders;
 
+use App\Traits\HasSorting;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Notifications\DatabaseNotification;
@@ -10,6 +11,8 @@ use Override;
 
 final class NotificationsQueryBuilder extends QueryBuilder
 {
+  use HasSorting;
+
   public Builder $model;
 
   public function __construct()
@@ -25,7 +28,10 @@ final class NotificationsQueryBuilder extends QueryBuilder
   public function getNotificationsWithPagination(int $quantity = 10): LengthAwarePaginator
   {
     $search = request()->query('search');
-    return DatabaseNotification::query()
+    $sort = request()->query('sort', 'default');    // + for sorting
+
+    //return DatabaseNotification::query()
+    $query = DatabaseNotification::query()
     ->when($search, function($q) use ($search) {
       $q->where(function($inner) use ($search) {
         $inner->when(is_numeric($search), function($sub) use ($search) {
@@ -45,9 +51,25 @@ final class NotificationsQueryBuilder extends QueryBuilder
                         ->orWhere('email', 'LIKE', "%{$search}%");
             });
       });
-    })
-    ->orderBy('created_at', 'desc')
-    ->paginate($quantity)
+    });
+
+    match ($sort) {
+      // 'username_asc' => $query->orderBy('username', 'asc'),
+      // 'username_desc' => $query->orderBy('username', 'desc'),
+      // 'status_asc' => $query->orderByRaw('CAST(status as CHAR) ASC'),
+      // 'status_desc' => $query->orderByRaw('CAST(status as CHAR) DESC'),
+      default => $this->applyBaseSort($query, $sort, 'desc'),
+    };
+
+    //$this->applyBaseSort($query, $sort, 'asc');
+    //->orderBy('id', 'asc')
+
+    /** @var LengthAwarePaginator $paginator */
+    $paginator = $query->paginate($quantity);
+
+    return $paginator
+    //->orderBy('created_at', 'desc')
+    //->paginate($quantity)
     ->withQueryString();
   }
 }

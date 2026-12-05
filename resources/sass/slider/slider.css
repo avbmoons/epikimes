@@ -66,15 +66,15 @@
   color: #ffffff;
   padding: 4px 8px;
   font-size: 12px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   border-radius: 4px;
 }
 .custom-slider .product-card .item-title-new {
   font-size: 16px;
+  line-height: normal;
   font-weight: 500;
-  line-height: auto;
   letter-spacing: 0;
   color: #453B3A;
 }
@@ -90,8 +90,8 @@
   cursor: pointer;
   z-index: 99;
   font-size: 20px;
+  line-height: normal;
   font-weight: 400;
-  line-height: auto;
   letter-spacing: 0;
   transition: background 0.2s;
 }

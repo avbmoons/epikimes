@@ -16,9 +16,16 @@
         <x-alert type="danger" :message="$error"></x-alert>        
       @endforeach        
     @endif
+    @if (session('error'))
+      <x-alert type="danger" :message="session('error')"></x-alert>
+    @endif
+
     <form method="post" action="{{ route('admin.colors.update', ['color' => $color]) }}" class="form-input admin">
       @csrf
       @method('put')
+
+      <input type="hidden" name="return_query" value="{{ old('return_query', request()->getQueryString()) }}">
+
       <div class="input-box admin" name="title-box">
         <label for="title" class="input-lable">{{ ___('Title')}}</label>            
         <input type="text" class="input-text" name="title" id="title" value="{{ $color->title }}" @error('title') is-invalid @enderror>              
@@ -51,7 +58,12 @@
         <div class="input-group">
           <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>          
           {{-- <button type="reset" class="btn-form cancel">Clear</button>  --}}
-          <a class="btn-form cancel" href="{{ route('admin.colors.index') }}">{{ ___('Cancel')}}</a>       
+          @php
+              $returnQuery = old('return_query', request()->getQueryString());
+              $cancelUrl = route('admin.colors.index') . ($returnQuery ? '?' . $returnQuery : '');
+          @endphp
+          {{-- <a class="btn-form cancel" href="{{ route('admin.colors.index') }}">{{ ___('Cancel')}}</a> --}}
+          <a class="btn-form cancel" href="{{ $cancelUrl }}">{{ ___('Cancel')}}</a>       
         </div>
       </div> 
       @error('title')

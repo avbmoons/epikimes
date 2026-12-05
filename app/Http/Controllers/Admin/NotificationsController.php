@@ -102,9 +102,13 @@ class NotificationsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(DatabaseNotification $notification): View
     {
-        //
+        $notification->load('notifiable');
+
+        return \view('admin.notifications.show', [
+            'notification' => $notification,
+        ]);
     }
 
     /**

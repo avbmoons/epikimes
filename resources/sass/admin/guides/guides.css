@@ -36,7 +36,7 @@ header-admin .header-block-admin .header-left-admin {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-left-admin {
     width: 79%;
   }
@@ -63,7 +63,7 @@ header-admin .header-block-admin .header-center-admin {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin {
     width: 20%;
   }
@@ -75,7 +75,7 @@ header-admin .header-block-admin .header-center-admin .menu-block {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin .menu-block {
     display: none;
   }
@@ -114,7 +114,7 @@ header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
   position: relative;
   display: none;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-center-admin .menu-mini-block-admin {
     width: 100%;
     display: flex;
@@ -262,7 +262,7 @@ header-admin .header-block-admin .header-right {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   header-admin .header-block-admin .header-right {
     width: 1%;
     visibility: hidden;
@@ -363,7 +363,7 @@ footer-admin .footer-block-admin .footer-left {
   width: 25%;
   height: 100%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer-admin .footer-block-admin .footer-left {
     width: 80%;
   }
@@ -410,7 +410,7 @@ footer-admin .footer-block-admin .footer-center {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer-admin .footer-block-admin .footer-center {
     width: 0;
   }
@@ -430,7 +430,7 @@ footer-admin .footer-block-admin .footer-right {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer-admin .footer-block-admin .footer-right {
     width: 20%;
   }
@@ -447,10 +447,22 @@ footer-admin .footer-block-admin .footer-right .footer-right-block {
 footer-admin .footer-block-admin .footer-right .footer-right-block .socials-block {
   margin: 0 auto;
   width: 70%;
+  height: 100%;
   display: flex;
   justify-content: center;
   box-sizing: border-box;
   justify-content: flex-end;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+@media only screen and (max-width: 1024px) {
+  footer-admin .footer-block-admin .footer-right .footer-right-block .socials-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    justify-content: center;
+  }
 }
 footer-admin .footer-block-admin .footer-right .footer-right-block .socials-block .social-icon {
   width: 36px;
@@ -476,7 +488,7 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
   justify-content: flex-start;
   background-color: #f7f3ef;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .sidebar {
     display: none;
   }
@@ -653,7 +665,7 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
   letter-spacing: 0;
   background-color: #EF9C33;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .guide .guide-block .guide-content-block details .content-about .el-marker {
     width: 24px;
     height: 24px;
@@ -688,7 +700,7 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
   -o-object-fit: contain;
      object-fit: contain;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .guide .guide-block .guide-content-block details .content-about .guide-img {
     width: 100%;
   }

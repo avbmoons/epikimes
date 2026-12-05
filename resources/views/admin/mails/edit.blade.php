@@ -16,9 +16,16 @@
         <x-alert type="danger" :message="$error"></x-alert>        
       @endforeach        
     @endif
+    @if (session('error'))
+      <x-alert type="danger" :message="session('error')"></x-alert>
+    @endif
+
     <form method="post" action="{{ route('admin.mails.update', ['mail' => $mail]) }}" class="form-input admin">
       @csrf
       @method('put')
+
+      <input type="hidden" name="return_query" value="{{ old('return_query', request()->getQueryString()) }}">
+
       <div class="input-box admin">
         <div class="input-group" style="justify-content: space-between">
           <div class="input-box middle" name="username-box">
@@ -58,8 +65,13 @@
       </div>
       <div class="input-box" name="btns-box">
         <div class="input-group">
-          <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>          
-          <a class="btn-form cancel" href="{{ route('admin.mails.index') }}">{{ ___('Cancel')}}</a>       
+          <button type="submit" class="btn-form">{{ ___('Save & close')}}</button>
+          @php
+              $returnQuery = old('return_query', request()->getQueryString());
+              $cancelUrl = route('admin.mails.index') . ($returnQuery ? '?' . $returnQuery : '');
+          @endphp
+          {{-- <a class="btn-form cancel" href="{{ route('admin.mails.index') }}">{{ ___('Cancel')}}</a>           --}}
+          <a class="btn-form cancel" href="{{ $cancelUrl }}">{{ ___('Cancel')}}</a>       
         </div>
       </div>
       @error('description')

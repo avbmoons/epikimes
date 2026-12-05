@@ -68,12 +68,21 @@ class MailsController extends Controller
      */
     public function update(EditRequest $request, Mail $mail): RedirectResponse
     {
-        $mail = $mail->fill($request->validated());
+        $data = $request->safe()->except(['return_query']);
+
+        //$mail = $mail->fill($request->validated());
+        $mail = $mail->fill($data);
 
         if ($mail->save()) {
-            return redirect()->route('admin.mails.index')->with('success', 'Mail already updated');
+            //return redirect()->route('admin.mails.index')->with('success', 'Mail already updated');
+            return $this->redirectBackToList(
+                'admin.mails.index',
+                $request->input('return_query'),
+                'Color updated successfully'
+            );
         }
-        return \back()->with('error', 'Not updated');
+        //return \back()->with('error', 'Not updated');
+        return back()->withInput();
     }
 
     /**

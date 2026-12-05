@@ -29,6 +29,7 @@ class EditRequest extends FormRequest
             'email' => ['string'],
             'description' => ['required', 'string', 'min:2'],
             'status' => ['required', Rule::enum(Status::class)],
+            'return_query' => ['nullable', 'string'],
         ];
     }
 

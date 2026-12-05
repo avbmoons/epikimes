@@ -37,7 +37,7 @@ footer .footer-block .footer-left {
   width: 25%;
   height: 100%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer .footer-block .footer-left {
     width: 80%;
   }
@@ -90,7 +90,7 @@ footer .footer-block .footer-center {
   width: 50%;
   height: 100%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer .footer-block .footer-center {
     width: 0%;
   }
@@ -160,7 +160,7 @@ footer .footer-block .footer-right {
   width: 25%;
   height: 100%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer .footer-block .footer-right {
     width: 20%;
   }
@@ -189,7 +189,7 @@ footer .footer-block .footer-right .footer-right-block .socials-block {
   box-sizing: border-box;
   justify-content: flex-end;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer .footer-block .footer-right .footer-right-block .socials-block {
     display: none;
   }
@@ -207,7 +207,7 @@ footer .footer-block .footer-right .footer-right-block .signature-block {
   margin: 0 auto;
   width: 30%;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   footer .footer-block .footer-right .footer-right-block .signature-block {
     width: 100%;
   }

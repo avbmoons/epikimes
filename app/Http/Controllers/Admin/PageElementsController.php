@@ -64,7 +64,7 @@ class PageElementsController extends Controller
      */
     public function update(EditRequest $request, PageElement $element): RedirectResponse
     {
-        $data = $request->safe()->except(['image']);
+        $data = $request->safe()->except(['image', 'return_query']);
         $element->fill($data);
         //$element->fill($request->validated());
 
@@ -77,9 +77,14 @@ class PageElementsController extends Controller
         }
 
         if ($element->save()) {
-            return redirect()->route('admin.elements.index');
+            //return redirect()->route('admin.elements.index');
+            return $this->redirectBackToList(
+                'admin.elements.index',
+                $request->input('return_query'),
+                'Element updated successfully'
+            );
         }
-        return back();
+        return back()->withInput();
     }
 
     /**

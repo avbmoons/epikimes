@@ -16,7 +16,7 @@ body {
   justify-content: center;
   box-sizing: border-box;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .add-block {
     width: 96%;
   }
@@ -30,7 +30,7 @@ body {
   box-sizing: border-box;
   justify-content: flex-end;
 }
-@media only screen and (max-width: 768px) {
+@media only screen and (max-width: 1024px) {
   .add-block .add-box {
     justify-content: flex-start;
     margin: 20px auto;

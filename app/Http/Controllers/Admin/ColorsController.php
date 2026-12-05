@@ -68,12 +68,20 @@ class ColorsController extends Controller
      */
     public function update(EditRequest $request, Color $color): RedirectResponse
     {
-        $color = $color->fill($request->validated());
+        $data = $request->safe()->except(['return_query']);
+
+        //$color = $color->fill($request->validated());
+        $color = $color->fill($data);
 
         if ($color->save()) {
-            return redirect()->route('admin.colors.index');
+            //return redirect()->route('admin.colors.index');
+            return $this->redirectBackToList(
+                'admin.colors.index',
+                $request->input('return_query'),
+                'Color updated successfully'
+            );
         }
-        return back();
+        return back()->withInput();
     }
 
     /**

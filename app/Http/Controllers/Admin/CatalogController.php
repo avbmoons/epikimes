@@ -23,9 +23,14 @@ class CatalogController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(ItemsQueryBuilder $itemsQueryBuilder, CategoriesQueryBuilder $categoriesQueryBuilder): View
+    public function index(ItemsQueryBuilder $itemsQueryBuilder, CategoriesQueryBuilder $categoriesQueryBuilder): View | RedirectResponse
     {
         $itemsList = $itemsQueryBuilder->getItemsWithPagination(5);
+
+        if ($itemsList->currentPage() > $itemsList->lastPage() && $itemsList->lastPage() > 0) {
+            return redirect()->to(request()->fullUrlWithQuery(['page' => $itemsList->lastPage()]));
+        }
+        
         return \view('admin.catalog.index', [
             'itemsList' => $itemsList,
             'categories' => $categoriesQueryBuilder->getAll(),
@@ -128,7 +133,7 @@ class CatalogController extends Controller
 
     
         $item = $catalog;
-        $data = $request->safe()->except(['image', 'new_images', 'existing_images', 'delete_images', 'main_image']);
+        $data = $request->safe()->except(['image', 'new_images', 'existing_images', 'delete_images', 'main_image', 'return_query']);
 
         $data['is_new'] = $request->has('is_new') ? 1 : 0;
 
@@ -163,7 +168,12 @@ class CatalogController extends Controller
                 $item->colors()->sync($request->getColorIds());
                 $this->syncImages($item, $request);
             });
-            return redirect()->route('admin.catalog.index')->with('success', 'Changes are successful');
+            // return redirect()->route('admin.catalog.index')->with('success', 'Changes are successful');
+            return $this->redirectBackToList(
+                'admin.catalog.index',
+                $request->input('return_query'),
+                'Changes are successful'
+            );            
         } catch (\Exception $e) {
            return \back()->withInput()->with('error', 'No changes made: ' . $e->getMessage()); 
         }

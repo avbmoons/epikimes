@@ -26,6 +26,7 @@ class EditRequest extends FormRequest
             'title_ru' => ['nullable', 'string'],
             'color' => ['required', 'string'],
             'image' => ['nullable'],    // 'image', 'mimes:jpeg,png,jpg,gif,svg,webp'],
+            'return_query' => ['nullable', 'string'],
         ];
     }
 }
