@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\Translatable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,13 +10,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Color extends Model
 {
-    use HasFactory;
+    use HasFactory, Translatable;
 
     protected $table = 'colors';
 
     protected $fillable = [
         'id',
         'title',
+        'title_ru',
         'description',
     ];
 

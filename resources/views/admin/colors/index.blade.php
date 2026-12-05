@@ -26,6 +26,7 @@
         <tr>
           <th class="th-id">#ID</th>
           <th>{{ ___('Title')}}</th>
+          <th>{{ ___('Title_RU')}}</th>
           <th>{{ ___('Description')}}</th>
           {{-- <th class="th-status">Status</th> --}}
           <th class="th-fixed">{{ ___('Updated')}}</th>
@@ -37,6 +38,7 @@
         <tr>
           <td>{{ $color->id }}</td>
           <td>{{ $color->title }}</td>
+          <td>{{ $color->title_ru }}</td>
           <td class="td-title">
             <div style="display: flex; align-items: center; gap: 8px;">
             <span style="

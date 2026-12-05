@@ -25,7 +25,9 @@ class CreateRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'min:3', 'max:100'],
+            'title_ru' => ['nullable', 'string', 'min:3', 'max:100'],
             'description' => ['nullable', 'string'],
+            'description_ru' => ['nullable', 'string'],
             'status' => ['required', new Enum (Status::class)],
         ];
     }

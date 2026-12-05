@@ -29,18 +29,18 @@
 
   <div class="item-card-text-block">
     <div class="text-left">
-      <p class="text-title">{{ $item->title }}</p>
+      <p class="text-title">{{ $item->trans('title') }}</p>
       @if (isset($elements['cost_field']) && $elements['cost_field']->is_visible) 
         <p class="item-title cost" style="padding: 10px 0 10px 10px; color: {{ $elements['cost_field']->color }}">{{ $item->cost }}&nbsp;{{ $item->currency->symbol() }}</p>
       @endif
-      <p class="text-series">{{ $item->categories->title }}&nbsp;series</p>
+      <p class="text-series">{{ $item->categories?->trans('title') }}&nbsp;{{ ___('series') }}</p>
     </div>
     <div class="text-center">
-      <div class="text-description">{!! $item->description !!}</div>
+      <div class="text-description">{!! $item->trans('description') !!}</div>
     </div>
     <div class="text-right">
-      <p class="text-other">{{ $item->palette }}</p>
-      <p class="text-other">{{ $item->colors->map(fn($item) => $item->title)->implode(", ") }}</p>
+      <p class="text-other">{{ ___($item->palette) }}</p>
+      <p class="text-other">{{ $item->colors->map(fn($item) => $item->trans('title'))->implode(", ") }}</p>
       <p class="text-other">{{ $item->size }}</p>
       <p class="text-other">{{ $item->year }}</p>
     </div>

@@ -34,8 +34,8 @@ final class ItemsQueryBuilder extends QueryBuilder
   {
     $search = request()->query('search');
     $sort = request()->query('sort', 'default');    // + for sorting on front catalog
-    $categoryColumn = app()->getLocale() === 'ru' && Schema::hasColumn('categories', 'title_RU')
-      ? 'COALESCE(NULLIF(title_RU, ""), title)'
+    $categoryColumn = app()->getLocale() === 'ru' && Schema::hasColumn('categories', 'title_ru')
+      ? 'COALESCE(NULLIF(title_ru, ""), title)'
       : 'title';
     $isYearOnly = preg_match('/^\d{4}$/', trim($search));
 
@@ -60,7 +60,9 @@ final class ItemsQueryBuilder extends QueryBuilder
         } else {
         
             $inner->orWhere('title', 'LIKE', "%{$search}%")
+            ->orWhere('title_ru', 'LIKE', "%{$search}%")
             ->orWhere('description', 'LIKE', "%{$search}%")
+            ->orWhere('description_ru', 'LIKE', "%{$search}%")
             ->orWhere('palette', 'LIKE', "%{$search}%")
             ->orWhere('size', 'LIKE', "%{$search}%")
             ->orWhere('currency', 'LIKE', "%{$search}%")
@@ -72,10 +74,12 @@ final class ItemsQueryBuilder extends QueryBuilder
             // })
             ->orWhereRaw("DATE_FORMAT(updated_at, '%d.%m.%Y %H:%i') LIKE CONCAT('%', ?, '%')", [$search])
             ->orWhereHas('categories', function($categoryQuery) use ($search) {
-              $categoryQuery->where('title', 'LIKE', "%{$search}%");
+              $categoryQuery->where('title', 'LIKE', "%{$search}%")
+                              ->orWhere('title_ru', 'LIKE', "%{$search}%");
             })
             ->orWhereHas('colors', function($colorQuery) use ($search) {
-              $colorQuery->where('title', 'LIKE', "%{$search}%");
+              $colorQuery->where('title', 'LIKE', "%{$search}%")
+                          ->orWhere('title_ru', 'LIKE', "%{$search}%");
             });
           }  
       });
@@ -163,8 +167,8 @@ final class ItemsQueryBuilder extends QueryBuilder
   {
     $search = request()->query('search');
     $sort = request()->query('sort', 'default');    // + for sorting on front catalog
-    $categoryColumn = app()->getLocale() === 'ru' && Schema::hasColumn('categories', 'title_RU')
-      ? 'COALESCE(NULLIF(title_RU, ""), title)'
+    $categoryColumn = app()->getLocale() === 'ru' && Schema::hasColumn('categories', 'title_ru')
+      ? 'COALESCE(NULLIF(title_ru, ""), title)'
       : 'title';
     $isYearOnly = preg_match('/^\d{4}$/', trim($search));
 
@@ -184,7 +188,9 @@ final class ItemsQueryBuilder extends QueryBuilder
         } else {
         
             $inner->orWhere('title', 'LIKE', "%{$search}%")
+            ->orWhere('title_ru', 'LIKE', "%{$search}%")
             ->orWhere('description', 'LIKE', "%{$search}%")
+            ->orWhere('description_ru', 'LIKE', "%{$search}%")
             ->orWhere('palette', 'LIKE', "%{$search}%")
             ->orWhere('size', 'LIKE', "%{$search}%")
             ->orWhere('currency', 'LIKE', "%{$search}%")
@@ -196,19 +202,21 @@ final class ItemsQueryBuilder extends QueryBuilder
             // })
             ->orWhereRaw("DATE_FORMAT(updated_at, '%d.%m.%Y %H:%i') LIKE CONCAT('%', ?, '%')", [$search])
             ->orWhereHas('categories', function($categoryQuery) use ($search) {
-              $categoryQuery->where('title', 'LIKE', "%{$search}%");
+              $categoryQuery->where('title', 'LIKE', "%{$search}%")
+                              ->orWhere('title_ru', 'LIKE', "%{$search}%");
             })
             ->orWhereHas('colors', function($colorQuery) use ($search) {
-              $colorQuery->where('title', 'LIKE', "%{$search}%");
+              $colorQuery->where('title', 'LIKE', "%{$search}%")
+                          ->orWhere('title_ru', 'LIKE', "%{$search}%");
             });
           }  
       });
     });
 
-    // Sorting by selected paremeter
+    // Sorting by selected parameter
     match ($sort) {
-      'title_asc' => $query->orderBy('title', 'asc'),
-      'title_desc' => $query->orderBy('title', 'desc'),
+      // 'title_asc' => $query->orderBy('title', 'asc'),
+      // 'title_desc' => $query->orderBy('title', 'desc'),
       'status_asc' => $query->orderByRaw('CAST(status as CHAR) ASC'),
       'status_desc' => $query->orderByRaw('CAST(status as CHAR) DESC'),
       'price_asc' => $query->orderBy('cost', 'asc'),

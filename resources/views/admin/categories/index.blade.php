@@ -28,6 +28,7 @@
         <tr>
           <th class="th-id">#ID</th>
           <th>{{ ___('Title')}}</th>
+          <th>{{ ___('Title RU')}}</th>
           <th>{{ ___('Description')}}</th>
           <th class="th-status">{{ ___('Status')}}</th>
           <th class="th-fixed">{{ ___('Updated')}}</th>
@@ -39,6 +40,7 @@
         <tr>
           <td>{{ $category->id }}</td>
           <td>{{ $category->title }}</td>
+          <td>{{ $category->title_ru }}</td>
           <td class="td-title">{!! $category->description !!}</td>
           <td>
             <div class="statuses">

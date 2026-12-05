@@ -236,6 +236,7 @@
               margin: 0 auto;
               padding: 5px;
               width: 40%;
+              min-width: 0; //for text-overflow
               height: 100%;
               @include flex-vertical();
               justify-content: space-between;
@@ -245,6 +246,22 @@
                 @include text-font(12px, 400, auto, 0);
                 color: $color-grey-dark;
                 text-align: right;
+              }
+              .item-colors {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 4px;
+                &__names {
+                  white-space: nowrap;
+                  overflow: hidden;
+                  text-overflow: ellipsis; 
+                  min-width: 0;                 
+                }
+                &__extra {
+                  flex-shrink: 0;
+                  font-weight: 500;
+                }
               }
             }
 

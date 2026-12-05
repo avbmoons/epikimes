@@ -173,5 +173,9 @@
   "Palette: A to Z": "Palette: A to Z",
   "Palette: Z to A": "Palette: Z to A",
   "Page: A to Z": "Page: A to Z",
-  "Page: Z to A": "Page: Z to A"
+  "Page: Z to A": "Page: Z to A",
+  "multicolor": "multicolor",
+  "monochrome": "monochrome",
+  "series": "series",
+  "New image": "New image"
 }

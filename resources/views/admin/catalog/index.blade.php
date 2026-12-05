@@ -36,6 +36,7 @@
         <tr>
           <th class="th-id">#ID</th>
           <th>{{ ___('Title')}}</th>
+          <th>{{ ___('Title RU')}}</th>
           {{-- <th>Description</th> --}}
           <th>{{ ___('Thumbnail')}}</th>
           <th>{{ ___('Category')}}</th>
@@ -54,6 +55,7 @@
         <tr>
           <td>{{ $item->id }}</td>
           <td>{{ $item->title }}</td>
+          <td>{{ $item->title_ru }}</td>
           {{-- <td>{{ $item->description }}</td> --}}
           <td style="text-align: center; padding-left: 0;"><img class="thumbnail" src="{{ $item->cover_url }}" alt="{{ $item->title }}"></td>
           {{-- <td style="text-align: center; padding-left: 0;"><img class="thumbnail" src="{{ asset('storage/catalog/'.$item->file_path)}}" alt="image"></td> --}}

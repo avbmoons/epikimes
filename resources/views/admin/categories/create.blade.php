@@ -18,13 +18,24 @@
     @endif
     <form method="post" action="{{ route('admin.categories.store') }}" class="form-input admin">
       @csrf
-      <div class="input-box admin" name="title-box">
-        <label for="title" class="input-lable">{{ ___('Title')}}</label>            
-        <input type="text" class="input-text" name="title" id="title" value="{{ old('title') }}" @error('title') is-invalid @enderror>              
+
+      <div class="input-group admin">
+        <div class="input-box middle" name="title-box">
+          <label for="title" class="input-lable">{{ ___('Title')}}</label>            
+          <input type="text" class="input-text" name="title" id="title" value="{{ old('title') }}" @error('title') is-invalid @enderror>              
+        </div>
+        <div class="input-box middle" name="title-ru-box">
+          <label for="title_ru" class="input-lable">{{ ___('Title RU')}}</label>            
+          <input type="text" class="input-text" name="title_ru" id="title_ru" value="{{ old('title_ru') }}" @error('title_ru') is-invalid @enderror>              
+        </div>
       </div>
-      <div class="input-box" name="description-box">
+      <div class="input-box admin" name="description-box">
         <label for="description" class="input-lable">{{ ___('Description')}}</label>
         <textarea class="input-text area editor" name="description" id="description">{{ old('description') }}</textarea>            
+      </div>
+      <div class="input-box admin" name="description-ru-box">
+        <label for="description_ru" class="input-lable">{{ ___('Description RU')}}</label>
+        <textarea class="input-text area editor" name="description_ru" id="description_ru">{{ old('description_ru') }}</textarea>            
       </div>     
       <div class="input-box" name="image-box">
         <div class="input-group">

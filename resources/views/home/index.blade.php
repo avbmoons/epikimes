@@ -57,8 +57,8 @@
                         <div class="product-card">
                           <img src="{{ $item->cover_url }}" alt="{{ $item->title }}">
                           {{-- <img src="{{ asset('storage/catalog/'.$item->file_path) }}" alt="{{ $item->title }}"> --}}
-                          <span class="badge-new">New image</span>
-                          <p class="item-title-new">{{ $item->title }}</p>
+                          <span class="badge-new">{{ ___('New image')}}</span>
+                          <p class="item-title-new">{{ $item->trans('title') }}</p>
                         </div>
                       </div>
                     {{-- @endif   --}}

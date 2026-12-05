@@ -18,9 +18,16 @@
     @endif
     <form method="post" action="{{ route('admin.colors.store') }}" class="form-input admin">
       @csrf
-      <div class="input-box admin" name="title-box">
-        <label for="title" class="input-lable">{{ ___('Title')}}</label>            
-        <input type="text" class="input-text" name="title" id="title" value="{{ old('title') }}" @error('title') is-invalid @enderror>              
+
+      <div class="input-group admin">
+        <div class="input-box middle" name="title-box">
+          <label for="title" class="input-lable">{{ ___('Title')}}</label>            
+          <input type="text" class="input-text" name="title" id="title" value="{{ old('title') }}" @error('title') is-invalid @enderror>              
+        </div>
+        <div class="input-box middle" name="title-ru-box">
+          <label for="title_ru" class="input-lable">{{ ___('Title RU')}}</label>            
+          <input type="text" class="input-text" name="title_ru" id="title_ru" value="{{ old('title_ru') }}" @error('title_ru') is-invalid @enderror>              
+        </div>
       </div>
       <div class="input-box" name="description-box">
         <label for="description" class="input-lable">{{ ___('Description')}}</label>

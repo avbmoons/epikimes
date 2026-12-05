@@ -43,12 +43,12 @@
               <a href="{{ route('itemId', ['id' => $item->id]) }}" id="item1Link" class="item-link">
                 <div class="catalog-item" id="item-1">
                   <div class="item-img-block">
-                    <img src="{{ $item->cover_url }}" alt="{{ $item->title }}" class="item-img">
+                    <img src="{{ $item->cover_url }}" alt="{{ $item->trans('title') }}" class="item-img">
                     {{-- <img src="{{ asset('storage/catalog/'.$item->file_path)}}" alt="image" class="item-img"> --}}
                   </div>
                   <div class="item-txt-block">
                     <div class="txt-left-block">
-                      <p class="item-title">{{ $item->title }}</p>
+                      <p class="item-title">{{ $item->trans('title') }}</p>
                       <div class="item-like-block">
                         <a href="#" class="item-like" title="Like this">
                           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -67,11 +67,26 @@
                       @if (isset($elements['cost_field']) && $elements['cost_field']->is_visible) 
                         <p class="item-title cost" style="color: {{ $elements['cost_field']->color }}">{{ $item->cost }}&nbsp;{{ $item->currency->symbol() }}</p>
                       @endif
-                      <p class="item-series">{{ $item->categories->title }}&nbsp;series</p>
+                      <p class="item-series">{{ $item->categories?->trans('title') }}&nbsp;series</p>
                     </div>
+                    {{-- @php
+                        $colorsList = $item->colors->unique('id')->map(fn($c) => $c->trans('title'))->implode(", ")
+                    @endphp --}}
+                    @php
+                        $translatedColors = $item->colors->unique('id')->map(fn($c) => $c->trans('title'));
+                        $visibleColors = $translatedColors->take(2)->implode(', ');
+                        $extraCount = $translatedColors->count() - 2;
+                    @endphp
                     <div class="txt-right-block">
-                      <p class="item-txt">{{ $item->palette }}</p>
-                      <p class="item-txt">{{ $item->colors->map(fn($item) => $item->title)->implode(", ") }}</p>
+                      <p class="item-txt">{{ ___($item->palette) }}</p>
+                      {{--<p class="item-txt">{{ $item->colors->unique('id')->map(fn($item) => $item->trans('title'))->implode(", ") }}</p> --}}
+                      {{-- <p class="item-txt item-colors" title="{{ $colorsList }}">{{ $colorsList }}</p> --}}
+                      <p class="item-txt item-colors" title="{{ $translatedColors->implode(', ') }}">
+                        <span class="item-colors__names">{{ $visibleColors }}</span>
+                        @if($extraCount > 0)
+                          <span class="item-colors__extra">+{{ $extraCount }}</span>
+                        @endif                        
+                      </p>
                       <p class="item-txt">{{ $item->size }}</p>
                       <p class="item-txt">{{ $item->year }}</p>
                     </div>

@@ -3,20 +3,23 @@
 namespace App\Models;
 
 use App\Enums\Currency;
+use App\Traits\Translatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Item extends Model
 {
-    use HasFactory;
+    use HasFactory, Translatable;
 
     protected $table = 'items';
 
     protected $fillable = [
         'id',
         'title',
+        'title_ru',
         'description',
+        'description_ru',
         'palette',
         'size',
         'currency',

@@ -45,13 +45,24 @@
           </div>
         </div>
       </div>       --}}
-      <div class="input-box admin" name="title-box">
-        <label for="title" class="input-lable">{{ ___('Title')}}</label>            
-        <input type="text" class="input-text" name="title" id="title" value="{{ old('title', $item->title) }}" @error('title') is-invalid @enderror>              
+
+      <div class="input-group admin">
+        <div class="input-box middle" name="title-box">
+          <label for="title" class="input-lable">{{ ___('Title')}}</label>            
+          <input type="text" class="input-text" name="title" id="title" value="{{ old('title', $item->title) }}" @error('title') is-invalid @enderror>              
+        </div>
+        <div class="input-box middle" name="title-ru-box">
+          <label for="title_ru" class="input-lable">{{ ___('Title RU')}}</label>            
+          <input type="text" class="input-text" name="title_ru" id="title_ru" value="{{ old('title_ru', $item->title_ru) }}" @error('title_ru') is-invalid @enderror>              
+        </div>
       </div>
       <div class="input-box admin" name="description-box">
         <label for="description" class="input-lable">{{ ___('Description')}}</label>
         <textarea class="input-text area editor" name="description" id="description">{{ old('description', $item->description) }}</textarea>            
+      </div>
+      <div class="input-box admin" name="description-ru-box">
+        <label for="description_ru" class="input-lable">{{ ___('Description RU')}}</label>
+        <textarea class="input-text area editor" name="description_ru" id="description_ru">{{ old('description_ru', $item->description_ru) }}</textarea>            
       </div>
       <div class="input-group admin">
         <div class="input-box middle" name="category-box">

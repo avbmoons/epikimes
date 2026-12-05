@@ -44,6 +44,7 @@ final class ColorsQueryBuilder extends QueryBuilder
           $inner->whereRaw('1 = 0');
         }
             $inner->orWhere('title', 'LIKE', "%{$search}%")
+            ->orWhere('title_ru', 'LIKE', "%{$search}%")
             ->orWhere('description', 'LIKE', "%{$search}%")
             ->orWhere('updated_at', 'LIKE', "%{$search}%")
             ->orWhereRaw("DATE_FORMAT(updated_at, '%d.%m.%Y %H:%i') LIKE CONCAT('%', ?, '%')", [$search]);
@@ -52,8 +53,8 @@ final class ColorsQueryBuilder extends QueryBuilder
     });
 
     match ($sort) {
-      'title_asc' => $query->orderBy('title', 'asc'),
-      'title_desc' => $query->orderBy('title', 'desc'),
+      // 'title_asc' => $query->orderBy('title', 'asc'),
+      // 'title_desc' => $query->orderBy('title', 'desc'),
       default => $this->applyBaseSort($query, $sort, 'asc'),
     };
 
