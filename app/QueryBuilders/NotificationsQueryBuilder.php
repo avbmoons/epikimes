@@ -54,8 +54,8 @@ final class NotificationsQueryBuilder extends QueryBuilder
     });
 
     match ($sort) {
-      // 'username_asc' => $query->orderBy('username', 'asc'),
-      // 'username_desc' => $query->orderBy('username', 'desc'),
+      'subject_asc' => $query->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT(data, '$.title')) ASC"),
+      'subject_desc' => $query->orderByRaw("JSON_UNQUOTE(JSON_EXTRACT(data, '$.title')) DESC"),
       // 'status_asc' => $query->orderByRaw('CAST(status as CHAR) ASC'),
       // 'status_desc' => $query->orderByRaw('CAST(status as CHAR) DESC'),
       default => $this->applyBaseSort($query, $sort, 'desc'),

@@ -177,5 +177,10 @@
   "multicolor": "многоцветный",
   "monochrome": "одноцветный",
   "series": "серия",
-  "New image": "Новое"
+  "New image": "Новое",
+  "DRAFT": "Черновик",
+  "ACTIVE": "Активный",
+  "CLOSE": "Закрыто",
+  "Subject: A to Z": "Тема: от А до Я",
+  "Subject: Z to A": "Тема: от Я до А"
 }

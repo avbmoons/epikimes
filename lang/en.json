@@ -177,5 +177,10 @@
   "multicolor": "multicolor",
   "monochrome": "monochrome",
   "series": "series",
-  "New image": "New image"
+  "New image": "New image",
+  "DRAFT": "DRAFT",
+  "ACTIVE": "ACTIVE",
+  "CLOSE": "CLOSE",
+  "Subject: A to Z": "Subject: A to Z",
+  "Subject: Z to A": "Subject: Z to A"
 }

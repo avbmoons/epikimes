@@ -1653,21 +1653,23 @@ body {
   height: fit-content;
 }
 .table-block table thead tr th {
-  padding: 8px 0 8px 10px;
-  text-align: left;
+  padding: 4px;
+  text-align: center;
   border: 1px solid #8a8a8b;
 }
 .table-block table thead tr .th-fixed {
-  max-width: 100px;
-  width: 140px;
+  max-width: 80px;
+  min-width: 0;
 }
 .table-block table thead tr .th-status {
   width: -moz-fit-content;
   width: fit-content;
-  width: 80px;
+  max-width: 80px;
 }
 .table-block table thead tr .th-id {
-  width: 60px;
+  width: -moz-fit-content;
+  width: fit-content;
+  min-width: 40px;
 }
 .table-block table thead tr .file-checkbox {
   padding: 8px 8px 8px 8px;
@@ -1686,7 +1688,7 @@ body {
   height: fit-content;
 }
 .table-block table tbody tr td {
-  padding: 4px 0 4px 10px;
+  padding: 4px;
   text-align: left;
   word-wrap: break-word;
   border: 1px solid #8a8a8b;
@@ -1699,6 +1701,7 @@ body {
 .table-block table tbody tr td .thumbnail {
   margin: 0 auto;
   padding-left: 0;
+  padding: 0 4px;
   height: 60px;
   width: 90%;
   -o-object-fit: contain;
@@ -1721,12 +1724,13 @@ body {
   text-transform: uppercase;
 }
 .table-block table tbody tr td .actions {
+  align-items: center;
   display: flex;
   justify-content: center;
   box-sizing: border-box;
 }
 .table-block table tbody tr td .actions .btn-action {
-  margin-right: 10px;
+  margin-right: 8px;
   padding: 0 2px;
   border: none;
   background: none;
@@ -1739,12 +1743,23 @@ body {
 .table-block table tbody tr td .actions .btn-action:hover svg path {
   fill: #EF9C33;
 }
+.table-block table tbody tr td .actions .last {
+  margin-right: 0;
+  padding-right: 0;
+}
+.table-block table tbody tr td .actions .last a {
+  margin-right: 0;
+}
 .table-block table tbody tr td .actions a {
   margin-right: 10px;
   height: 70%;
 }
 .table-block table tbody tr td .show {
   display: none;
+}
+.table-block table tbody tr .td-centered {
+  text-align: center;
+  align-items: center;
 }
 .table-block table tbody tr .td-title {
   max-width: 200px;
@@ -1786,6 +1801,7 @@ body {
   line-height: normal;
   font-weight: 300;
   letter-spacing: 0;
+  text-align: center;
 }
 .table-block table tbody tr .descriptions {
   max-width: 20vw;

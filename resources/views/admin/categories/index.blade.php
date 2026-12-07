@@ -38,17 +38,17 @@
       <tbody>
         @forelse ($categoriesList as $category)
         <tr>
-          <td>{{ $category->id }}</td>
+          <td class="td-centered">{{ $category->id }}</td>
           <td>{{ $category->title }}</td>
           <td>{{ $category->title_ru }}</td>
           <td class="td-title">{!! $category->description !!}</td>
           <td>
             <div class="statuses">
-              <p>{{ $category->status }}</p>
+              <p>{{ ___($category->status) }}</p>
             </div>
           </td>
           <td class="time-field">{{ $category->updated_at->format('d.m.Y H:i') }}</td> 
-          <td>
+          <td class="td-centered">
             <div class="actions">              
                 <button class="btn-action show" name="actionShow">
                   <a href="">

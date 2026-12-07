@@ -31,17 +31,27 @@
         <summary style="color: orange;">IMPORTANT!!!</summary>
         <div class="content-about">          
           <p class="text-about brown"><strong>1 - about the site’s language</strong>&nbsp;&#8594;&nbsp;</p>
-          <p class="text-about brown">&#9679;&emsp;The site’s primary language is English, meaning that the database, including descriptions of "Categories" and objects in the “Catalog” of works, is maintained in this language.</p>
-          <p class="text-about brown">&#9679;&emsp;In this version of the site, you can switch the site interface to Russian and also configure the welcome texts in Russian, but the work items in the “Catalog” are not yet translated.</p>
-          <p class="text-about brown">&#9679;&emsp;You can describe the objects in Russian, but this means that in the English version of the site, the objects in the “Catalog” will also be displayed in Russian.</p>
+          <p class="text-about brown">&#9679;&emsp;The website’s primary language is English, meaning that the website interface upon loading is in English, and the database content is primarily in English.</p>
+          <p class="text-about brown">&#9679;&emsp;There is localization into Russian.</p>
+          <p class="text-about brown">&#9679;&emsp;You can switch the website to the Russian interface. To do this, click “RU” in the top right corner of any page.</p>
+          <p class="text-about brown">&#9679;&emsp;To ensure that the names of the Catalog objects and their descriptions are displayed in Russian, you need to enter the corresponding text in Russian when creating or modifying objects, their categories, and colors in the relevant sections of the Administrator panel.</p>
           <p class="text-about brown"><strong>2 - about statuses</strong>&nbsp;&#8594;&nbsp;</p>
-          <p class="text-about brown">&#9679;&emsp;The "Catalog" on the site will display only those objects for which you set the status to "ACTIVE".</p>
-          <p class="text-about brown">&#9679;&emsp;Therefore, if you don’t want to show the object to everyone, but still want it in the catalog — for example, for further development — set its status to “DRAFT”.</p>
-          <p class="text-about brown">&#9679;&emsp;Similarly, for "Category" statuses, in the "ACTIVE" status, the category and its objects are shown in the catalog, and if the status is "DRAFT", they are hidden for everyone to see and only you, the admin, work with them.</p>
+          <p class="text-about brown">&#9679;&emsp;The catalog on the site will display only those objects for which the status "Active" is set, and the category of these objects also has the status "Active".</p>
+          <p class="text-about brown">&#9679;&emsp;Therefore, if you don't want to show everyone an object, or even the entire category of objects, but you need them to work with the site (for example, you're just preparing objects for posting on the site), then set the object's status to "Draft".</p>
+          <p class="text-about brown">&#9679;&emsp;Category statuses are configured in the Categories section, and object statuses are configured in the Catalog section in the Administrator panel.</p>
           <p class="text-about brown"><strong>3 - about file uploads</strong>&nbsp;&#8594;&nbsp; </p>
           <p class="text-about brown ">&#9679;&emsp;When creating or editing catalog items, you will upload files containing their images.</p>
           <p class="text-about brown ">&#9679;&emsp;You can upload files in the following formats: jpeg, png, jpg, gif, webp, pdf.</p>
-          <p class="text-about brown ">&#9679;&emsp;The file size must not exceed 5 megabytes.</p>
+          <p class="text-about brown ">&#9679;&emsp;The file size must not exceed 5 megabytes (5120 kilobytes).</p>
+          <p class="text-about brown"><strong>4 - about sorting in lists</strong>&nbsp;&#8594;&nbsp; </p>
+          <p class="text-about brown ">&#9679;&emsp;All the lists you see on the website in the Catalog and in the tables in the Admin panel can be sorted.</p>
+          <p class="text-about brown ">&#9679;&emsp;There are universal sorting conditions for all lists, and they are:</p>
+          <p class="text-about brown ">&#9679;&emsp;“Sorting: by default” — by the sequence number in the database table (also known as ID#).</p>
+          <p class="text-about brown ">&#9679;&emsp;“Created: Newest first” — sorted by the date the record was created in the database. The list will show the most recently created records first.</p>
+          <p class="text-about brown ">&#9679;&emsp;“Created: Oldest first” — sorted by the date the record was created in the database. The list will show the first created records first.</p>
+          <p class="text-about brown ">&#9679;&emsp;“Updated: Newest first” — by the date of the record update in the database. The list will show the most recently updated records first.</p>
+          <p class="text-about brown ">&#9679;&emsp;“Updated: Oldest first” — by the date of the record update in the database. The list will show the most recently updated records first.</p>
+          <p class="text-about brown ">&#9679;&emsp;Additionally, each list has optional sorting conditions. They are described in the relevant sections of the Instructions.</p>
         </div>
       </details>
       {{-- Start - Content statistics  ---}}
@@ -77,6 +87,11 @@
           <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Add category". Click &#10010 ("plus"); and the form for adding a category will appear.</p>
           <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Edit category". Click &#128393; ("pencil") and the form for editing the category will open.</p>
           <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Delete category". Click &#128465;&#65038; ("trash can"), the category will be deleted. The deletion will need to be confirmed in the window with the question.</p>
+          <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;Sorting the category list. Optional sorting conditions:</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Titles: from A to Z” — category titles in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Titles: from Z to A” — category titles in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Statuses: from A to Z” — statuses of categories in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Statuses: from Z to A” — category statuses in reverse alphabetical order.</p>
         </div>
         {{-- Categories. Category create  ---}}
         <details name="faq-sub">
@@ -130,6 +145,9 @@
           <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Add color". Click &#10010; ("plus") and the form for adding a color will appear.</p>
           <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Edit color". Click &#128393; ("pencil") and the form for editing the color will open.</p>
           <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Delete color". Click &#128465;&#65038; ("trash can") and the color will be removed. The deletion will need to be confirmed in the window with the question.</p>
+          <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;Sorting the list of colors. Optional sorting conditions:</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Titles: from A to Z” — color titles in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Titles: from Z to A” — color titles in reverse alphabetical order.</p>
         </div>
         {{-- Colors. Color create  ---}}
         <details name="faq-sub">
@@ -182,6 +200,19 @@
           <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Add item". Click &#10010 ("plus") and the form for adding an object will open.</p>
           <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Edit item". Click &#128393 ("pencil") and the form for editing the object will open.</p>
           <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Delete item". Click &#128465;&#65038; ("trash can") and the object will be deleted. The deletion will need to be confirmed in the question window.</p>
+          <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;Sorting a list of items. Optional sorting conditions:</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Titles: from A to Z” — titles of items in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Titles: from Z to A” — titles of items in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Status: from A to Z” — item statuses in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Status: from Z to A” — item statuses in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Category: from A to Z” – Items categories in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Category: from Z to A” – Items categories in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Palette: from A to Z” — types of item palettes in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Palette: from Z to A” — types of item palettes in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Cost: cheaper first” — the cost of items in ascending order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Cost: higher first” — the cost of items in descending order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Year: Newest firs” — the years when the items were created, in ascending order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Year: Oldest first” — the years when the items were created, in descending order.</p>
         </div>
         {{-- Catalog. Item create  ---}}
         <details name="faq-sub">
@@ -298,6 +329,9 @@
           <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;Search by word or phrase in the page title where the element is located, in the element’s content, by visibility status, or by the date of the last modification. Enter part or all of what you need to find, click &#128269;&#65038; (“magnifying glass”), and you’ll see the results in the table. To clear the search field, click &#10006;</p>
           <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Edit element". Click &#128393; ("pencil") and the form for editing the element will open.</p>
           <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;List of editable page elements</p>
+          <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;Sorting the list of page elements. Optional sorting conditions:</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Page: from A to Z” — page names listing elements in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Page: from Z to A” — page names indicating the arrangement of elements in reverse alphabetical order.</p>
         </div>
         {{-- Page elements. Element edit  ---}}
         <details name="faq-sub">
@@ -380,6 +414,13 @@
           <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Add user". Click &#10010; ("plus") and the form for adding a user will open.</p>
           <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Edit user". Click &#128393; ("pencil") and the form for editing the user’s data will open.</p>
           <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;"Delete user". Click &#128465;&#65038; ("trash can") and the user will be removed from the list of registered users on the website. The deletion will need to be confirmed in the window with the question.</p>
+          <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;Sorting the user list. Optional sorting conditions:</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Name: from A to Z” — user names in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Name: from Z to A” — user names in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Role: from A to Z” — user roles in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Role: from Z to A” — user roles in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Last login: Newest first” — sorted by the date of the last login. The list will show the newest dates first.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Last login: Oldest first” — sorted by the date of the last login. The list will display the older dates first.</p>
         </div>
         {{-- Users. User create ---}}
         <details name="faq-sub">
@@ -439,6 +480,11 @@
           <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;Search by word or phrase in the message text, in the username, by status, or by the date of the last modification. Enter part or all of what you need to find, click &#128269;&#65038; (“magnifying glass”), and you’ll see the results in the table. To clear the search field, click &#10006;</p>
           <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Edit mail". Click &#128393: ("pencil") and the form for editing the message will open.</p>
           <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Delete mail". Click &#128465;&#65038; ("trash can") and the message will be deleted. The deletion will need to be confirmed in the window with the question.</p>
+          <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;Sorting the list of messages from users. Optional sorting conditions:</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“User name: from A to Z” — user names in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“User name: from Z to A” — user names in reverse alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Status: from A to Z” — message statuses in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Status: from Z to A” — message statuses in reverse alphabetical order.</p>
         </div>
         {{-- Mails. Mail edit  ---}}
         <details name="faq-sub">
@@ -475,6 +521,10 @@
           <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;Search by word or phrase in the message subject, in the message text, in the username, or by the notification date. Enter part or all of what you need to find, click &#128269;&#65038; (“magnifying glass”), and you’ll see the results in the table. To clear the search field, click &#10006;</p>
           <p class="text-about"><strong class="el-marker">2</strong>&nbsp;&#8594;&nbsp;"Add notification". Click &#128393: ("pencil") and the form for adding a notification will open.</p>
           <p class="text-about"><strong class="el-marker">3</strong>&nbsp;&#8594;&nbsp;"Notifications cleaner". Click this button, and a form for clearing the notifications list will open.</p>
+          <p class="text-about"><strong class="el-marker">4</strong>&nbsp;&#8594;&nbsp;Sorting the list of user notifications. Optional sorting conditions:</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Subject: from A to Z” — notification subjects list in alphabetical order.</p>
+          <p class="text-about brown">&emsp;&emsp;&#9679;&emsp;“Subject: from Z to A” – notification subjects list in reverse alphabetical order.</p>
+          <p class="text-about"><strong class="el-marker">5</strong>&nbsp;&#8594;&nbsp;Viewing the notifications list content.</p>
         </div>
         {{-- Notifications. Notification create ---}}
         <details name="faq-sub">

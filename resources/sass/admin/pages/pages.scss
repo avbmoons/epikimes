@@ -145,21 +145,23 @@
           width: 100%;
           height: fit-content;
           th {
-            padding: 8px 0 8px 10px;
-            text-align: left;
+            padding: 4px; // 8px; // 8px 0 8px 10px;
+            text-align: center; // left;
             border: 1px solid $color-back-4;
           }
           .th-fixed {
-            max-width: 100px;
-            width: 140px;;
+            max-width: 80px;  // 100px;
+            //width: 140px;
+            min-width: 0;
           }
           .th-status {
             width: fit-content; 
-            width: 80px; // 120px;
+            max-width: 80px; // 120px;
             //text-align: center;
           }
           .th-id {
-            width: 60px; 
+            width: fit-content; // 60px; 
+            min-width: 40px;
           }
           .file-checkbox {
             padding: 8px 8px 8px 8px;
@@ -174,7 +176,7 @@
           width: 100%;
           height: fit-content;
           td {
-            padding: 4px 0 4px 10px;
+            padding: 4px; // 4px 0 4px 8px; //10px;
             text-align: left;
             word-wrap: break-word;
             border: 1px solid $color-back-4;
@@ -183,6 +185,7 @@
             .thumbnail {
               margin: 0 auto;
               padding-left: 0;
+              padding: 0 4px;
               height: 60px;
               width: 90%; // auto;
               object-fit: contain;
@@ -204,9 +207,10 @@
               }
             }
             .actions {
+              align-items: center;
               @include flex-horizontal();
               .btn-action {
-                margin-right: 10px;
+                margin-right: 8px;  // 10px;
                 padding: 0 2px;
                 border: none;
                 background: none;
@@ -219,6 +223,13 @@
               .btn-action:hover svg path {
                 fill: $color-orange;
               }
+              .last {
+                margin-right: 0;
+                padding-right: 0;
+                a {
+                  margin-right: 0;
+                }
+              }
               a {
                 margin-right: 10px;
                 height: 70%;
@@ -227,6 +238,10 @@
             .show {
               display: none;
             }
+          }
+          .td-centered {
+            text-align: center;
+            align-items: center;
           }
           .td-title {
             max-width: 200px;
@@ -267,6 +282,7 @@
           }
           .time-field {
             @include text-font(12px, 300, auto, 0);
+            text-align: center;
           }
           .descriptions {
             max-width: 20vw;

@@ -11,7 +11,10 @@
     <div class="services-block">
       <div class="services-box catalog-controls">
         <x-admin.search route-first="admin.notifications.index" route-second="admin.notifications.index"></x-admin.search>
-        <x-admin.sort route="admin.notifications.index"></x-admin.sort>
+        <x-admin.sort route="admin.notifications.index" :options="[
+          'subject_asc' => 'Subject: A to Z',
+          'subject_desc' => 'Subject: Z to A',
+        ]"></x-admin.sort>
         <x-admin.add route-add="admin.notifications.create" title-add="notification"></x-admin.add>
       </div>
     </div>
