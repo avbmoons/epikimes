@@ -12,20 +12,14 @@
             {{ $footerElements['copyrights_years']->title }}
             @endif
           </div>
-          {{-- <p class="copyrights-admin" style="color: {{ $footerElements['copyrights_owner']->color }}; font-size: 14px;">&copy;&nbsp;
-            @if (isset($footerElements['copyrights_owner']) &&  $footerElements['copyrights_owner']->is_visible)
-            {!! $footerElements['copyrights_owner']->trans('title') !!}.&nbsp;
-            @endif
-            {{ ___('All rights reserved')}}.
-            @if (isset($footerElements['copyrights_years']) &&  $footerElements['copyrights_years']->is_visible)
-            {{ $footerElements['copyrights_years']->title }}
-            @endif
-          </p> --}}
         </div>            
       </div>
     </div>
     <div class="footer-center">
       <div class="footer-center-block">
+        <span>{{ ___('Visits today') }}: <strong>{{ $todayVisits ?? 0 }}</strong></span>
+        <span>|</span>
+        <span>{{ ___('Total visits') }}: <strong>{{ $totalVisits ?? 0 }}</strong></span>
       </div>
     </div>
     <div class="footer-right">

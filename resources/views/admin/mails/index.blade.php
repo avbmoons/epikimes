@@ -6,6 +6,10 @@
     <div class="title-block">
       <div class="title-box">
         <p class="title">{{ ___('Mails')}}</p>
+        @if (!empty($activeMailsCount))
+          <span class="counter">{{ $activeMailsCount }}</span>
+        @endif
+        {{-- <p class="counter">3</p> --}}
       </div>
     </div>
     <div class="services-block">

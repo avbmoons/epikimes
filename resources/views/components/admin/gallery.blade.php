@@ -39,19 +39,6 @@
         <span class="file-name" id="new-files-count">{{ ___('Files not selected') }}</span>
       </div>
 
-      {{-- <div class="input-box file-button" style="margin-bottom: 0; justify-content: flex-start; gap: 15px;">
-        <div class="input-lable file-label" style="position: relative; width: auto; padding: 0 20px; overflow: hidden; cursor: pointer;">
-          <span>{{ ___('Select files') }}</span>
-          <input type="file" 
-                name="new_images[]" 
-                id="new_images" 
-                accept=".jpg,.jpeg,.png,.webp" 
-                multiple 
-                style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0;">
-        </div>
-        <span class="file-name" id="new-files-count">{{ ___('Files not selected') }}</span>
-      </div> --}}
-
       @error('new_images.*')
           <span class="error">{{ $message }}</span>
       @enderror

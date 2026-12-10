@@ -115,34 +115,6 @@
 
 @endsection
 
-{{-- @push('js')
-<script type="text/javascript">
-        document.addEventListener('DOMContentLoaded', function() {
-            let elements = document.querySelectorAll(".delete");
-            elements.forEach(function(e, k) {
-                e.addEventListener("click", function() {
-                const id = this.getAttribute('rel');
-                if(confirm(`Подтверждаете удаление записи с #ID = ${id}`)) {
-                    send(`/admin/elements/${id}`).then(() => {
-                        location.reload();
-                    });
-                } else {
-                    alert("Удаление отменено");
-                }
-            });
-            });
-        });
-
-        async function send(url) {
-            let response = await fetch(url, {
-                method: 'DELETE',
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-                }
-            });
-
-            let result = await response.json();
-            return result.ok;
-        }
-</script>
-@endpush --}}
+@push('js')
+<script></script>
+@endpush

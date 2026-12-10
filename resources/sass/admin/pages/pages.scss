@@ -46,16 +46,20 @@
       //border: 1px solid green;
       .title-box {
         margin: 0 auto;
+        //padding: 5px 0;
         width: 100%;
-        height: auto;
+        height: fit-content;  // auto;
         @include flex-horizontal();
         justify-content: flex-start;
         //border: 1px solid orange;
         .title {
+          display: inline-flex;
+          align-items: center;
           padding-left: 2vw;
           //@include text-font(2.5vh, 300, 2.5vh, 0);
           @include text-font((20px, 24px), 500, 24px, 0);
           color: $color-grey-dark;
+          //align-items: center;
         }
         .link {
           margin: 20px auto 20px 20px;
@@ -76,6 +80,17 @@
         }
         .link:hover {
           background-color: $color-back-3;
+        }
+        .counter {
+          margin-left: 40px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding:  2px 8px;
+          border-radius: 50%;
+          color: $color-white;
+          @include text-font((14px), 500, auto, 0);
+          background-color: $color-red-light;
         }
       }
     }

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Mail;
 use App\QueryBuilders\CategoriesQueryBuilder;
 use App\QueryBuilders\ColorsQueryBuilder;
 use App\QueryBuilders\ItemsQueryBuilder;
@@ -10,6 +11,8 @@ use App\QueryBuilders\PageElementsQueryBuilder;
 use App\QueryBuilders\QueryBuilder;
 use App\QueryBuilders\UsersQueryBuilder;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
@@ -36,6 +39,10 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFour();
 
+        if($this->app->environment('production')) {
+          URL::forceScheme('https');
+        }
+
         View::composer(['components.header', 'components.footer', 'components.admin.header', 'components.admin.footer'], function($view) {
           $builder = new PageElementsQueryBuilder();
           
@@ -53,6 +60,24 @@ class AppServiceProvider extends ServiceProvider
             // ->mixedCase()
             // ->numbers()
             // ->symbols();
+        });
+
+        View::composer(['components.admin.sidebar', 'admin.mails.index'],
+        function ($view) {
+          $view->with('activeMailsCount', Mail::where('status', 'active')->count());
+        });
+
+        View::composer(['layouts.admin', 'components.admin.footer'], function ($view) {
+          $todayVisits = DB::table('site_visits')
+            ->where('visit_date', now()->toDateString())
+            ->value('visit_count') ?? 0;
+
+          $totalVisits = DB::table('site_visits')->sum('visit_count');
+
+          $view->with([
+            'todayVisits' => $todayVisits,
+            'totalVisits' => $totalVisits,
+          ]);
         });
     }
 }

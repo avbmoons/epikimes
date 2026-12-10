@@ -61,8 +61,11 @@
           width: 0;
         }
         .footer-center-block {
-          height: 70%;
+          height: fit-content;  // 70%;
           @include flex-horizontal();
+          gap: 12px;
+          @include text-font(13px, 500, auto, 0);
+          color: $color-blue;
         }
       }
       .footer-right {

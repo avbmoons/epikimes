@@ -416,10 +416,17 @@ footer-admin .footer-block-admin .footer-center {
   }
 }
 footer-admin .footer-block-admin .footer-center .footer-center-block {
-  height: 70%;
+  height: -moz-fit-content;
+  height: fit-content;
   display: flex;
   justify-content: center;
   box-sizing: border-box;
+  gap: 12px;
+  font-size: 13px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #295173;
 }
 footer-admin .footer-block-admin .footer-right {
   margin: 0 auto;
@@ -518,6 +525,9 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
 .sidebar .sidebar-menu-block .sidebar-menu-box .menu-icon {
   width: 20px;
   height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .sidebar .sidebar-menu-block .sidebar-menu-box .btn-menu-item {
   margin: 0 auto;
@@ -530,6 +540,24 @@ footer-admin .footer-block-admin .footer-right .footer-right-block .socials-bloc
   letter-spacing: 0;
   color: #295173;
   text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sidebar .sidebar-menu-block .sidebar-menu-box .btn-menu-item .mails-counter {
+  margin-left: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 2px 8px;
+  font-size: 14px;
+  line-height: normal;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #ffffff;
+  background-color: #ee4959;
+  border-radius: 50%;
 }
 .sidebar .sidebar-menu-block .sidebar-menu-box .active {
   color: #EF9C33;

@@ -1,0 +1,50 @@
+###############################################################################
+#                          Generated on phpdocker.io                          #
+###############################################################################
+name: epikimes
+services:
+    # mailpit:
+    #     image: 'axllent/mailpit:latest'
+    #     ports:
+    #         - '1027:1025'
+    #         - '8027:8025'
+
+    redis:
+        image: 'redis:alpine'
+        restart: unless-stopped
+
+    mysql:
+        image: mariadb:10.11             #    'mysql:8.0'
+        working_dir: /app
+        restart: unless-stopped
+        volumes:
+            - db_data:/var/lib/mysql    # привязка тома к данным mysql  #'.:/app'
+        environment:
+            - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD}    # avb
+            - MYSQL_DATABASE=${DB_DATABASE:-epikimes}   # epikimes
+            - MYSQL_USER=${DB_USERNAME:-user}   # user
+            - MYSQL_PASSWORD=${DB_PASSWORD}   # 123
+        # ports:
+        #     - '5590:3306'
+
+    webserver:
+        image: 'nginx:alpine'
+        working_dir: /app
+        restart: unless-stopped
+        volumes:
+            - '.:/app'
+            - './phpdocker/nginx/nginx.conf:/etc/nginx/conf.d/default.conf'
+        ports:
+            - '127.0.0.1:5588:80'
+
+    php-fpm:
+        build: phpdocker/php-fpm
+        working_dir: /app
+        restart: unless-stopped
+        volumes:
+            - '.:/app'
+            - './phpdocker/php-fpm/php-ini-overrides.ini:/etc/php/8.3/fpm/conf.d/99-overrides.ini'
+            - './phpdocker/php-fpm/php-ini-overrides.ini:/etc/php/8.3/cli/conf.d/99-overrides.ini'
+
+volumes:
+    db_data:    #   Объявление тома

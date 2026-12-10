@@ -17,14 +17,7 @@
     @endif
     <form method="post" action="{{ route('admin.notifications.store') }}" class="form-input admin">
       @csrf
-      {{-- <div class="input-box admin" name="title-box">
-        <label for="email" class="input-lable">User E-mail</label>  
-        <select class="input-text" name="user_id" id="user_id">
-          @foreach (App\Models\User::all() as $user)
-              <option value="{{ $user->id }}">{{ $user->name }} ({{ $user->email }})</option>
-          @endforeach
-        </select>          
-      </div> --}}
+
       <div class="input-box admin">
         <div class="input-group">
           <div class="input-box admin" name="users-box">
