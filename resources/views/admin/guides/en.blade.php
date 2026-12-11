@@ -322,7 +322,7 @@
           <p class="text-about">The “Page Elements” section displays a list of website page elements for which you can customize the content — change the text, color, or replace the image.</p>
           <img
               class="guide-img"
-              src="{{ Vite::asset('resources/images/guides/en/en_05_Page_elements.png')}}"
+              src="{{ Vite::asset('resources/images/guides/en/en_05_Page_Elements.png')}}"
               alt="admin-elements"
             />
           <p class="text-about">Here is the description of the “Page Elements” section:</p>

@@ -5,7 +5,7 @@ import '../sass/app.scss';
 import './charts';
 import './editor';
 
-import.meta.glog([
+import.meta.glob([
   '../images/**',
   '../fonts/**',
 ]);
