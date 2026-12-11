@@ -37,9 +37,10 @@ use Illuminate\Support\Facades\Session;
 //     return view('welcome');
 // });
 
-Route::get('/', function () {
-    return view('home.index');
-});
+// Route::get('/', function () {
+//     return view('home.index');
+// });
+Route::get('/', [HomeController::class, 'index'])->name('index');
 
 //Route::delete('.admin.images-cleaner/clear', [AdminImagesCleanerController::class, 'clear'])->name('clear');
 
