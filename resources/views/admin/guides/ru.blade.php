@@ -340,7 +340,7 @@
             <p class="text-about">Для изменения данных выбранного элемента страницы внеси изменения и сохрани эту форму:</p>
             <img
               class="guide-img"
-              src="{{ Vite::asset('resources/images/guides/ru/ru_05-1_Page_Element_Edit.png')}}"
+              src="{{ Vite::asset('resources/images/guides/ru/ru_05-1_Pages_element_Edit.png')}}"
               alt="admin-colors"
             />
             <p class="text-about"><strong class="el-marker">1</strong>&nbsp;&#8594;&nbsp;"Название". Здесь можно изменить текст для английской языковой локации сайта.</p>
