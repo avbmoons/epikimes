@@ -6,7 +6,7 @@
               <p class="send-title">Send message:</p>
         </div> --}}
         <div class="title-block">
-          <div class="copyrights" id="copyrights" style="color: {{ $footerElements['copyrights_owner']->color }}">&copy;&nbsp; 
+          <div class="copyrights" id="copyrights" style="color: {{ $footerElements['copyrights_owner']->color ?? '#000000' }}">&copy;&nbsp; 
             @if (isset($footerElements['copyrights_owner']) &&  $footerElements['copyrights_owner']->is_visible)
             {!! $footerElements['copyrights_owner']->trans('title') !!}.&nbsp;
             @endif

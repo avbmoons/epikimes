@@ -12,7 +12,7 @@
         <div class="greeting-block" id="greetingBlock" style="height: fit-content; margin-bottom: 60px;">
           <div class="title-link-block">
             @if (isset($elements['title_catalog']) && $elements['title_catalog']->is_visible)
-              <a href="{{ route('catalog') }}" class="title-link" id="titleCatalog" style="color: {{ $elements['title_catalog']->color }}">{!! $elements['title_catalog']->trans('title') !!}</a>
+              <a href="{{ route('catalog') }}" class="title-link" id="titleCatalog" style="color: {{ $elements['title_catalog']->color ?? '#000000' }}">{!! $elements['title_catalog']->trans('title') !!}</a>
             @endif
           </div>
           <div class="search-admin-block catalog-controls">
@@ -65,7 +65,7 @@
                         <p class="item-like-score">2</p>
                       </div>
                       @if (isset($elements['cost_field']) && $elements['cost_field']->is_visible) 
-                        <p class="item-title cost" style="color: {{ $elements['cost_field']->color }}">{{ $item->cost }}&nbsp;{{ $item->currency->symbol() }}</p>
+                        <p class="item-title cost" style="color: {{ $elements['cost_field']->color ?? '#000000' }}">{{ $item->cost }}&nbsp;{{ $item->currency->symbol() }}</p>
                       @endif
                       <p class="item-series">{{ $item->categories?->trans('title') }}&nbsp;series</p>
                     </div>

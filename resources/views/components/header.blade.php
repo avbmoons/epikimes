@@ -2,7 +2,7 @@
   <div class="header-block" id="headerBlock">
     <div class="header-left">
       @if (isset($headerElements['title_site']) && $headerElements['title_site']->is_visible)      
-        <a href="{{ route('home') }}" class="site-title" id="titleSite" style="color: {{{ $headerElements['title_site']->color }}}" onmouseover="this.style.color='#c0271e';" onmouseout="this.style.color='#5A0402';">{{ $headerElements['title_site']->title }}</a>
+        <a href="{{ route('home') }}" class="site-title" id="titleSite" style="color: {{{ $headerElements['title_site']->color ?? '#000000' }}}" onmouseover="this.style.color='#c0271e';" onmouseout="this.style.color='#5A0402';">{{ $headerElements['title_site']->title }}</a>
       @endif      
     </div>
     <div class="header-center">
